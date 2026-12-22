@@ -126,7 +126,7 @@ export function ImageFrame({
           sizes={sizes}
           className={`${
             fit === "contain" ? "object-contain" : "object-cover"
-          } transition-transform duration-700 ease-out group-hover:scale-[1.05] ${imageClassName}`}
+          } transition-transform duration-700 ease-out  ${imageClassName}`}
         />
         {children}
       </div>

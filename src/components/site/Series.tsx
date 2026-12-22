@@ -43,16 +43,16 @@ export function Series({ index = "02" }: { index?: string }) {
   return (
     <section id="series" className="section-y border-b border-line bg-white">
       <div className="container-x">
-        <Reveal>
+        <Reveal className="border-t border-ink pt-8">
           <SectionLabel index={index} text="The series" />
         </Reveal>
 
         <div className="mt-8 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
-            <h2 className="max-w-[16ch] text-[clamp(2.7rem,5.4vw,4.7rem)]">
+            <h2 className="max-w-[16ch] text-[clamp(2.2rem,4.6vw,4rem)]">
               Two series.
               <br />
-              One <em className="heading-gloss accent-serif font-normal text-royal">standard.</em>
+              One <em className="accent-serif text-royal">standard.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="max-w-[26rem] lg:text-right">
@@ -63,13 +63,13 @@ export function Series({ index = "02" }: { index?: string }) {
           </Reveal>
         </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div className="mt-12 grid gap-px border border-line bg-line lg:grid-cols-2">
           {series.map((item, i) => (
-            <Reveal key={item.name} delay={i * 0.1} amount={0.12}>
+            <Reveal key={item.name} delay={i * 0.1} amount={0.12} className="h-full">
               <article
-                data-torch
-                className={`group relative flex h-full flex-col overflow-hidden border p-6 transition-colors sm:p-8 lg:min-h-[34rem] ${
-                  item.dark ? "torch-card torch-card-ink text-white" : "torch-card text-ink"
+               
+                className={`group relative flex h-full flex-col overflow-hidden p-6 sm:p-8 lg:min-h-[34rem] ${
+                  item.dark ? "bg-ink text-white" : "bg-white text-ink"
                 }`}
               >
                 {item.dark ? (
@@ -79,7 +79,7 @@ export function Series({ index = "02" }: { index?: string }) {
                 <div className="relative flex items-start justify-between gap-3 sm:gap-6">
                   <div>
                     <span
-                      className={`inline-flex items-center border px-2.5 py-1 font-sans font-medium text-[0.72rem] ${
+                      className={`inline-flex items-center border px-2.5 py-1 eyebrow ${
                         item.dark
                           ? "border-white/25 text-white/70"
                           : "border-ink/15 text-ink/55"
@@ -87,7 +87,7 @@ export function Series({ index = "02" }: { index?: string }) {
                     >
                       {item.badge}
                     </span>
-                    <h3 className="mt-4 font-display text-[1.5rem] font-bold tracking-tight sm:text-[1.6rem]">
+                    <h3 className="mt-4 font-display text-[1.5rem] font-semibold tracking-tight sm:text-[1.6rem]">
                       {item.name}
                     </h3>
                   </div>
@@ -100,7 +100,7 @@ export function Series({ index = "02" }: { index?: string }) {
                       {item.warranty}
                     </p>
                     <p
-                      className={`mt-2 font-sans font-medium text-[0.72rem] ${
+                      className={`mt-2 eyebrow ${
                         item.dark ? "text-white/55" : "text-ink/45"
                       }`}
                     >
@@ -114,7 +114,7 @@ export function Series({ index = "02" }: { index?: string }) {
                 <div className="relative flex items-center justify-center py-2 lg:flex-1">
                   <StaticBattery
                     variant={item.variant}
-                    className="h-[11.5rem] w-auto drop-shadow-[0_26px_35px_rgba(7,11,24,0.18)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:rotate-[-2deg] sm:h-[15rem] lg:h-[17rem]"
+                    className="h-[11.5rem] w-auto sm:h-[15rem] lg:h-[17rem]"
                   />
                   <span
                     aria-hidden="true"
@@ -146,13 +146,13 @@ export function Series({ index = "02" }: { index?: string }) {
                         }`}
                       >
                         <dt
-                          className={`font-sans font-medium text-[0.72rem] ${
+                          className={`eyebrow ${
                             item.dark ? "text-white/50" : "text-ink/45"
                           }`}
                         >
                           {spec.k}
                         </dt>
-                        <dd className="mt-1 text-[0.82rem] font-medium">{spec.v}</dd>
+                        <dd className="spec mt-1 text-[0.82rem] font-medium">{spec.v}</dd>
                       </div>
                     ))}
                   </dl>
@@ -171,7 +171,7 @@ export function Series({ index = "02" }: { index?: string }) {
         </div>
 
         <Reveal className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-          <p className="font-sans font-medium text-[0.75rem] text-ink/40">
+          <p className="eyebrow text-ink/40">
             Not sure which one? Send us the vehicle details.
           </p>
           <Link href="/contact" className="link-arrow">

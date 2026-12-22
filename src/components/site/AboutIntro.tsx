@@ -17,7 +17,7 @@ export function AboutIntro() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(20,54,200,0.07),transparent_68%)]"
+        className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-sm hidden"
       />
 
       <div className="container-x section-y relative">
@@ -61,7 +61,7 @@ export function AboutIntro() {
               className="max-w-[28ch] text-[clamp(1.85rem,3.4vw,3.05rem)] font-semibold leading-[1.16] tracking-[-0.025em] text-ink"
             >
               {aboutIntro.titleLead}{" "}
-              <em className="accent-serif font-normal not-italic text-royal">
+              <em className="accent-serif not-italic text-royal">
                 {aboutIntro.titleAccent}
               </em>
             </motion.h2>

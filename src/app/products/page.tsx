@@ -27,7 +27,7 @@ export default function ProductsPage() {
           <>
             Power for the
             <br />
-            way you <em className="heading-gloss accent-serif font-normal text-white">work.</em>
+            way you <em className="accent-serif text-white">work.</em>
           </>
         }
         intro="Trusted on Indian roads since 1988. Gold for the long haul, Silver for the daily drive — one line, one standard, every unit load-tested before it reaches you."
@@ -48,7 +48,7 @@ export default function ProductsPage() {
           <>
             Tell us what you
             <br />
-            <em className="heading-gloss accent-serif font-normal text-royal">drive.</em>
+            <em className="accent-serif text-royal">drive.</em>
           </>
         }
         copy="Make, model, fuel type and year — send the details and we will confirm the right series and the nearest dealer."

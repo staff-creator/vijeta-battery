@@ -33,7 +33,7 @@ export function QualityChecking() {
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-[45fr_55fr] md:gap-4 lg:gap-6">
           {/* Left: inspection content */}
           <Reveal className="min-w-0">
-            <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 shadow-[0_30px_70px_-60px_rgba(8,11,20,0.45)] lg:p-8">
+            <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 lg:p-8">
               <p className="eyebrow text-royal">{qualityDetail.eyebrow}</p>
               <h3 className="mt-3 max-w-[20ch] font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
                 {qualityDetail.title}
@@ -73,11 +73,11 @@ export function QualityChecking() {
 
           {/* Right: factory media */}
           <Reveal delay={0.08} className="min-w-0">
-            <div className="grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-ink shadow-[0_30px_70px_-60px_rgba(8,11,20,0.45)] md:grid-cols-[45fr_55fr]">
+            <div className="grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-ink md:grid-cols-[45fr_55fr]">
               <figure className="group relative aspect-video overflow-hidden md:aspect-auto md:h-full">
                 <video
                   ref={lazyVideo.ref}
-                  className="absolute inset-0 h-full w-full object-cover object-[50%_32%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_32%] transition-transform duration-700 ease-out "
                   src={lazyVideo.src}
                   poster="/quality-checking-poster-v2.jpg"
                   autoPlay
@@ -89,9 +89,9 @@ export function QualityChecking() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent"
+                  className="absolute inset-0 bg-ink/50"
                 />
-                <span className="absolute right-4 top-4 rounded-full border border-white/30 bg-ink/35 px-2.5 py-1 font-sans text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur">
+                <span className="absolute right-4 top-4 rounded-sm border border-white/30 bg-ink/35 px-2.5 py-1 font-sans text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur">
                   Muted loop
                 </span>
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
@@ -107,11 +107,11 @@ export function QualityChecking() {
                   alt="Workers assembling lead-acid battery elements on the VIJETA factory floor."
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 40vw, 30vw"
-                  className="object-cover object-[50%_25%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-cover object-[50%_25%] transition-transform duration-700 ease-out "
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent"
+                  className="absolute inset-0 bg-ink/50"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <p className="max-w-[26ch] font-sans text-[0.72rem] leading-relaxed text-white/80">

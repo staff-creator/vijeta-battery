@@ -22,7 +22,7 @@ export function WhyChooseUs() {
           {whyUs.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.05} y={16}>
               <div className="group grid gap-3 border-t border-line py-6 transition-colors hover:bg-paper/70 sm:grid-cols-12 sm:gap-6 sm:px-2">
-                <span className="font-sans text-[0.72rem] font-medium text-royal/60 sm:col-span-1">
+                <span className="eyebrow text-royal/60 sm:col-span-1">
                   0{index + 1}
                 </span>
                 <h3 className="text-[1.08rem] font-semibold leading-snug tracking-[-0.015em] text-ink sm:col-span-4">

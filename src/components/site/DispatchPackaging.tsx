@@ -33,11 +33,11 @@ export function DispatchPackaging() {
                 alt="Stacks of sealed VIJETA battery cartons marked handle with care."
                 fill
                 sizes="(max-width: 1024px) 92vw, 55vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-700 ease-out "
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"
+                className="absolute inset-0 bg-ink/50"
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                 <p className="max-w-[26ch] font-sans text-[0.72rem] leading-relaxed text-white/80 sm:text-[0.76rem]">
@@ -61,7 +61,7 @@ export function DispatchPackaging() {
                 {dispatchPacking.points.map((point) => (
                   <li
                     key={point}
-                    className="rounded-full border border-royal/15 bg-white px-3 py-1.5 font-sans text-[0.68rem] font-semibold text-ink/60"
+                    className="rounded-sm border border-royal/15 bg-white px-3 py-1.5 font-sans text-[0.68rem] font-semibold text-ink/60"
                   >
                     {point}
                   </li>
@@ -108,11 +108,11 @@ export function DispatchPackaging() {
                 alt="Close view of packed battery cartons marked and shrink-wrapped before dispatch."
                 fill
                 sizes="(max-width: 1024px) 92vw, 55vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-700 ease-out "
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"
+                className="absolute inset-0 bg-ink/50"
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                 <p className="max-w-[28ch] font-sans text-[0.72rem] leading-relaxed text-white/80 sm:text-[0.76rem]">

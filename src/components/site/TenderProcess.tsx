@@ -81,10 +81,10 @@ export function TenderProcess() {
                 <div className="group relative h-full overflow-hidden rounded-lg border border-line bg-white p-5 transition-colors duration-300 hover:border-ink/30">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(240px_circle_at_50%_-10%,rgba(20,54,200,0.07),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
                   <div className="relative">
-                    <span className="font-sans text-[0.7rem] font-medium text-ink/35">
+                    <span className="eyebrow text-ink/35">
                       {step.index}
                     </span>
                     <h3 className="mt-3 text-[0.98rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
@@ -136,7 +136,7 @@ export function TenderProcess() {
           <div className="group relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-lg border border-line bg-paper p-5 transition-colors duration-300 hover:border-ink/25">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(420px_circle_at_15%_0%,rgba(20,54,200,0.08),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
             <p className="relative max-w-[46ch] text-[0.85rem] leading-relaxed text-ink/60">
               Send the tender number and line items. The desk confirms fit and documentation before

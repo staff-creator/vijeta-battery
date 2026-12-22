@@ -16,24 +16,24 @@ export function OwnerNote() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
           <Reveal className="lg:col-span-4">
             <figure className="group">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-line bg-paper transition-[border-color,box-shadow] duration-500 group-hover:border-royal/25 group-hover:shadow-[0_36px_70px_-50px_rgba(20,54,200,0.45)]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-line bg-paper transition-[border-color,box-shadow] duration-500 group-hover:border-royal/25 ">
                 <Image
                   src="/owner-ajay-kumar-jain-office.jpg"
                   alt="Ajay Kumar Jain at his desk in the VIJETA office."
                   fill
                   sizes="(max-width: 1024px) 92vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-700 ease-out "
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                  className="absolute inset-0 bg-ink/25 opacity-80 transition-opacity duration-500 group-hover:opacity-100"
                 />
 
-                <span className="absolute right-4 top-4 rounded-full border border-white/60 bg-white/85 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink/55 backdrop-blur">
+                <span className="absolute right-4 top-4 rounded-sm border border-white/60 bg-white/85 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink/55 backdrop-blur">
                   Est. 1988
                 </span>
 
-                <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-white/90 px-4 py-3 shadow-[0_18px_40px_-30px_rgba(8,11,20,0.45)] backdrop-blur-md">
+                <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-white/90 px-4 py-3 backdrop-blur-md">
                   <p className="font-sans text-[0.86rem] font-semibold text-ink">{owner.name}</p>
                 </figcaption>
               </div>

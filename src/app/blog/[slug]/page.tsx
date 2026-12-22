@@ -57,7 +57,7 @@ export default async function BlogArticlePage({ params }: Props) {
             </div>
 
             <div className="mt-12 border-t border-line pt-8">
-              <p className="font-sans text-[0.75rem] font-medium text-royal">More from the journal</p>
+              <p className="eyebrow text-royal">More from the journal</p>
               <div className="mt-5 flex flex-col gap-3">
                 {more.map((item) => (
                   <Link key={item.slug} href={`/blog/${item.slug}`} className="flex items-center justify-between gap-4 border-b border-line py-4 text-[0.95rem] font-medium text-ink transition-colors hover:text-royal">

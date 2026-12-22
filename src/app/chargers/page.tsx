@@ -50,7 +50,7 @@ export default function ChargersPage() {
         compact
         title={
           <>
-            Power for every <span className="text-[#bcd6ff]">charge.</span>
+            Power for every <span className="text-royal">charge.</span>
           </>
         }
         intro="Assembled on the same floor as our batteries — dependable, repeatable charging for dealers, fleets and industrial sites."
@@ -84,7 +84,7 @@ export default function ChargersPage() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {chargingTypes.map((type, i) => (
-              <article key={type.label} className="rounded-2xl border border-royal/10 bg-[#f6f8fe] p-4 sm:p-5">
+              <article key={type.label} className="rounded-2xl border border-royal/10 bg-card p-4 sm:p-5">
                 <span className="font-sans text-[0.7rem] font-bold tracking-[0.18em] text-royal">
                   0{i + 1}
                 </span>
@@ -122,9 +122,9 @@ export default function ChargersPage() {
             {chargerProducts.map((product) => (
               <article
                 key={product.code}
-                className="flex h-full flex-col overflow-hidden rounded-[24px] border border-royal/10 bg-white shadow-[0_24px_60px_-48px_rgba(20,54,200,0.5)]"
+                className="flex h-full flex-col overflow-hidden rounded-sm border border-royal/10 bg-white "
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#eef2fb]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-card">
                   <Image
                     src={product.image.src}
                     alt={product.image.alt}
@@ -132,7 +132,7 @@ export default function ChargersPage() {
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                     className="object-cover"
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-ink/70 px-3 py-1 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                  <span className="absolute left-4 top-4 rounded-sm border border-white/40 bg-ink/70 px-3 py-1 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
                     {product.code} · {product.tag}
                   </span>
                 </div>
@@ -157,7 +157,7 @@ export default function ChargersPage() {
       </section>
 
       {/* ── B2B enquiry band ──────────────────────────────────────────────── */}
-      <section className="border-t border-line bg-[#f6f8fe]">
+      <section className="border-t border-line bg-card">
         <div className="container-x flex flex-col gap-4 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="max-w-[26ch] font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.035em]">

@@ -51,9 +51,9 @@ export function JourneyTimeline() {
   return (
     <section className="section-y bg-white">
       <div className="container-x">
-        <p className="text-center font-sans text-[0.78rem] font-medium text-royal">Our journey</p>
+        <p className="text-center eyebrow text-royal">Our journey</p>
         <h2 className="mx-auto mt-3 max-w-[24ch] text-center text-[clamp(2.6rem,5.6vw,4.8rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-          Four decades of <em className="heading-gloss accent-serif font-normal text-royal">power.</em>
+          Four decades of <em className="accent-serif text-royal">power.</em>
         </h2>
         <p className="mx-auto mt-5 max-w-[44rem] text-center text-[1.02rem] leading-[1.7] text-ink/55">
           From accumulators and torches to lead-acid batteries for every Indian road —
@@ -65,7 +65,7 @@ export function JourneyTimeline() {
             type="button"
             onClick={() => move(-1)}
             aria-label="Previous year"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white"
           >
             <span aria-hidden="true" className="rotate-180">→</span>
           </button>
@@ -75,7 +75,7 @@ export function JourneyTimeline() {
                 key={item.year}
                 type="button"
                 onClick={() => goTo(index)}
-                className="story-year shrink-0 px-3 py-1.5 font-sans text-[0.72rem] font-medium text-ink/40"
+                className="story-year shrink-0 px-3 py-1.5 eyebrow text-ink/40"
               >
                 {item.year.split(" — ")[0]}
               </button>
@@ -85,7 +85,7 @@ export function JourneyTimeline() {
             type="button"
             onClick={() => move(1)}
             aria-label="Next year"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white"
           >
             <span aria-hidden="true">→</span>
           </button>
@@ -133,7 +133,7 @@ export function JourneyTimeline() {
           </div>
         </div>
 
-        <p className="mt-4 text-center font-sans text-[0.72rem] font-medium text-ink/35">
+        <p className="mt-4 text-center eyebrow text-ink/35">
           Auto-playing · select an era or use the arrows · 1988 — 2026
         </p>
       </div>

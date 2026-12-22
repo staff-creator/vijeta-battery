@@ -51,7 +51,7 @@ export function VisionMissionEditorial() {
           <Reveal>
             <article className="flex h-full flex-col justify-between rounded-3xl border border-royal/12 bg-white p-8 sm:p-10">
               <div>
-                <p className="font-sans text-[0.75rem] font-medium text-royal">Our vision</p>
+                <p className="eyebrow text-royal">Our vision</p>
                 <p className="mt-5 text-[1.15rem] leading-[1.6] text-ink/75">{visionMission.vision}</p>
               </div>
               <p className="mt-8 border-t border-royal/10 pt-5 font-display text-[1.1rem] font-semibold text-royal">
@@ -62,7 +62,7 @@ export function VisionMissionEditorial() {
           <Reveal delay={0.08}>
             <article className="flex h-full flex-col justify-between rounded-3xl border border-royal/12 bg-white p-8 sm:p-10">
               <div>
-                <p className="font-sans text-[0.75rem] font-medium text-royal">Our mission</p>
+                <p className="eyebrow text-royal">Our mission</p>
                 <p className="mt-5 text-[1.15rem] leading-[1.6] text-ink/75">{visionMission.mission}</p>
               </div>
               <ul className="mt-8 flex flex-col gap-3 border-t border-royal/10 pt-5">

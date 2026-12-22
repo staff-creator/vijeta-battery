@@ -19,21 +19,21 @@ function CategoryCard({ category, tabIndex }: { category: Category; tabIndex?: n
         <span className="icon-tile">
           <CategoryIcon name={category.icon} className="h-7 w-7" />
         </span>
-        <span className="pt-1 font-sans font-medium text-[0.72rem] text-ink/38">
+        <span className="pt-1 eyebrow text-ink/38">
           {category.tag}
         </span>
       </div>
 
-      <h3 className="mt-7 font-display text-[1.6rem] font-bold tracking-[-0.025em] text-ink">
+      <h3 className="mt-7 font-display text-[1.6rem] font-semibold tracking-[-0.025em] text-ink">
         {category.title}
       </h3>
       <p className="mt-2.5 max-w-[36ch] text-[0.875rem] leading-relaxed text-ink/58">
         {category.copy}
       </p>
 
-      <span className="mt-6 flex items-center justify-between border-t border-royal/15 pt-4 font-sans font-medium text-[0.72rem] text-royal">
+      <span className="mt-6 flex items-center justify-between border-t border-royal/15 pt-4 eyebrow text-royal">
         Enquire
-        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 " />
       </span>
     </Link>
   );
@@ -57,7 +57,7 @@ export function Range({ index = "03" }: { index?: string }) {
             <h2 className="max-w-[17ch] text-[clamp(2.45rem,5.2vw,4.7rem)]">
               Wherever the road,
               <br />
-              field or <em className="heading-gloss accent-serif font-normal text-royal">floor.</em>
+              field or <em className="accent-serif text-royal">floor.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="max-w-[25rem] lg:text-right">
@@ -113,7 +113,7 @@ export function Range({ index = "03" }: { index?: string }) {
         </div>
 
         <Reveal className="mt-8 flex flex-col justify-between gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-          <p className="font-sans font-medium text-[0.75rem] text-ink/40">
+          <p className="eyebrow text-ink/40">
             Also: chargers, terminals, cables and custom requirements.
           </p>
           <a href={`tel:${site.phonePrimary}`} className="link-arrow text-[0.8rem]">

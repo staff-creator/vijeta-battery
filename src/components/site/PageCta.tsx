@@ -19,20 +19,23 @@ export function PageCta({
   secondary,
 }: Props) {
   return (
-    <section className="relative overflow-hidden border-t border-line bg-paper-deep/60">
+    <section className="relative overflow-hidden border-t border-line bg-card">
       <div
         aria-hidden="true"
         className="blueprint pointer-events-none absolute inset-0 opacity-70"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(22,56,198,0.12),transparent_65%)]"
+        className="pointer-events-none absolute -right-32 -top-32 h-[380px] w-[380px] rounded-sm hidden"
       />
       <div className="container-x relative section-y">
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
-            <p className="eyebrow text-royal">{eyebrow}</p>
-            <h2 className="mt-5 max-w-[18ch] text-[clamp(2.6rem,5vw,4.4rem)]">
+            <p className="eyebrow flex items-center gap-3 text-ink/60">
+              <span aria-hidden="true" className="h-2 w-2 bg-royal" />
+              {eyebrow}
+            </p>
+            <h2 className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)]">
               {title}
             </h2>
           </Reveal>

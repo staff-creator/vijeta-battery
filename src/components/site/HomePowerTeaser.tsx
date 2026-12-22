@@ -11,7 +11,7 @@ export function HomePowerTeaser() {
       <div className="container-x">
         <Reveal className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">For the home</p>
+            <p className="eyebrow text-royal">For the home</p>
             <h2 className="mt-3 max-w-[26ch] text-[clamp(2rem,4vw,3.2rem)] leading-[1.05]">
               Power that keeps the home running.
             </h2>
@@ -28,29 +28,29 @@ export function HomePowerTeaser() {
                 href={getGroupHref(group)}
                 className="torch-card group flex h-full flex-col border border-royal/12 bg-white p-5"
               >
-                <div className="relative flex h-[11rem] items-center justify-center overflow-hidden bg-gradient-to-b from-white to-[#e8eefc]">
+                <div className="relative flex h-[11rem] items-center justify-center overflow-hidden bg-card">
                   {group.image ? (
                     <Image
                       src={group.cardImage ?? group.image}
                       alt={`VIJETA ${group.name}`}
                       fill
                       sizes="(max-width: 768px) 92vw, 30vw"
-                      className="object-cover object-[50%_64%] transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="object-cover object-[50%_64%] transition-transform duration-700 "
                     />
                   ) : (
                     <PowerVisual kind={group.kind} uid={`teaser-${group.slug}`} className="h-full w-full p-3" title={`${group.name} illustration`} />
                   )}
                 </div>
-                <p className="mt-5 font-sans text-[0.72rem] font-medium text-royal">
+                <p className="mt-5 eyebrow text-royal">
                   {group.series.length} series · {group.stats[1]?.value}
                 </p>
                 <h3 className="mt-2 text-[1.3rem] font-semibold tracking-[-0.02em] text-ink">
                   {group.name}
                 </h3>
                 <p className="mt-2 text-[0.88rem] leading-relaxed text-ink/60">{group.intro}</p>
-                <span className="mt-auto flex items-center justify-between gap-3 border-t border-royal/12 pt-5 font-sans text-[0.78rem] font-medium text-royal">
+                <span className="mt-auto flex items-center justify-between gap-3 border-t border-royal/12 pt-5 eyebrow text-royal">
                   Explore {group.name}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 " />
                 </span>
               </Link>
             </Reveal>

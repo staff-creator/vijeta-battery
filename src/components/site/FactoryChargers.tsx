@@ -16,7 +16,7 @@ export function FactoryChargers() {
     >
       <div className="container-x grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-royal/10 bg-[#eef2fb] sm:aspect-[5/4] lg:aspect-[4/3]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-royal/10 bg-card sm:aspect-[5/4] lg:aspect-[4/3]">
             <Image
               src={ourWorkMedia.chargers.bench.src}
               alt={ourWorkMedia.chargers.bench.alt}

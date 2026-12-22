@@ -19,17 +19,6 @@ const powerMenus = homePowerGroups.map((group) => ({
   })),
 }));
 
-const utilityLinks = [
-  { label: "About", href: "/about" },
-  { label: "Products", href: "/products" },
-  { label: "Our Work", href: "/our-work" },
-  { label: "Technology", href: "/technology" },
-  { label: "Warranty", href: "/warranty" },
-  { label: "Dealership", href: "/dealership" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
-
 const mobileLinks = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
@@ -50,27 +39,35 @@ function Chevron({ className = "" }: { className?: string }) {
   );
 }
 
-type PowerMenuType = (typeof powerMenus)[number];
+const primaryLinks = [
+  { label: "Our Work", href: "/our-work" },
+  { label: "About", href: "/about" },
+  { label: "Technology", href: "/technology" },
+  { label: "Dealership", href: "/dealership" },
+  { label: "Warranty", href: "/warranty" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
 
-function PowerMenu({ menu, light }: { menu: PowerMenuType; light: boolean }) {
+function ProductsMenu() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const active =
-    pathname === menu.href || menu.items.some((item) => item.href === pathname);
+    pathname.startsWith("/products") || pathname === "/chargers";
 
   const clear = () => {
     if (timer.current) clearTimeout(timer.current);
   };
   const show = () => {
     clear();
-    timer.current = setTimeout(() => setOpen(true), 90);
+    timer.current = setTimeout(() => setOpen(true), 80);
   };
   const hide = () => {
     clear();
-    timer.current = setTimeout(() => setOpen(false), 160);
+    timer.current = setTimeout(() => setOpen(false), 140);
   };
 
   useEffect(() => {
@@ -99,7 +96,7 @@ function PowerMenu({ menu, light }: { menu: PowerMenuType; light: boolean }) {
   return (
     <div
       ref={wrapperRef}
-      className="relative"
+      className="flex h-full items-center"
       onMouseEnter={show}
       onMouseLeave={hide}
       onFocus={show}
@@ -108,66 +105,93 @@ function PowerMenu({ menu, light }: { menu: PowerMenuType; light: boolean }) {
       }}
     >
       <Link
-        href={menu.href}
-        aria-current={active ? "page" : undefined}
+        href="/products"
+        aria-current={pathname === "/products" ? "page" : undefined}
         aria-expanded={open}
         onClick={() => {
           clear();
           setOpen(false);
         }}
-        className={`group relative border-b pb-0.5 font-sans text-[0.85rem] font-semibold tracking-[-0.01em] transition-colors ${
-          active
-            ? light ? "border-white text-white" : "border-royal text-royal"
-            : light
-              ? "border-white/40 text-white/90 hover:border-white hover:text-white"
-              : "border-royal/40 text-royal hover:border-royal hover:text-royal-deep"
+        className={`relative flex h-full items-center gap-1.5 text-[0.86rem] font-medium transition-colors ${
+          active ? "text-royal" : "text-ink/75 hover:text-ink"
         }`}
       >
-        {menu.label}
+        Products
+        <Chevron className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span
+          aria-hidden="true"
+          className={`absolute inset-x-0 bottom-0 h-[2px] bg-royal transition-opacity ${active || open ? "opacity-100" : "opacity-0"}`}
+        />
       </Link>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-1/2 top-full z-[60] w-[23rem] -translate-x-1/2 pt-3"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="absolute inset-x-0 top-full z-[60] border-y border-line bg-white shadow-[0_12px_40px_-16px_rgba(12,15,23,0.2)]"
           >
-            <div className="border border-line bg-white p-2 shadow-[0_28px_60px_-32px_rgba(8,11,20,0.35)]">
-              <div className="flex items-center justify-between px-3 pb-2.5 pt-2">
-                <span className="eyebrow text-royal">{menu.label}</span>
-                <span className="font-sans text-[0.72rem] text-ink/40">
-                  {menu.items.length} series
-                </span>
-              </div>
-
-              {menu.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex items-center justify-between gap-3 border-t border-line px-3 py-3 transition-colors hover:bg-[#f5f8ff]"
-                >
-                  <span>
-                    <span className="block text-[0.9rem] font-medium text-ink transition-colors group-hover:text-royal">
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block font-sans text-[0.72rem] text-ink/45">
-                      {item.meta}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-royal/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-royal" />
-                </Link>
+            <div className="container-x grid grid-cols-[repeat(3,minmax(0,1fr))_17rem] divide-x divide-line">
+              {powerMenus.map((menu) => (
+                <div key={menu.href} className="py-7 pr-6 [&:not(:first-child)]:pl-6">
+                  <Link
+                    href={menu.href}
+                    className="eyebrow text-royal hover:underline hover:underline-offset-4"
+                  >
+                    {menu.label}
+                  </Link>
+                  <ul className="mt-4 border-t border-line">
+                    {menu.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="group flex items-center justify-between gap-3 border-b border-line py-2.5"
+                        >
+                          <span className="text-[0.9rem] font-medium text-ink group-hover:text-royal">
+                            {item.label}
+                          </span>
+                          <span className="spec text-[0.7rem] text-ink/45">{item.meta}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={menu.href} className="link-arrow mt-4 text-[0.8rem]">
+                    View all {menu.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               ))}
-
-              <Link
-                href={menu.href}
-                className="mt-1 flex items-center justify-between gap-3 bg-[#f5f8ff] px-3 py-3 font-sans text-[0.78rem] font-medium text-royal transition-colors hover:bg-[#eaf0ff]"
-              >
-                View all {menu.label}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              <div className="flex flex-col gap-px bg-line py-0 pl-px">
+                <Link
+                  href="/products/tbs-san-cell"
+                  className="group flex flex-1 flex-col justify-between bg-royal p-6 text-white transition-colors hover:bg-ink"
+                >
+                  <span className="eyebrow text-white/70">Best seller</span>
+                  <span className="mt-6 flex items-center justify-between font-display text-xl font-semibold">
+                    TBS SAN Cell
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+                <Link
+                  href="/chargers"
+                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-ink hover:text-white"
+                >
+                  <span className="eyebrow text-ink/50 group-hover:text-white/60">New</span>
+                  <span className="mt-6 flex items-center justify-between font-display text-xl font-semibold">
+                    Chargers
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+                <Link
+                  href="/products"
+                  className="flex items-center justify-between bg-white px-6 py-4 text-[0.82rem] font-semibold text-ink hover:text-royal"
+                >
+                  All products
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}
@@ -180,24 +204,7 @@ export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-
-  // The home banner is light artwork, so the home nav keeps the ink wordmark.
-  const darkTop =
-    pathname === "/products" ||
-    pathname === "/about" ||
-    pathname === "/our-work" ||
-    pathname === "/chargers" ||
-    pathname === "/faq";
-  const lightText = darkTop && !scrolled;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -226,115 +233,62 @@ export function Nav() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-          scrolled
-            ? "border-line/70 bg-paper/95 text-ink backdrop-blur-xl"
-            : lightText
-              ? "border-transparent bg-transparent text-white"
-              : "border-transparent bg-transparent text-ink"
-        }`}
-      >
-        <div className="container-x relative flex h-[76px] items-center justify-between gap-4">
-          <Logo light={lightText} />
-
-          <nav aria-label="Primary" className="absolute left-1/2 top-0 hidden h-[50px] -translate-x-1/2 items-center gap-5 xl:flex">
-            <Link
-              href="/"
-              aria-current={isActive("/") ? "page" : undefined}
-              className={`group relative py-2 font-sans text-[0.85rem] font-medium transition-colors ${
-                isActive("/")
-                  ? lightText ? "text-white" : "text-royal"
-                  : lightText ? "text-white/75 hover:text-white" : "text-ink/70 hover:text-ink"
-              }`}
-            >
-              Home
-              <span
-                className={`absolute -bottom-0.5 left-0 h-px transition-all duration-300 group-hover:w-full ${
-                  lightText ? "bg-white" : "bg-royal"
-                } ${isActive("/") ? "w-full" : "w-0"}`}
-              />
-            </Link>
-            {utilityLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={`group relative py-2 font-sans text-[0.85rem] font-medium transition-colors ${
-                  isActive(link.href)
-                    ? lightText ? "text-white" : "text-royal"
-                    : lightText ? "text-white/75 hover:text-white" : "text-ink/70 hover:text-ink"
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`absolute -bottom-0.5 left-0 h-px transition-all duration-300 group-hover:w-full ${
-                    lightText ? "bg-white" : "bg-royal"
-                  } ${isActive(link.href) ? "w-full" : "w-0"}`}
-                />
-              </Link>
-            ))}
-          </nav>
-
-          <div className="absolute bottom-[4px] right-[12rem] hidden items-center gap-4 xl:flex">
-            <Link
-              href="/chargers"
-              aria-current={isActive("/chargers") ? "page" : undefined}
-              className={`group relative border-b pb-0.5 font-sans text-[0.85rem] font-semibold tracking-[-0.01em] transition-colors ${
-                isActive("/chargers")
-                  ? lightText ? "border-white text-white" : "border-royal text-royal"
-                  : lightText
-                    ? "border-white/40 text-white/90 hover:border-white hover:text-white"
-                    : "border-royal/40 text-royal hover:border-royal hover:text-royal-deep"
-              }`}
-            >
-              Chargers
-            </Link>
-            {powerMenus.map((menu) => (
-              <PowerMenu key={menu.href} menu={menu} light={lightText} />
-            ))}
-            <Link
-              href="/products/tbs-san-cell"
-              className={`group relative border-b pb-0.5 font-sans text-[0.85rem] font-semibold tracking-[-0.01em] transition-colors ${
-                pathname === "/products/tbs-san-cell"
-                  ? "border-gold text-ink"
-                  : lightText
-                    ? "border-gold/60 text-white hover:border-gold hover:text-white"
-                    : "border-gold/60 text-[#7a5c1f] hover:border-gold hover:text-ink"
-              }`}
-            >
-              ★ TBS SAN Cell
-            </Link>
+      <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
+        <div className="hidden h-7 bg-ink text-white/70 xl:block">
+          <div className="container-x flex h-full items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.08em]">
+            <span>Batteries · Est. 1988</span>
+            <span className="flex items-center gap-6">
+              <a href={`mailto:${site.email}`} className="normal-case tracking-normal hover:text-white">
+                {site.email}
+              </a>
+              <a href={`tel:${site.phonePrimary}`} className="hover:text-white">
+                {site.phonePrimaryLabel}
+              </a>
+            </span>
           </div>
+        </div>
 
-          <div className="flex items-center gap-2.5">
-            <a
-              href={`tel:${site.phonePrimary}`}
-              className={`hidden font-sans font-medium text-[0.76rem] transition-colors xl:block ${
-                lightText ? "text-white/70 hover:text-white" : "text-ink/60 hover:text-royal"
-              }`}
-            >
-              {site.phonePrimaryLabel}
-            </a>
-            <Link href="/contact" className="btn btn-primary hidden h-[42px] px-5 py-0 text-[0.85rem] sm:inline-flex">
-              Enquire
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label="Open menu"
-              className={`flex h-11 w-11 flex-col items-center justify-center gap-[5px] border transition-colors xl:hidden ${
-                lightText
-                  ? "border-white/25 bg-white/5 hover:border-white/60"
-                  : "border-line bg-white/50 hover:border-ink/40"
-              }`}
-            >
-              <span className={`h-px w-5 ${lightText ? "bg-white" : "bg-ink"}`} />
-              <span className={`h-px w-5 ${lightText ? "bg-white" : "bg-ink"}`} />
-            </button>
+        <div className="relative border-b border-line">
+          <div className="container-x flex h-[76px] items-center justify-between gap-6 xl:h-[48px]">
+            <Logo compact className="xl:scale-[0.86] xl:origin-left" />
+
+            <nav aria-label="Primary" className="hidden h-full items-center gap-7 xl:flex">
+              <ProductsMenu />
+              {primaryLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`relative flex h-full items-center text-[0.86rem] font-medium transition-colors ${
+                    isActive(link.href) ? "text-royal" : "text-ink/75 hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 bottom-0 h-[2px] bg-royal ${isActive(link.href) ? "opacity-100" : "opacity-0"}`}
+                  />
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2.5">
+              <Link href="/contact" className="btn btn-primary hidden h-[36px] px-4 py-0 text-[0.82rem] sm:inline-flex">
+                Enquire
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                aria-label="Open menu"
+                className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-line transition-colors hover:border-ink xl:hidden"
+              >
+                <span className="h-px w-5 bg-ink" />
+                <span className="h-px w-5 bg-ink" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -349,8 +303,8 @@ export function Nav() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="blueprint-dark fixed inset-0 z-[70] overflow-y-auto bg-ink text-white"
+            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            className="fixed inset-0 z-[70] overflow-y-auto bg-ink text-white"
           >
             <div className="container-x flex h-[76px] items-center justify-between">
               <Logo light />
@@ -388,8 +342,8 @@ export function Nav() {
                         <Link
                           href={menu.href}
                           onClick={() => setOpen(false)}
-                          className={`display flex-1 py-3.5 text-[clamp(1.6rem,6vw,2.6rem)] transition-colors hover:text-volt ${
-                            menuActive ? "text-volt" : "text-white"
+                          className={`display flex-1 py-3.5 text-[clamp(1.6rem,6vw,2.6rem)] transition-colors hover:text-volt-light ${
+                            menuActive ? "text-volt-light" : "text-white"
                           }`}
                         >
                           {menu.label}
@@ -420,7 +374,7 @@ export function Nav() {
                                   key={item.href}
                                   href={item.href}
                                   onClick={() => setOpen(false)}
-                                  className="flex items-center justify-between gap-3 py-2.5 pr-2 text-[0.92rem] text-white/65 transition-colors hover:text-volt"
+                                  className="flex items-center justify-between gap-3 py-2.5 pr-2 text-[0.92rem] text-white/65 transition-colors hover:text-volt-light"
                                 >
                                   <span>{item.label}</span>
                                   <span className="font-sans text-[0.72rem] text-white/30">{item.meta}</span>
@@ -429,7 +383,7 @@ export function Nav() {
                               <Link
                                 href={menu.href}
                                 onClick={() => setOpen(false)}
-                                className="mt-1 inline-flex w-fit items-center gap-2 font-sans text-[0.8rem] font-medium text-volt"
+                                className="mt-1 inline-flex w-fit items-center gap-2 font-sans text-[0.8rem] font-medium text-volt-light"
                               >
                                 View all {menu.label}
                                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -447,18 +401,18 @@ export function Nav() {
                 href="/chargers"
                 onClick={() => setOpen(false)}
                 aria-current={isActive("/chargers") ? "page" : undefined}
-                className={`mt-1 flex items-center justify-between border-b border-white/12 py-3 transition-colors hover:text-volt ${
-                  isActive("/chargers") ? "text-volt" : "text-white"
+                className={`mt-1 flex items-center justify-between border-b border-white/12 py-3 transition-colors hover:text-volt-light ${
+                  isActive("/chargers") ? "text-volt-light" : "text-white"
                 }`}
               >
                 <span className="display text-[clamp(1.6rem,6vw,2.6rem)]">Chargers</span>
-                <span className="font-sans font-medium text-[0.7rem] text-white/35">NEW</span>
+                <span className="eyebrow text-white/35">NEW</span>
               </Link>
 
               <Link
                 href="/products/tbs-san-cell"
                 onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center gap-2 border-b border-gold/60 pb-1 font-sans text-[0.9rem] font-semibold text-gold transition-colors hover:text-white"
+                className="mt-2 inline-flex items-center gap-2 border-b border-white/40 pb-1 font-sans text-[0.9rem] font-semibold text-white transition-colors hover:text-white"
               >
                 ★ TBS SAN Cell · Best Seller
               </Link>
@@ -479,13 +433,13 @@ export function Nav() {
                       className="group flex items-baseline justify-between border-b border-white/12 py-3"
                     >
                       <span
-                        className={`display text-[clamp(1.4rem,5vw,2.1rem)] transition-colors group-hover:text-volt ${
-                          isActive(link.href) ? "text-volt" : "text-white"
+                        className={`display text-[clamp(1.4rem,5vw,2.1rem)] transition-colors group-hover:text-volt-light ${
+                          isActive(link.href) ? "text-volt-light" : "text-white"
                         }`}
                       >
                         {link.label}
                       </span>
-                      <span className="font-sans font-medium text-[0.7rem] text-white/35">
+                      <span className="eyebrow text-white/35">
                         0{index + 1}
                       </span>
                     </Link>

@@ -29,7 +29,7 @@ export default function FAQPage() {
       <PageCta
         title={
           <>
-            Still <em className="heading-gloss accent-serif font-normal text-royal">unsure?</em>
+            Still <em className="accent-serif text-royal">unsure?</em>
           </>
         }
         copy="Tell us the vehicle, the city and what you need. We will answer directly and point you to the nearest authorised dealer."

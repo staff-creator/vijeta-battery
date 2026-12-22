@@ -37,7 +37,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
       <section className="section-y bg-white">
         <div className="container-x">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="font-sans text-[0.78rem] text-ink/45">
+            <nav aria-label="Breadcrumb" className="eyebrow text-ink/45">
               <Link href="/" className="hover:text-royal">Home</Link>
               <span className="px-2">/</span>
               <Link href="/products" className="hover:text-royal">Products</Link>
@@ -48,10 +48,10 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
 
           <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
             <Reveal>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">{group.eyebrow}</p>
+              <p className="eyebrow text-royal">{group.eyebrow}</p>
               <h1 className="mt-5 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98]">
                 {group.name.split(" ").slice(0, -1).join(" ")}{" "}
-                <em className="heading-gloss accent-serif font-normal text-royal">
+                <em className="accent-serif text-royal">
                   {group.name.split(" ").slice(-1)[0]}.
                 </em>
               </h1>
@@ -70,7 +70,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
 
             <Reveal delay={0.08}>
               <div
-                className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-royal/12 bg-gradient-to-b from-white via-[#f4f7ff] to-[#e3e9f9] ${
+                className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-royal/12 bg-card ${
                   group.image ? "" : "blueprint p-6"
                 }`}
               >
@@ -94,7 +94,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
             <div className="mt-12 grid gap-px border border-royal/12 bg-royal/10 sm:grid-cols-3">
               {group.stats.map((stat) => (
                 <div key={stat.label} className="bg-white px-5 py-6 sm:px-7">
-                  <p className="font-sans text-[0.72rem] font-medium text-ink/45">{stat.label}</p>
+                  <p className="eyebrow text-ink/45">{stat.label}</p>
                   <p className="mt-2 text-[clamp(1.15rem,2vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
                     {stat.value}
                   </p>
@@ -109,7 +109,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
         <div className="container-x">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">The range</p>
+              <p className="eyebrow text-royal">The range</p>
               <h2 className="mt-3 max-w-[24ch] text-[clamp(2rem,4vw,3.2rem)] leading-[1.05]">
                 {group.series.length} ways to keep the lights on.
               </h2>
@@ -129,20 +129,20 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
                   href={getSeriesHref(series)}
                   className="torch-card group flex h-full flex-col p-5"
                 >
-                  <div className="relative flex h-[13rem] items-center justify-center overflow-hidden bg-gradient-to-b from-white to-[#e8eefc]">
+                  <div className="relative flex h-[13rem] items-center justify-center overflow-hidden bg-card">
                     {productImage ? (
                       <Image
                         src={productImage}
                         alt={`VIJETA ${series.name}`}
                         fill
                         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 30vw"
-                        className="object-cover object-[50%_62%] transition-transform duration-700 group-hover:scale-[1.04]"
+                        className="object-cover object-[50%_62%] transition-transform duration-700 "
                       />
                     ) : (
                       <PowerVisual kind={series.kind} uid={`card-${series.slug}`} className="h-full w-full p-3" title={`${series.name} illustration`} />
                     )}
                   </div>
-                  <p className="mt-5 font-sans text-[0.72rem] font-medium text-royal">{series.waveform}</p>
+                  <p className="mt-5 eyebrow text-royal">{series.waveform}</p>
                   <h3 className="mt-2 text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">{series.name}</h3>
                   <p className="mt-2 text-[0.88rem] leading-relaxed text-ink/60">{series.tagline}</p>
                   <dl className="mt-5 grid grid-cols-2 gap-3 text-[0.78rem]">
@@ -155,9 +155,9 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
                       <dd className="mt-0.5 font-medium text-ink/80">{series.warranty}</dd>
                     </div>
                   </dl>
-                  <span className="mt-auto flex items-center justify-between gap-3 border-t border-royal/12 pt-5 font-sans text-[0.78rem] font-medium text-royal">
+                  <span className="mt-auto flex items-center justify-between gap-3 border-t border-royal/12 pt-5 eyebrow text-royal">
                     View series
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 " />
                   </span>
                 </Link>
               </Reveal>
@@ -170,7 +170,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
       <section className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">How to choose</p>
+            <p className="eyebrow text-royal">How to choose</p>
             <h2 className="mt-3 max-w-[20ch] text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.06]">
               Three decisions, made simple.
             </h2>
@@ -180,7 +180,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
             <div className="flex flex-col">
               {(chooser[group.slug] ?? []).map((item, index) => (
                 <div key={item.title} className="flex gap-5 border-b border-line py-5 first:pt-0 last:border-0">
-                  <span className="font-sans text-[0.78rem] font-medium text-royal">0{index + 1}</span>
+                  <span className="eyebrow text-royal">0{index + 1}</span>
                   <div>
                     <h3 className="text-[1.05rem] font-semibold text-ink">{item.title}</h3>
                     <p className="mt-1.5 text-[0.9rem] leading-relaxed text-ink/60">{item.copy}</p>
@@ -205,7 +205,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
               </thead>
               <tbody>
                 {group.series.map((series, index) => (
-                  <tr key={series.slug} className={index % 2 ? "bg-[#f7f9ff]" : "bg-white"}>
+                  <tr key={series.slug} className={index % 2 ? "bg-card" : "bg-white"}>
                     <td className="whitespace-nowrap px-4 py-3 font-semibold text-ink">
                       <Link href={getSeriesHref(series)} className="hover:text-royal">{series.name}</Link>
                     </td>
@@ -232,7 +232,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
                 className="group flex items-center justify-between gap-4 border border-royal/12 bg-white px-5 py-4 transition-colors hover:border-royal/40"
               >
                 <span className="text-[1.05rem] font-semibold text-ink">{item.name}</span>
-                <ArrowUpRight className="h-4 w-4 text-royal transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowUpRight className="h-4 w-4 text-royal transition-transform duration-300 " />
               </Link>
             ))}
           </div>
@@ -244,7 +244,7 @@ export function HomePowerCategory({ group }: { group: HomePowerGroup }) {
           <>
             Not sure which one
             <br />
-            <em className="heading-gloss accent-serif font-normal text-royal">fits your home?</em>
+            <em className="accent-serif text-royal">fits your home?</em>
           </>
         }
         copy="Send us your appliances, outage hours and pin code. We will recommend the right series and point you to the nearest VIJETA dealer."

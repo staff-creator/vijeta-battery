@@ -34,7 +34,7 @@ export function BlogCards() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="font-sans text-[0.72rem] font-medium text-royal">{article.tag}</span>
+                  <span className="eyebrow text-royal">{article.tag}</span>
                   <h3 className="mt-3 text-[1.22rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
                     {article.title}
                   </h3>

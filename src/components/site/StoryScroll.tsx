@@ -22,7 +22,7 @@ export function StoryScroll({ variant = "about" }: { variant?: "about" | "home" 
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <div className="container-x grid w-full gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="self-start">
-            <p className="font-sans text-[0.75rem] font-medium text-white/50">
+            <p className="eyebrow text-white/50">
               {variant === "home" ? "Why VIJETA" : "Why VIJETA"}
             </p>
             <h2 className="mt-4 max-w-[14ch] text-[clamp(2rem,3.6vw,3.2rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
@@ -57,7 +57,7 @@ export function StoryScroll({ variant = "about" }: { variant?: "about" | "home" 
                 exit={{ opacity: 0, y: -18 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p className="font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-volt">
+                <p className="eyebrow text-volt">
                   {panel.label}
                 </p>
                 <h3 className="mt-4 max-w-[18ch] text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.02em]">

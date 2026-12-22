@@ -72,16 +72,16 @@ export function FactoryMachineryGrid() {
               <figure className="group/card">
                 <ImageFrame
                   image={image}
-                  className="aspect-[3/2] w-full rounded-2xl shadow-[0_30px_70px_-60px_rgba(8,11,20,0.65)] sm:rounded-3xl"
+                  className="aspect-[3/2] w-full rounded-2xl sm:rounded-3xl"
                   imageClassName="group-hover/card:scale-[1.06]"
                   sizes="(max-width: 768px) 92vw, 46vw"
                   direction={index % 2 === 0 ? "from-left" : "from-right"}
                 >
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-ink/25"
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/35 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm sm:left-5 sm:top-5">
+                  <span className="absolute left-4 top-4 rounded-sm border border-white/25 bg-ink/35 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm sm:left-5 sm:top-5">
                     {String(index + 1).padStart(2, "0")} / 02
                   </span>
                 </ImageFrame>

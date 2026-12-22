@@ -52,7 +52,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="section-y bg-white">
         <div className="container-x">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="font-sans text-[0.78rem] text-ink/45">
+            <nav aria-label="Breadcrumb" className="eyebrow text-ink/45">
               <Link href="/" className="hover:text-royal">Home</Link>
               <span className="px-2">/</span>
               <Link href="/products" className="hover:text-royal">Products</Link>
@@ -63,26 +63,26 @@ export default async function ProductDetailPage({ params }: Props) {
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <Reveal>
-              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-b from-white to-[#e8eefc] p-8">
+              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-card p-8">
                 <Image src={product.detailImage ?? product.image} alt={product.name} fill sizes="(max-width:1024px) 90vw, 50vw" className="object-contain p-8" priority />
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">{product.category}</p>
+              <p className="eyebrow text-royal">{product.category}</p>
               <h1 className="mt-4 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
                 {product.name}
               </h1>
               {product.badge && (
-                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink">
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-royal px-3 py-1 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white">
                   ★ {product.badge}
                 </span>
               )}
               <p className="mt-6 text-[1.05rem] leading-[1.8] text-ink/65">{product.intro}</p>
 
               {product.featured && (
-                <div className="mt-6 rounded-2xl border border-gold/30 bg-[#fbf7ee] p-5">
-                  <p className="font-sans text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-[#7a5c1f]">
+                <div className="mt-6 rounded-2xl border border-royal/30 bg-card p-5">
+                  <p className="font-sans text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-royal">
                     Why this one leads
                   </p>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-ink/70">
@@ -92,7 +92,7 @@ export default async function ProductDetailPage({ params }: Props) {
               )}
 
               {product.note && (
-                <div className="mt-7 rounded-xl border border-royal/15 bg-[#eef3ff] p-5 text-[0.92rem] leading-relaxed text-ink/70">
+                <div className="mt-7 rounded-xl border border-royal/15 bg-card p-5 text-[0.92rem] leading-relaxed text-ink/70">
                   {product.note}
                 </div>
               )}
@@ -109,7 +109,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <section className="border-t border-line bg-white section-y">
           <div className="container-x">
             <Reveal>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">Choosing the right cell</p>
+              <p className="eyebrow text-royal">Choosing the right cell</p>
               <h2 className="mt-3 text-[clamp(1.8rem,3.5vw,2.8rem)] font-semibold tracking-[-0.02em] text-ink">
                 {product.compare.title}
               </h2>
@@ -123,7 +123,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="mt-8 overflow-x-auto rounded-2xl border border-royal/12 bg-white">
                 <table className="w-full min-w-[34rem] border-collapse text-left text-[0.85rem]">
                   <thead>
-                    <tr className="bg-[#eef3ff]">
+                    <tr className="bg-card">
                       <th className="whitespace-nowrap px-5 py-4 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-ink/50">
                         Specification
                       </th>
@@ -157,7 +157,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <div className="container-x">
             {product.atAGlance && (
               <Reveal>
-                <p className="font-sans text-[0.78rem] font-medium text-royal">At a glance</p>
+                <p className="eyebrow text-royal">At a glance</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {product.atAGlance.map((item) => (
                     <div key={item.label} className="rounded-xl border border-royal/12 bg-white p-4">
@@ -171,9 +171,9 @@ export default async function ProductDetailPage({ params }: Props) {
 
             {product.materials && (
               <Reveal className="mt-12">
-                <p className="font-sans text-[0.78rem] font-medium text-royal">Inside the cell</p>
+                <p className="eyebrow text-royal">Inside the cell</p>
                 <h2 className="mt-3 text-[clamp(1.8rem,3.5vw,2.8rem)] font-semibold tracking-[-0.02em] text-ink">
-                  What it is <em className="heading-gloss accent-serif font-normal text-royal">made of.</em>
+                  What it is <em className="accent-serif text-royal">made of.</em>
                 </h2>
                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {product.materials.map((item) => (
@@ -188,7 +188,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
             {product.quality && (
               <Reveal className="mt-12">
-                <p className="font-sans text-[0.78rem] font-medium text-royal">Quality &amp; standards</p>
+                <p className="eyebrow text-royal">Quality &amp; standards</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {product.quality.map((item) => (
                     <div key={item} className="flex items-start gap-3 rounded-xl border border-royal/12 bg-white p-4 text-[0.9rem] leading-relaxed text-ink/65">
@@ -206,17 +206,17 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="section-y bg-paper">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">Applications</p>
+            <p className="eyebrow text-royal">Applications</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {product.applications.map((item) => (
-                <span key={item} className="rounded-full border border-royal/15 bg-white px-3 py-1.5 font-sans text-[0.78rem] font-medium text-royal">
+                <span key={item} className="rounded-sm border border-royal/15 bg-white px-3 py-1.5 eyebrow text-royal">
                   {item}
                 </span>
               ))}
             </div>
           </Reveal>
           <Reveal delay={0.06}>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">Key features</p>
+            <p className="eyebrow text-royal">Key features</p>
             <ul className="mt-5 flex flex-col gap-3">
               {product.features.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[0.9rem] leading-relaxed text-ink/65">
@@ -230,7 +230,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
         {product.userBenefits && (
           <Reveal className="container-x mt-12">
-            <p className="font-sans text-[0.78rem] font-medium text-royal">User benefits</p>
+            <p className="eyebrow text-royal">User benefits</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {product.userBenefits.map((item) => (
                 <div key={item} className="rounded-xl border border-royal/12 bg-white p-4 text-[0.86rem] leading-relaxed text-ink/65">
@@ -246,7 +246,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <section className="section-y bg-white">
           <div className="container-x">
             <Reveal>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">Technical data sheet</p>
+              <p className="eyebrow text-royal">Technical data sheet</p>
               <h2 className="mt-3 text-[clamp(1.8rem,3.5vw,3rem)] font-semibold tracking-[-0.02em] text-ink">
                 Specifications
               </h2>
@@ -263,7 +263,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   </thead>
                   <tbody>
                     {product.table.rows.map((row, index) => (
-                      <tr key={row[0]} className={index % 2 ? "bg-[#f7f9ff]" : "bg-white"}>
+                      <tr key={row[0]} className={index % 2 ? "bg-card" : "bg-white"}>
                         {row.map((cell, cellIndex) => (
                           <td key={cellIndex} className={`whitespace-nowrap px-4 py-3 ${cellIndex === 0 ? "font-semibold text-ink" : "text-ink/65"}`}>
                             {cell}

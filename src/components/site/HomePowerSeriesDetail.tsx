@@ -32,7 +32,7 @@ export function HomePowerSeriesDetail({
       <section className="section-y bg-white">
         <div className="container-x">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="font-sans text-[0.78rem] text-ink/45">
+            <nav aria-label="Breadcrumb" className="eyebrow text-ink/45">
               <Link href="/" className="hover:text-royal">Home</Link>
               <span className="px-2">/</span>
               <Link href="/products" className="hover:text-royal">Products</Link>
@@ -46,7 +46,7 @@ export function HomePowerSeriesDetail({
           <div className="mt-10 grid gap-12 lg:grid-cols-[0.95fr_1fr] lg:gap-16">
             <Reveal>
               <div
-                className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-royal/12 bg-gradient-to-b from-white via-[#f4f7ff] to-[#e3e9f9] ${
+                className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-royal/12 bg-card ${
                   productImage ? "" : "blueprint p-6"
                 }`}
               >
@@ -71,10 +71,10 @@ export function HomePowerSeriesDetail({
             </Reveal>
 
             <Reveal delay={0.08}>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">{group.name}</p>
+              <p className="eyebrow text-royal">{group.name}</p>
               <h1 className="mt-4 text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1.02]">
                 {series.name.split(" ").slice(0, -1).join(" ")}{" "}
-                <em className="heading-gloss accent-serif font-normal text-royal">
+                <em className="accent-serif text-royal">
                   {series.name.split(" ").slice(-1)[0]}.
                 </em>
               </h1>
@@ -83,7 +83,7 @@ export function HomePowerSeriesDetail({
               <div className="mt-8 grid gap-px border border-royal/12 bg-royal/10 sm:grid-cols-3">
                 {facts.map((fact) => (
                   <div key={fact.label} className="bg-white px-4 py-5">
-                    <p className="font-sans text-[0.7rem] font-medium text-ink/40">{fact.label}</p>
+                    <p className="eyebrow text-ink/40">{fact.label}</p>
                     <p className="mt-1.5 text-[0.92rem] font-semibold leading-snug text-ink">{fact.value}</p>
                   </div>
                 ))}
@@ -104,7 +104,7 @@ export function HomePowerSeriesDetail({
 
           {series.note && (
             <Reveal delay={0.12}>
-              <p className="mt-10 max-w-[52rem] border-l-2 border-gold bg-[#faf7ef] px-5 py-4 text-[0.86rem] leading-relaxed text-ink/65">
+              <p className="mt-10 max-w-[52rem] border-l-2 border-royal bg-card px-5 py-4 text-[0.86rem] leading-relaxed text-ink/65">
                 {series.note}
               </p>
             </Reveal>
@@ -115,7 +115,7 @@ export function HomePowerSeriesDetail({
       <section className="section-y bg-paper">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">About the series</p>
+            <p className="eyebrow text-royal">About the series</p>
             <h2 className="mt-3 max-w-[22ch] text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.06]">
               Built for the way Indian homes use power.
             </h2>
@@ -129,11 +129,11 @@ export function HomePowerSeriesDetail({
           </Reveal>
 
           <Reveal delay={0.06}>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">What makes it different</p>
+            <p className="eyebrow text-royal">What makes it different</p>
             <ul className="mt-5 flex flex-col">
               {series.features.map((feature, index) => (
                 <li key={feature} className="flex gap-4 border-b border-line py-4 first:pt-0 last:border-0">
-                  <span className="mt-0.5 font-sans text-[0.72rem] font-medium text-royal">
+                  <span className="mt-0.5 eyebrow text-royal">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[0.92rem] leading-relaxed text-ink/70">{feature}</span>
@@ -144,7 +144,7 @@ export function HomePowerSeriesDetail({
         </div>
 
         <Reveal className="container-x mt-12">
-          <p className="font-sans text-[0.78rem] font-medium text-royal">Benefits built for you</p>
+          <p className="eyebrow text-royal">Benefits built for you</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {series.benefits.map((benefit) => (
               <div
@@ -161,7 +161,7 @@ export function HomePowerSeriesDetail({
       <section className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <Reveal>
-            <p className="font-sans text-[0.78rem] font-medium text-royal">Where it works</p>
+            <p className="eyebrow text-royal">Where it works</p>
             <h2 className="mt-3 text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.08]">A perfect fit for</h2>
           </Reveal>
           <Reveal delay={0.06}>
@@ -169,7 +169,7 @@ export function HomePowerSeriesDetail({
               {series.applications.map((item) => (
                 <span
                   key={item}
-                  className="border border-royal/15 bg-[#f7f9ff] px-4 py-2 font-sans text-[0.82rem] font-medium text-royal"
+                  className="border border-royal/15 bg-card px-4 py-2 font-sans text-[0.82rem] font-medium text-royal"
                 >
                   {item}
                 </span>
@@ -180,7 +180,7 @@ export function HomePowerSeriesDetail({
 
         {series.table && (
           <Reveal className="container-x mt-12">
-            <p className="font-sans text-[0.78rem] font-medium text-royal">Pairing guide</p>
+            <p className="eyebrow text-royal">Pairing guide</p>
             <h2 className="mt-3 text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.08]">
               Home UPS &amp; lithium battery combo chart
             </h2>
@@ -197,7 +197,7 @@ export function HomePowerSeriesDetail({
                 </thead>
                 <tbody>
                   {series.table.rows.map((row, index) => (
-                    <tr key={row[0]} className={index % 2 ? "bg-[#f7f9ff]" : "bg-white"}>
+                    <tr key={row[0]} className={index % 2 ? "bg-card" : "bg-white"}>
                       {row.map((cell, cellIndex) => (
                         <td
                           key={cellIndex}
@@ -228,7 +228,7 @@ export function HomePowerSeriesDetail({
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-sans text-[0.78rem] font-medium text-royal">More from {group.name}</p>
+              <p className="eyebrow text-royal">More from {group.name}</p>
               <h2 className="mt-3 text-[clamp(1.8rem,3.2vw,2.7rem)] leading-[1.06]">
                 Compare the other series.
               </h2>
@@ -248,9 +248,9 @@ export function HomePowerSeriesDetail({
                 >
                   <span>
                     <span className="block text-[1.05rem] font-semibold text-ink">{item.name}</span>
-                    <span className="mt-1 block font-sans text-[0.76rem] text-ink/45">{item.range}</span>
+                    <span className="mt-1 block eyebrow text-ink/45">{item.range}</span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-royal transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-royal transition-transform duration-300 " />
                 </Link>
               </Reveal>
             ))}
@@ -263,7 +263,7 @@ export function HomePowerSeriesDetail({
           <>
             Ready to size your
             <br />
-            <em className="heading-gloss accent-serif font-normal text-royal">home backup?</em>
+            <em className="accent-serif text-royal">home backup?</em>
           </>
         }
         copy={`Tell us your load and outage hours. We will confirm whether ${series.name} is the right fit and connect you with a VIJETA dealer.`}

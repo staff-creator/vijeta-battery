@@ -426,7 +426,7 @@ export function ChatWidget() {
           aria-label="Open chat with VIJETA Service Assistant"
           aria-hidden={atContact || undefined}
           inert={atContact}
-          className={`fixed bottom-[80px] right-4 z-50 flex items-center gap-2 rounded-full bg-royal px-3.5 py-2.5 text-white shadow-[0_16px_38px_-16px_rgba(20,54,200,0.95)] transition-all duration-300 hover:bg-royal-deep sm:bottom-[84px] sm:right-6 sm:px-4 ${
+          className={`fixed bottom-[80px] right-4 z-50 flex items-center gap-2 rounded-sm bg-royal px-3.5 py-2.5 text-white  transition-all duration-300 hover:bg-royal-deep sm:bottom-[84px] sm:right-6 sm:px-4 ${
             paused ? "vjchat-paused" : ""
           } ${atContact ? "pointer-events-none translate-y-2 opacity-0" : "opacity-100"}`}
         >
@@ -454,14 +454,14 @@ export function ChatWidget() {
             role="dialog"
             aria-modal={isMobile ? true : undefined}
             aria-label="VIJETA Service Assistant chat"
-            className={`fixed inset-0 z-[60] flex flex-col overflow-hidden bg-paper pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-[0_30px_80px_-20px_rgba(8,11,20,0.5)] transition-all duration-300 ease-out sm:inset-y-4 sm:right-4 sm:left-auto sm:w-[420px] sm:rounded-3xl sm:pt-0 sm:pb-0 ${
+            className={`fixed inset-0 z-[60] flex flex-col overflow-hidden bg-paper pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-[0_12px_40px_-12px_rgba(12,15,23,0.25)] transition-all duration-300 ease-out sm:inset-y-4 sm:right-4 sm:left-auto sm:w-[420px] sm:rounded-3xl sm:pt-0 sm:pb-0 ${
               shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
             }`}
           >
             <header className="shrink-0 bg-royal px-4 py-3 text-white sm:px-5">
               <div className="flex items-center gap-2">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-extrabold leading-none tracking-[0.18em]">
+                  <span className="block text-[15px] font-semibold leading-none tracking-[0.18em]">
                     VIJETA
                   </span>
                   <span className="mt-1 block text-[11px] font-medium text-white/70">
@@ -538,7 +538,7 @@ export function ChatWidget() {
                                   href={link.href}
                                   target={external ? "_blank" : undefined}
                                   rel={external ? "noopener noreferrer" : undefined}
-                                  className="inline-flex items-center gap-1 rounded-full border border-royal/25 bg-mist/70 px-2.5 py-1 text-[11px] font-semibold text-royal transition-colors hover:bg-royal hover:text-white"
+                                  className="inline-flex items-center gap-1 rounded-sm border border-royal/25 bg-mist/70 px-2.5 py-1 text-[11px] font-semibold text-royal transition-colors hover:bg-royal hover:text-white"
                                 >
                                   {link.label}
                                   <ArrowIcon />
@@ -562,7 +562,7 @@ export function ChatWidget() {
                       key={chip}
                       type="button"
                       onClick={() => send(chip)}
-                      className="rounded-full border border-royal/25 bg-white px-3 py-1.5 text-[12px] font-medium text-royal transition-colors hover:border-royal hover:bg-mist"
+                      className="rounded-sm border border-royal/25 bg-white px-3 py-1.5 text-[12px] font-medium text-royal transition-colors hover:border-royal hover:bg-mist"
                     >
                       {chip}
                     </button>
@@ -612,7 +612,7 @@ export function ChatWidget() {
                 <button
                   type="button"
                   onClick={endChat}
-                  className="shrink-0 rounded-full border border-royal/20 bg-white px-2.5 py-1 font-sans text-[10px] font-semibold text-royal transition-colors hover:border-royal hover:bg-mist"
+                  className="shrink-0 rounded-sm border border-royal/20 bg-white px-2.5 py-1 font-sans text-[10px] font-semibold text-royal transition-colors hover:border-royal hover:bg-mist"
                 >
                   End chat
                 </button>

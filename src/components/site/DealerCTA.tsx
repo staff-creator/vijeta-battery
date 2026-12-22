@@ -17,7 +17,7 @@ export function DealerCTA({ href = "/dealership", label = "Explore dealership" }
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-80" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(22,56,198,0.45),transparent_65%)]"
+        className="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-sm hidden"
       />
 
       <div className="container-x relative section-y">
@@ -25,10 +25,10 @@ export function DealerCTA({ href = "/dealership", label = "Explore dealership" }
           <div className="lg:col-span-7">
             <Reveal>
               <p className="eyebrow text-white/40">For the trade</p>
-              <h2 className="mt-5 max-w-[16ch] text-[clamp(2.8rem,6vw,5.4rem)] text-white">
+              <h2 className="mt-5 max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] text-white">
                 Sell batteries that
                 <br />
-                <em className="heading-gloss accent-serif font-normal text-volt-light">don’t come back.</em>
+                <em className="accent-serif text-volt-light">don’t come back.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -42,13 +42,13 @@ export function DealerCTA({ href = "/dealership", label = "Explore dealership" }
 
           <div className="lg:col-span-5 lg:pt-12">
             <Reveal delay={0.12}>
-              <div className="border border-white/15 p-6 backdrop-blur-[2px]">
-                <p className="eyebrow text-white/35">The conversation</p>
+              <div className="bg-royal p-7">
+                <p className="eyebrow text-white/70">The conversation</p>
                 <ul className="mt-4 space-y-3">
                   {["Territory & distribution", "Stock planning", "Warranty support"].map(
                     (item) => (
-                      <li key={item} className="flex items-center gap-3 border-b border-white/10 pb-3 text-[0.88rem] text-white/75">
-                        <span aria-hidden="true" className="h-1 w-1 bg-volt" />
+                      <li key={item} className="flex items-center gap-3 border-b border-white/20 pb-3 text-[0.9rem] text-white">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 bg-white" />
                         {item}
                       </li>
                     ),
@@ -64,13 +64,13 @@ export function DealerCTA({ href = "/dealership", label = "Explore dealership" }
                     href={dealerWhatsApp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 border border-white/20 py-3 text-[0.82rem] font-medium text-white/75 transition-colors hover:border-white/50 hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 border border-white/40 py-3 text-[0.82rem] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-royal"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     Or message the sales line
                   </a>
                 </div>
-                <p className="mt-4 text-center font-sans font-medium text-[0.72rem] text-white/30">
+                <p className="mt-4 text-center eyebrow text-white/70">
                   {site.phonePrimaryLabel}
                 </p>
               </div>

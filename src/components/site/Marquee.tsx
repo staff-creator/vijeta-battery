@@ -1,5 +1,3 @@
-import { Bolt } from "@/components/ui/Icons";
-
 const items = [
   "Cars & SUVs",
   "Tractors",
@@ -15,10 +13,10 @@ function Row({ hidden = false }: { hidden?: boolean }) {
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item) => (
         <span key={item} className="flex items-center">
-          <span className="whitespace-nowrap px-7 font-sans font-medium text-[0.78rem] text-white/75">
+          <span className="whitespace-nowrap px-8 eyebrow text-white/75">
             {item}
           </span>
-          <Bolt className="h-3 w-3 shrink-0 text-volt" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-royal" />
         </span>
       ))}
     </div>
@@ -27,7 +25,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 
 export function Marquee() {
   return (
-    <section aria-label="Applications" className="marquee border-y border-white/10 bg-ink py-4">
+    <section aria-label="Applications" className="marquee bg-ink py-3.5">
       <div className="marquee-track">
         <Row />
         <Row hidden />

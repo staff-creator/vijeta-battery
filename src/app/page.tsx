@@ -77,7 +77,7 @@ export default function Home() {
             <>
               Not sure which battery
               <br />
-              fits <em className="heading-gloss accent-serif font-normal text-royal">yours?</em>
+              fits <em className="accent-serif text-royal">yours?</em>
             </>
           }
           copy="Send us the make, model and fuel type. We will confirm the right series and point you to the nearest authorised dealer."

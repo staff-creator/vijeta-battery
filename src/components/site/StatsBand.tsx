@@ -78,19 +78,19 @@ export function StatsBand({
     <section
       id="stats"
       aria-labelledby="stats-title"
-      className="relative overflow-hidden border-y border-royal/10 bg-[linear-gradient(180deg,#e9efff_0%,#f4f8ff_55%,#ffffff_100%)]"
+      className="relative overflow-hidden border-y border-royal/10 bg-card"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-48 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(20,54,200,0.10),transparent_64%)]"
+        className="pointer-events-none absolute -right-40 -top-48 h-[560px] w-[560px] rounded-sm hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(20,54,200,0.06),transparent_68%)]"
+        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-sm hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-royal/10 lg:block"
+        className="pointer-events-none absolute -right-24 top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full hidden border border-royal/10 lg:block"
       />
 
       <div className="container-x relative py-14 sm:py-16 lg:py-20">
@@ -114,7 +114,7 @@ export function StatsBand({
           >
             Numbers we can
             <br />
-            stand <em className="heading-gloss accent-serif font-normal text-royal">behind.</em>
+            stand <em className="accent-serif text-royal">behind.</em>
           </motion.h2>
 
           <motion.div
@@ -146,7 +146,7 @@ export function StatsBand({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.6, delay: statIndex * 0.07, ease }}
-              className="group border-t border-royal/20 pt-5 transition-transform duration-500 hover:-translate-y-1"
+              className="group border-t border-royal/20 pt-5 transition-transform duration-500 "
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="display text-[clamp(2.8rem,5.2vw,4.7rem)] leading-[0.82] text-royal">
@@ -156,7 +156,7 @@ export function StatsBand({
                   {String(statIndex + 1).padStart(2, "0")}
                 </span>
               </div>
-              <p className="mt-4 font-sans font-medium text-[0.75rem] text-ink/70">
+              <p className="mt-4 eyebrow text-ink/70">
                 {stat.label}
               </p>
               <p className="mt-2 max-w-[18ch] text-[0.78rem] leading-relaxed text-ink/45">
@@ -166,7 +166,7 @@ export function StatsBand({
           ))}
         </div>
 
-        <p className="mt-12 border-t border-royal/15 pt-5 font-sans font-medium text-[0.72rem] text-ink/40 lg:mt-14">
+        <p className="mt-12 border-t border-royal/15 pt-5 eyebrow text-ink/40 lg:mt-14">
           VIJETA · Vijeta Accumulators and New Technologies · M.P. · India — manufacturing since 1988
         </p>
       </div>

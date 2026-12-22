@@ -17,7 +17,7 @@ export function AboutHero() {
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-60" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(20,54,200,0.28),transparent_66%)]"
+        className="pointer-events-none absolute -right-24 top-10 h-[420px] w-[420px] rounded-sm hidden"
       />
 
       <div className="container-x relative pb-14 pt-24 sm:pb-16 lg:pb-20 lg:pt-32">
@@ -50,7 +50,7 @@ export function AboutHero() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.28, ease }}
                 >
-                  <em className="heading-gloss accent-serif font-normal not-italic text-volt-light">
+                  <em className="accent-serif not-italic text-volt-light">
                     {aboutHero.line2}
                   </em>
                 </motion.span>
@@ -105,7 +105,7 @@ export function AboutHero() {
             transition={{ duration: 0.9, delay: 0.22, ease }}
             className="order-first lg:order-none lg:col-span-6"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-white/12 bg-ink-soft shadow-[0_50px_100px_-55px_rgba(20,54,200,0.75)] sm:aspect-[16/9] lg:aspect-[4/3]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-white/12 bg-ink-soft sm:aspect-[16/9] lg:aspect-[4/3]">
               <video
                 ref={video.ref}
                 src={video.src}
@@ -120,7 +120,7 @@ export function AboutHero() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-white/10"
+                className="pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset ring-white/10"
               />
             </div>
           </motion.div>

@@ -52,7 +52,7 @@ export function FactoryFeatureSection({
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-royal/35 to-transparent"
+        className="absolute inset-x-0 top-0 h-px bg-line"
       />
       {/* Even, full-section depth. No radial mask — a masked overlay made the
           section read as half-faded when it met the fold. */}
@@ -68,7 +68,7 @@ export function FactoryFeatureSection({
           <VideoFrame
             {...video}
             direction={mediaDirection}
-            className={`relative aspect-[16/9] w-full rounded-2xl shadow-[0_30px_70px_-55px_rgba(8,11,20,0.6)] ring-1 ring-ink/5 sm:rounded-3xl ${
+            className={`relative aspect-[16/9] w-full rounded-2xl  ring-1 ring-ink/5 sm:rounded-3xl ${
               reverse
                 ? "lg:col-start-6 lg:col-span-7 lg:row-start-1"
                 : "lg:col-start-1 lg:col-span-7 lg:row-start-1"
@@ -78,11 +78,11 @@ export function FactoryFeatureSection({
             {/* Static cinematic grade: bottom shade + vignette. No hover motion. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-ink/20"
+              className="pointer-events-none absolute inset-0 bg-ink/45"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-70 [background:radial-gradient(ellipse_at_center,transparent_38%,rgba(8,11,20,0.55)_100%)]"
+              className="pointer-events-none absolute inset-0 opacity-70 hidden"
             />
             {/* Framing marks. */}
             <span
@@ -97,7 +97,7 @@ export function FactoryFeatureSection({
               aria-hidden="true"
               className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 rounded-bl-sm border-b border-l border-white/45 sm:bottom-5 sm:left-5"
             />
-            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-white/25 bg-ink/35 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm sm:bottom-5 sm:right-5">
+            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-sm border border-white/25 bg-ink/35 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm sm:bottom-5 sm:right-5">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/85" />
               Muted loop
             </span>
@@ -124,7 +124,7 @@ export function FactoryFeatureSection({
               <div className="relative mt-5">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[7rem] font-bold leading-none tracking-[-0.08em] text-royal/[0.06] sm:text-[9rem]"
+                  className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[7rem] font-semibold leading-none tracking-[-0.08em] text-royal/[0.06] sm:text-[9rem]"
                 >
                   {number}
                 </span>

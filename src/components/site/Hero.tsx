@@ -31,11 +31,11 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-[76px]">
       <div
         aria-hidden="true"
-        className="blueprint pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_60%_35%,black_20%,transparent_72%)]"
+        className="hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(22,56,198,0.1),transparent_65%)]"
+        className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-sm hidden"
       />
 
       <div className="container-x relative grid min-h-[calc(100svh-76px)] items-center gap-6 pb-14 pt-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-4 lg:pb-10 lg:pt-6">
@@ -62,7 +62,7 @@ export function Hero() {
             </span>
             <span className="block overflow-hidden pb-[0.04em]">
               <motion.span variants={line} className="block">
-                the whole <em className="heading-gloss accent-serif font-normal text-royal">story.</em>
+                the whole <em className="accent-serif text-royal">story.</em>
               </motion.span>
             </span>
           </h1>
@@ -95,10 +95,10 @@ export function Hero() {
               { value: "1988", label: "Same plant since" },
             ].map((item) => (
               <div key={item.label} className="pr-3">
-                <p className="font-display text-[1.05rem] font-bold tracking-tight text-ink">
+                <p className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
                   {item.value}
                 </p>
-                <p className="mt-0.5 font-sans font-medium text-[0.72rem] text-ink/45 sm:text-[0.72rem] ">
+                <p className="mt-0.5 eyebrow text-ink/45 sm:text-[0.72rem] ">
                   {item.label}
                 </p>
               </div>
@@ -119,16 +119,16 @@ export function Hero() {
       <div className="container-x relative hidden items-center justify-between border-t border-line py-4 lg:flex">
         <a
           href="#about"
-          className="group flex items-center gap-3 font-sans font-medium text-[0.75rem] text-ink/40 transition-colors hover:text-royal"
+          className="group flex items-center gap-3 eyebrow text-ink/40 transition-colors hover:text-royal"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line transition-colors group-hover:border-royal/40">
+          <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-line transition-colors group-hover:border-royal/40">
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" aria-hidden="true">
               <path d="M6 2v8M2.6 6.6 6 10l3.4-3.4" stroke="currentColor" strokeWidth="1.1" />
             </svg>
           </span>
           Scroll — the factory floor
         </a>
-        <span className="font-sans font-medium text-[0.75rem] text-ink/30">
+        <span className="eyebrow text-ink/30">
           Lead-acid power systems · Industrial Estate, Indore
         </span>
       </div>

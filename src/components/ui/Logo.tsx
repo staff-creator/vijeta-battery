@@ -20,14 +20,14 @@ export function Logo({ light = false, compact = false, className = "" }: Props) 
           aria-hidden="true"
           className="h-full w-full"
         >
-          <rect x="8" y="2" width="7" height="9" rx="1.5" fill={light ? "#FFFFFF" : "#1638C6"} />
-          <rect x="25" y="2" width="7" height="9" rx="1.5" fill={light ? "#FFFFFF" : "#1638C6"} />
+          <rect x="8" y="2" width="7" height="9" rx="0.5" fill={light ? "#FFFFFF" : "#1638C6"} />
+          <rect x="25" y="2" width="7" height="9" rx="0.5" fill={light ? "#FFFFFF" : "#1638C6"} />
           <rect
             x="1.5"
             y="9.5"
             width="37"
             height="33"
-            rx="4.5"
+            rx="2"
             fill={light ? "#FFFFFF" : "#1638C6"}
           />
           <path
@@ -38,7 +38,7 @@ export function Logo({ light = false, compact = false, className = "" }: Props) 
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[1.35rem] font-extrabold tracking-[-0.045em] ${
+          className={`font-display text-[1.3rem] font-semibold tracking-[-0.02em] ${
             light ? "text-white" : "text-ink"
           }`}
         >
@@ -46,7 +46,7 @@ export function Logo({ light = false, compact = false, className = "" }: Props) 
         </span>
         {!compact && (
           <span
-            className={`mt-1 font-sans text-[0.78rem] font-medium ${
+            className={`mt-1.5 font-mono text-[0.6rem] font-medium uppercase tracking-[0.12em] ${
               light ? "text-white/55" : "text-ink/50"
             }`}
           >

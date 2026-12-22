@@ -31,7 +31,7 @@ export function Contact({
       Tell us what
       <br />
       you{" "}
-      <em className="heading-gloss accent-serif font-normal text-royal">
+      <em className="accent-serif text-royal">
         drive.
       </em>
     </>
@@ -84,7 +84,7 @@ export function Contact({
                         >
                           {phone.label}
                         </a>
-                        <span className="font-sans font-medium text-[0.72rem] text-ink/35">
+                        <span className="eyebrow text-ink/35">
                           {phone.note}
                         </span>
                       </div>
@@ -147,14 +147,14 @@ export function Contact({
                     <span className="block text-[0.85rem] font-semibold text-ink">
                       WhatsApp is fastest
                     </span>
-                    <span className="block font-sans font-medium text-[0.72rem] text-ink/40">
+                    <span className="block eyebrow text-ink/40">
                       {site.phonePrimaryLabel}
                     </span>
                   </span>
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-royal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-royal transition-transform " />
               </a>
-              <p className="mt-3 font-sans font-medium text-[0.72rem] text-ink/30">
+              <p className="mt-3 eyebrow text-ink/30">
                 We reply as soon as we can, during working hours.
               </p>
             </Reveal>

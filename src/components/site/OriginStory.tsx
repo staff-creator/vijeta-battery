@@ -39,7 +39,7 @@ export function OriginStory() {
               <p className="max-w-[24ch] font-serif text-[clamp(1.5rem,2.4vw,2.05rem)] leading-[1.18] tracking-[-0.02em] text-ink">
                 “{origin.pullQuote}”
               </p>
-              <p className="mt-3 font-sans font-medium text-[0.75rem] text-ink/40">
+              <p className="mt-3 eyebrow text-ink/40">
                 {origin.pullNote}
               </p>
             </Reveal>
@@ -58,14 +58,14 @@ export function OriginStory() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent"
+                    className="absolute inset-0 bg-ink/35"
                   />
                   <p className="absolute inset-x-0 bottom-0 max-w-[26rem] p-5 font-sans text-[0.72rem] leading-relaxed text-white/85">
                     {origin.caption}
                   </p>
                 </div>
 
-                <div className="mt-4 w-[9.5rem] border border-royal/15 bg-paper p-3.5 shadow-[0_30px_60px_-40px_rgba(8,11,20,0.5)] sm:absolute sm:right-4 sm:top-4 sm:mt-0">
+                <div className="mt-4 w-[9.5rem] border border-royal/15 bg-paper p-3.5 sm:absolute sm:right-4 sm:top-4 sm:mt-0">
                   <p className="display text-[2.2rem] leading-none text-royal">{origin.badge}</p>
                   <p className="mt-1.5 font-sans text-[0.66rem] leading-snug text-ink/50">
                     {origin.badgeNote}

@@ -1,23 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Montserrat } from "next/font/google";
+import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
-import { ChargeRail } from "@/components/site/ChargeRail";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
-import { TorchCursor } from "@/components/site/TorchCursor";
 
-const manrope = Manrope({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const wordmark = Montserrat({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-wordmark",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -75,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f5f2",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -97,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-IN"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${manrope.variable} ${wordmark.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}
     >
       {/* ===== VIJETA PRELOADER : START (HEAD PART) ===== */}
       {/* REVERT NOTE: the original loader (flying p1-p4.webp images) is still
@@ -110,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: #f4f5f2;
+    background: #ffffff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     transition: opacity .4s ease, visibility .4s ease;
   }
@@ -125,12 +130,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     animation: vj-up .5s cubic-bezier(.2, .9, .25, 1) .95s forwards;
   }
   .vj-bar {
-    width: min(56vw, 230px); height: 5px; border-radius: 3px;
-    background: #d6dceb; margin-top: 22px; overflow: hidden;
+    width: min(56vw, 230px); height: 3px; border-radius: 0;
+    background: #e3e5ea; margin-top: 22px; overflow: hidden;
     opacity: 0; animation: vj-fade .25s ease .25s forwards;
   }
   .vj-bar i {
-    display: block; height: 100%; width: 100%; background: #1133cd;
+    display: block; height: 100%; width: 100%; background: #1436c8;
     transform: scaleX(0); transform-origin: left;
     animation: vj-fill 1.5s cubic-bezier(.4, 0, .2, 1) .25s forwards;
   }
@@ -176,8 +181,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll />
-        <TorchCursor />
-        <ChargeRail />
         <Nav />
         {children}
         <Footer />

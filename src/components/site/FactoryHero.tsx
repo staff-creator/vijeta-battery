@@ -79,13 +79,13 @@ export function FactoryHero() {
       <div aria-hidden="true" className="cinema-hero__veil absolute inset-0" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5"
+        className="absolute inset-0 bg-ink/60"
       />
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-30" />
 
       {/* Oversized, low-opacity "FACTORY TOUR" watermark reinforces the section identity. */}
       <div aria-hidden="true" className="ow-hero-watermark pointer-events-none absolute inset-x-0 top-[9%] overflow-hidden">
-        <p className="whitespace-nowrap text-center font-display text-[clamp(4.5rem,15vw,16rem)] font-bold uppercase leading-none tracking-[-0.06em] text-white/[0.05]">
+        <p className="whitespace-nowrap text-center font-display text-[clamp(4.5rem,15vw,16rem)] font-semibold uppercase leading-none tracking-[-0.06em] text-white/[0.05]">
           Factory Tour
         </p>
       </div>

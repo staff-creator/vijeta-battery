@@ -43,13 +43,13 @@ export function PlantProcess() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent"
+                className="absolute inset-0 bg-ink/45"
               />
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-7">
                 <p className="max-w-[26ch] font-sans text-[0.74rem] leading-relaxed text-white/80">
                   {plantDetail.videoNote}
                 </p>
-                <span className="hidden rounded-full border border-white/25 bg-white/10 px-3 py-1 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white/75 backdrop-blur sm:inline-flex">
+                <span className="hidden rounded-sm border border-white/25 bg-white/10 px-3 py-1 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white/75 backdrop-blur sm:inline-flex">
                   Muted loop
                 </span>
               </div>
@@ -57,7 +57,7 @@ export function PlantProcess() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 shadow-[0_30px_70px_-60px_rgba(8,11,20,0.45)] sm:p-8">
+            <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 sm:p-8">
               <p className="eyebrow text-royal">{plantDetail.eyebrow}</p>
               <h3 className="mt-3 max-w-[18ch] font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
                 {plantDetail.title}
@@ -109,7 +109,7 @@ export function PlantProcess() {
               <Reveal key={step.index} delay={(index % 4) * 0.05} y={16}>
                 <div className="group">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-royal/25 font-sans text-[0.65rem] font-semibold text-royal transition-colors duration-300 group-hover:border-royal group-hover:bg-royal group-hover:text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-royal/25 font-sans text-[0.65rem] font-semibold text-royal transition-colors duration-300 group-hover:border-royal group-hover:bg-royal group-hover:text-white">
                       {step.index}
                     </span>
                     <span aria-hidden="true" className="h-px flex-1 bg-ink/10" />

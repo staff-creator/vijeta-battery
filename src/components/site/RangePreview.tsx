@@ -35,15 +35,6 @@ const applications = [
   },
 ];
 
-function CheckMark() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5 shrink-0">
-      <circle cx="8" cy="8" r="7" fill="#1436C8" />
-      <path d="m4.9 8.1 2 2 4.2-4.3" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function ShieldIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-5 w-5">
@@ -82,100 +73,83 @@ export function RangePreview() {
   return (
     <section id="range" className="section-y bg-white">
       <div className="container-x">
-        <Reveal className="flex justify-center">
-          <span className="inline-flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-7 bg-royal/45" />
-            <span className="rounded-full bg-[#eaf0ff] px-4 py-1.5 font-sans text-[0.75rem] font-medium text-royal">
+        <Reveal className="grid gap-8 border-t border-ink pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div>
+            <p className="eyebrow flex items-center gap-3 text-ink/60">
+              <span aria-hidden="true" className="h-2 w-2 bg-royal" />
               Applications
-            </span>
-            <span aria-hidden="true" className="h-px w-7 bg-royal/45" />
-          </span>
+            </p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,4rem)] text-ink">
+              Powering Every <span className="text-royal">Journey.</span>
+            </h2>
+            <p className="mt-3 font-display text-[1.15rem] font-medium text-ink/70">
+              One <span className="text-royal">Trusted</span> Battery Brand.
+            </p>
+          </div>
+          <p className="max-w-[34rem] text-[1rem] leading-[1.7] text-ink/60 lg:justify-self-end">
+            From everyday cars to heavy-duty vehicles, Vijeta Batteries delivers
+            dependable starting power, reliable performance and lasting confidence for
+            every journey.
+          </p>
         </Reveal>
 
-        <div className="mx-auto mt-6 max-w-[52rem] text-center">
-          <Reveal>
-            <h2 className="text-[clamp(2.1rem,4.4vw,3.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-              Powering Every <em className="heading-gloss accent-serif font-normal text-royal">Journey.</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <p className="mt-3 text-[1.15rem] font-semibold tracking-tight text-ink/70">
-              One <em className="heading-gloss accent-serif font-normal text-royal">Trusted</em> Battery Brand.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 max-w-[44rem] text-[1rem] leading-[1.75] text-ink/58">
-              From everyday cars to heavy-duty vehicles, Vijeta Batteries delivers
-              dependable starting power, reliable performance and lasting confidence for
-              every journey.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {applications.map((item, index) => (
-            <Reveal
-              key={item.title}
-              delay={index * 0.06}
-              y={16}
-              amount={0.12}
-              className="h-full"
-            >
+            <div key={item.title} className="h-full">
               <Link
                 href="/products"
-                data-torch
-                className="torch-card application-card group flex h-full min-h-[28rem] flex-col p-5 sm:p-6"
+                className="group relative flex h-full min-h-[28rem] flex-col bg-white p-5 transition-colors hover:bg-card sm:p-6"
               >
-                <div className="application-card__media relative flex h-[11rem] w-full items-center justify-center gap-1 overflow-hidden rounded-[1rem] px-2 sm:h-[11.5rem]">
+                <div className="relative flex h-[11rem] w-full items-center justify-center gap-1 overflow-hidden border border-line bg-white px-2 sm:h-[11.5rem]">
                   <div className="relative h-full w-[70%]">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
                       sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 24vw"
-                      className={`application-card__image object-contain p-1 mix-blend-multiply ${
+                      className={`object-contain p-1 mix-blend-multiply ${
                         index === 2 ? "application-card__image--bright" : ""
                       }`}
                       priority={index === 0}
                     />
                   </div>
-                  <span className="application-card__battery flex h-[5.2rem] w-[4.6rem] shrink-0 items-center justify-center">
+                  <span className="flex h-[5.2rem] w-[4.6rem] shrink-0 items-center justify-center">
                     <StaticBattery variant="blue" className="h-[5rem] w-auto" />
                   </span>
                 </div>
 
-                <span className="mt-5 inline-flex w-fit rounded-full bg-[#eaf0ff] px-3 py-1.5 font-sans text-[0.72rem] font-medium text-royal">
+                <span className="mt-5 eyebrow text-royal">
                   {item.category}
                 </span>
 
-                <h3 className="mt-3 font-display text-[1.4rem] font-bold tracking-[-0.02em] text-ink">
+                <h3 className="mt-2 text-[1.35rem] text-ink">
                   {item.title}
                 </h3>
 
                 <p className="mt-2 text-[0.84rem] leading-relaxed text-ink/55">{item.copy}</p>
 
-                <span className="application-card__footer mt-auto flex items-end justify-between gap-3">
+                <span className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
                   <span className="flex flex-col gap-1.5">
                     {item.benefits.map((benefit) => (
                       <span key={benefit} className="flex items-center gap-2 text-[0.76rem] font-medium text-ink/65">
-                        <CheckMark />
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-royal" />
                         {benefit}
                       </span>
                     ))}
                   </span>
-                  <span className="application-card__arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-royal transition-colors group-hover:border-royal group-hover:bg-royal group-hover:text-white">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>
               </Link>
-            </Reveal>
+            </div>
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mt-10">
-          <div className="application-benefits grid grid-cols-1 gap-y-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal delay={0.1} className="mt-6">
+          <div className="grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((item) => (
-              <div key={item.label} className="flex items-center justify-center gap-3 text-ink/65 lg:border-r lg:border-line last:lg:border-r-0">
+              <div key={item.label} className="flex items-center gap-3 bg-white px-5 py-4 text-ink/70">
                 <span className="text-royal">{item.icon}</span>
                 <span className="font-sans text-[0.85rem] font-medium">{item.label}</span>
               </div>

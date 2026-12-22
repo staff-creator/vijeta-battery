@@ -116,7 +116,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
     return (
       <div data-torch className="torch-card relative rounded-xl p-5 sm:p-6">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-royal" />
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-royal/25 bg-royal/5 text-royal">
+        <div className="flex h-12 w-12 items-center justify-center rounded-sm border border-royal/25 bg-royal/5 text-royal">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
             <path
               d="m5 12.5 4.2 4.3L19 6.8"
@@ -127,7 +127,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             />
           </svg>
         </div>
-        <h3 className="mt-6 font-display text-[1.9rem] font-bold tracking-tight">
+        <h3 className="mt-6 font-display text-[1.9rem] font-semibold tracking-tight">
           Enquiry received.
         </h3>
         <p className="mt-3 max-w-[36ch] text-[0.9rem] leading-relaxed text-ink/60">
@@ -135,14 +135,14 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           on {values.phone || "the number you gave"}.
         </p>
         {reference && (
-          <p className="mt-5 inline-flex items-center gap-2 border border-line bg-paper px-3 py-2 font-sans font-medium text-[0.78rem] text-ink/55">
+          <p className="mt-5 inline-flex items-center gap-2 border border-line bg-paper px-3 py-2 eyebrow text-ink/55">
             Reference
             <span className="text-royal">{reference}</span>
           </p>
         )}
 
         <div className="mt-7 border-t border-line pt-5">
-          <p className="font-sans font-medium text-[0.72rem] text-ink/35">
+          <p className="eyebrow text-ink/35">
             What happens next
           </p>
           <p className="mt-2 text-[0.8rem] leading-relaxed text-ink/55">
@@ -188,11 +188,11 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="eyebrow text-ink/40">Enquiry form</p>
-          <h3 className="mt-2 font-display text-[1.45rem] font-bold tracking-tight">
+          <h3 className="mt-2 font-display text-[1.45rem] font-semibold tracking-tight">
             Send us the details
           </h3>
         </div>
-        <span className="hidden border border-line px-2.5 py-1 font-sans font-medium text-[0.7rem] text-ink/35 sm:inline-block">
+        <span className="hidden border border-line px-2.5 py-1 eyebrow text-ink/35 sm:inline-block">
           Under a minute
         </span>
       </div>
@@ -337,7 +337,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             <label htmlFor="message" className="eyebrow text-ink/45">
               Vehicle or message
             </label>
-            <span className="font-sans font-medium text-[0.72rem] text-ink/25">{values.message.length}/1200</span>
+            <span className="eyebrow text-ink/25">{values.message.length}/1200</span>
           </div>
           <textarea
             id="message"

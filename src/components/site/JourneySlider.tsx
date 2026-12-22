@@ -99,13 +99,13 @@ export function JourneySlider() {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
-          <div className="no-scrollbar -mx-1 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-white/70 p-1 px-1.5">
+          <div className="no-scrollbar -mx-1 flex max-w-full items-center gap-0.5 overflow-x-auto rounded-sm border border-line bg-white/70 p-1 px-1.5">
             {milestones.map((milestone, index) => (
               <button
                 key={milestone.year}
                 type="button"
                 onClick={() => goTo(index)}
-                className="shrink-0 rounded-full px-2.5 py-1.5 font-sans text-[0.72rem] font-medium text-ink/45 transition-colors duration-200 hover:bg-paper hover:text-royal"
+                className="shrink-0 rounded-sm px-2.5 py-1.5 eyebrow text-ink/45 transition-colors duration-200 hover:bg-paper hover:text-royal"
               >
                 {milestone.year}
               </button>
@@ -122,7 +122,7 @@ export function JourneySlider() {
             onClick={() => move(-1)}
             disabled={atStart}
             aria-label="Previous milestone"
-            className="absolute left-0 top-1/2 z-10 hidden h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-ink shadow-[0_10px_30px_-18px_rgba(8,11,20,0.55)] transition-colors hover:border-royal hover:bg-royal hover:text-white disabled:pointer-events-none disabled:opacity-30 md:flex"
+            className="absolute left-0 top-1/2 z-10 hidden h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white disabled:pointer-events-none disabled:opacity-30 md:flex"
           >
             <Chevron className="h-4 w-4 rotate-180" />
           </button>
@@ -132,7 +132,7 @@ export function JourneySlider() {
             onClick={() => move(1)}
             disabled={atEnd}
             aria-label="Next milestone"
-            className="absolute right-0 top-1/2 z-10 hidden h-9 w-9 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-ink shadow-[0_10px_30px_-18px_rgba(8,11,20,0.55)] transition-colors hover:border-royal hover:bg-royal hover:text-white disabled:pointer-events-none disabled:opacity-30 md:flex"
+            className="absolute right-0 top-1/2 z-10 hidden h-9 w-9 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border border-line bg-white text-ink transition-colors hover:border-royal hover:bg-royal hover:text-white disabled:pointer-events-none disabled:opacity-30 md:flex"
           >
             <Chevron className="h-4 w-4" />
           </button>
@@ -154,17 +154,17 @@ export function JourneySlider() {
                   className="grid w-[80vw] shrink-0 snap-start grid-rows-[1fr] sm:w-[17rem] md:h-[31.5rem] md:grid-rows-[1fr_3.5rem_1fr] lg:w-[18.5rem] lg:h-[32rem]"
                 >
                   <article
-                    className={`group relative mx-2.5 row-start-1 self-center overflow-hidden rounded-[1.75rem] border border-line bg-gradient-to-b from-white to-[#fbfbf7] p-[1.05rem] transition-all duration-300 hover:-translate-y-1 hover:border-royal/25 hover:shadow-[0_30px_60px_-45px_rgba(20,54,200,0.65)] sm:p-[1.15rem] ${
+                    className={`group relative mx-2.5 row-start-1 self-center overflow-hidden rounded-sm border border-line bg-card p-[1.05rem] transition-all duration-300  hover:border-royal/25  sm:p-[1.15rem] ${
                       top ? "md:row-start-1 md:self-end" : "md:row-start-3 md:self-start"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-14 -right-12 h-36 w-36 rounded-full border border-royal/10"
+                      className="pointer-events-none absolute -bottom-14 -right-12 h-36 w-36 rounded-full hidden border border-royal/10"
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-20 -right-20 h-48 w-48 rounded-full border border-royal/[0.06]"
+                      className="pointer-events-none absolute -bottom-20 -right-20 h-48 w-48 rounded-full hidden border border-royal/[0.06]"
                     />
 
                     <div className="relative flex items-start justify-between gap-3">
@@ -183,14 +183,14 @@ export function JourneySlider() {
                           width={320}
                           height={320}
                           sizes="96px"
-                          className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.06]"
+                          className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 "
                         />
                       </span>
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="relative mt-3.5 block h-px w-9 bg-gradient-to-r from-royal/50 to-transparent"
+                      className="relative mt-3.5 block h-px w-9 bg-royal"
                     />
 
                     <h3 className="relative mt-3 text-[0.94rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
@@ -252,7 +252,7 @@ export function JourneySlider() {
                 onClick={() => goToPage(index)}
                 aria-label={`Go to timeline page ${index + 1}`}
                 aria-current={page === index ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-sm transition-all duration-300 ${
                   page === index ? "w-6 bg-royal" : "w-1.5 bg-ink/20 hover:bg-ink/35"
                 }`}
               />

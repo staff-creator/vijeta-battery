@@ -35,7 +35,7 @@ export function FloatingActions() {
         rel="noopener noreferrer"
         aria-label="Chat with VIJETA Batteries on WhatsApp"
         title="WhatsApp us"
-        className="group flex h-12 w-12 items-center justify-center rounded-full bg-royal text-white shadow-[0_14px_34px_-14px_rgba(22,56,198,0.9)] transition-all hover:-translate-y-0.5 hover:bg-royal-deep"
+        className="group flex h-12 w-12 items-center justify-center rounded-sm bg-royal text-white transition-all hover:bg-royal-deep"
       >
         <WhatsAppIcon className="h-[20px] w-[20px]" />
       </a>

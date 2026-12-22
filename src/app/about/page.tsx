@@ -39,7 +39,7 @@ export default function AboutPage() {
       <PageCta
         title={
           <>
-            Made here. Backed <em className="heading-gloss accent-serif font-normal text-royal">here.</em>
+            Made here. Backed <em className="accent-serif text-royal">here.</em>
           </>
         }
         copy="See the series we build on that floor, or send a tender line and let the plant quote against it."

@@ -47,7 +47,7 @@ export function FAQ() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/90 to-ink"
+          className="absolute inset-0 bg-ink/50"
         />
         <div
           aria-hidden="true"
@@ -68,7 +68,7 @@ export function FAQ() {
             transition={{ duration: 0.7, delay: 0.06 }}
             className="mx-auto mt-4 max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-white"
           >
-            How can we <em className="heading-gloss accent-serif font-normal not-italic text-volt-light">help you?</em>
+            How can we <em className="accent-serif not-italic text-volt-light">help you?</em>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -88,7 +88,7 @@ export function FAQ() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-4" y={20}>
               <div className="lg:sticky lg:top-24">
-                <p className="font-sans text-[0.78rem] font-medium text-royal">Support</p>
+                <p className="eyebrow text-royal">Support</p>
                 <h2 className="mt-3 text-[clamp(2.4rem,4.4vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
                   FAQS
                 </h2>
@@ -130,7 +130,7 @@ export function FAQ() {
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setCategory("all")}
-                  className={`rounded-full border px-3.5 py-2 font-sans text-[0.76rem] font-semibold transition-colors ${
+                  className={`rounded-sm border px-3.5 py-2 font-sans text-[0.76rem] font-semibold transition-colors ${
                     category === "all"
                       ? "border-royal bg-royal text-white"
                       : "border-royal/15 bg-white text-ink/60 hover:border-royal/40 hover:text-royal"
@@ -145,7 +145,7 @@ export function FAQ() {
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setCategory(cat.id)}
-                    className={`rounded-full border px-3.5 py-2 font-sans text-[0.76rem] font-semibold transition-colors ${
+                    className={`rounded-sm border px-3.5 py-2 font-sans text-[0.76rem] font-semibold transition-colors ${
                       category === cat.id
                         ? "border-royal bg-royal text-white"
                         : "border-royal/15 bg-white text-ink/60 hover:border-royal/40 hover:text-royal"
