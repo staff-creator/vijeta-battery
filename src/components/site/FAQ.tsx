@@ -36,7 +36,7 @@ export function FAQ() {
   return (
     <section id="faq" className="relative bg-white" style={{ scrollMarginTop: "5.5rem" }}>
       {/* Help-centre hero */}
-      <div className="relative overflow-hidden bg-ink">
+      <div className="relative overflow-hidden bg-navy">
         <Image
           src="/manufacturing-poster-v2.jpg"
           alt=""
@@ -100,7 +100,7 @@ export function FAQ() {
                   <p className="eyebrow text-ink/40">Still unsure?</p>
                   <a
                     href={`tel:${site.phonePrimary}`}
-                    className="mt-2 block font-display text-[1.15rem] font-semibold tracking-tight text-ink"
+                    className="mt-2 block font-grotesk text-[1.15rem] font-semibold tracking-tight text-ink"
                   >
                     {site.phonePrimaryLabel}
                   </a>
@@ -166,7 +166,7 @@ export function FAQ() {
                 >
                   {groups.length === 0 ? (
                     <div className="mt-8 rounded-2xl border border-line bg-paper p-8 text-center">
-                      <p className="font-display text-[1.2rem] font-semibold text-ink">No match here.</p>
+                      <p className="font-grotesk text-[1.2rem] font-semibold text-ink">No match here.</p>
                       <p className="mt-2 text-[0.88rem] leading-relaxed text-ink/55">
                         Pick another topic, or call the sales line — someone will answer directly.
                       </p>
@@ -205,7 +205,7 @@ export function FAQ() {
                                     className="group flex w-full items-start justify-between gap-6 py-5 text-left"
                                   >
                                     <span
-                                      className={`font-display text-[1.02rem] font-semibold leading-snug tracking-tight transition-colors sm:text-[1.12rem] ${
+                                      className={`font-grotesk text-[1.02rem] font-semibold leading-snug tracking-tight transition-colors sm:text-[1.12rem] ${
                                         isOpen ? "text-royal" : "text-ink group-hover:text-royal"
                                       }`}
                                     >

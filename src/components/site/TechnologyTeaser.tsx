@@ -12,7 +12,7 @@ const points = [
 
 export function TechnologyTeaser() {
   return (
-    <section className="relative overflow-hidden border-y border-ink bg-ink text-white">
+    <section className="relative overflow-hidden border-y border-navy bg-navy text-white">
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-60" />
       <div
         aria-hidden="true"
@@ -44,7 +44,7 @@ export function TechnologyTeaser() {
                   <div className="flex gap-5 border-b border-white/12 py-4">
                     <span className="eyebrow text-volt">0{index + 1}</span>
                     <div>
-                      <p className="font-display text-[1.02rem] font-semibold tracking-tight text-white">
+                      <p className="font-grotesk text-[1.02rem] font-semibold tracking-tight text-white">
                         {point.title}
                       </p>
                       <p className="mt-1 text-[0.84rem] text-white/50">{point.note}</p>

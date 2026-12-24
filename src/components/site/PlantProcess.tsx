@@ -28,7 +28,7 @@ export function PlantProcess() {
 
         <div className="mt-7 grid gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
           <Reveal className="lg:col-span-7">
-            <div className="relative h-full min-h-[19rem] overflow-hidden rounded-3xl bg-ink">
+            <div className="relative h-full min-h-[19rem] overflow-hidden rounded-3xl bg-navy">
               <video
                 ref={video.ref}
                 className="absolute inset-0 h-full w-full object-cover"
@@ -59,7 +59,7 @@ export function PlantProcess() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 sm:p-8">
               <p className="eyebrow text-royal">{plantDetail.eyebrow}</p>
-              <h3 className="mt-3 max-w-[18ch] font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+              <h3 className="mt-3 max-w-[18ch] font-grotesk text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
                 {plantDetail.title}
               </h3>
 
@@ -114,7 +114,7 @@ export function PlantProcess() {
                     </span>
                     <span aria-hidden="true" className="h-px flex-1 bg-ink/10" />
                   </div>
-                  <h3 className="mt-4 font-display text-[1.02rem] font-semibold tracking-tight text-ink">
+                  <h3 className="mt-4 font-grotesk text-[1.02rem] font-semibold tracking-tight text-ink">
                     {step.title}
                   </h3>
                   <p className="mt-2 text-[0.86rem] leading-[1.7] text-ink/55">{step.copy}</p>

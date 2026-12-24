@@ -24,7 +24,7 @@ function CategoryCard({ category, tabIndex }: { category: Category; tabIndex?: n
         </span>
       </div>
 
-      <h3 className="mt-7 font-display text-[1.6rem] font-semibold tracking-[-0.025em] text-ink">
+      <h3 className="mt-7 font-grotesk text-[1.6rem] font-semibold tracking-[-0.025em] text-ink">
         {category.title}
       </h3>
       <p className="mt-2.5 max-w-[36ch] text-[0.875rem] leading-relaxed text-ink/58">

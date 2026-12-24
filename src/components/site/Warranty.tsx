@@ -55,13 +55,13 @@ export function Warranty({ index = "06" }: { index?: string }) {
                   </div>
                   <div className="relative border-l border-line px-4 py-4 sm:px-6">
                     <span className="absolute inset-x-0 top-0 h-[2px] bg-royal" />
-                    <p className="font-display text-[0.95rem] font-semibold tracking-tight">Gold</p>
+                    <p className="font-grotesk text-[0.95rem] font-semibold tracking-tight">Gold</p>
                     <p className="mt-0.5 eyebrow text-ink/40">
                       Premium
                     </p>
                   </div>
                   <div className="border-l border-line px-4 py-4 sm:px-6">
-                    <p className="font-display text-[0.95rem] font-semibold tracking-tight">Silver</p>
+                    <p className="font-grotesk text-[0.95rem] font-semibold tracking-tight">Silver</p>
                     <p className="mt-0.5 eyebrow text-ink/40">
                       Everyday
                     </p>
@@ -102,7 +102,7 @@ export function Warranty({ index = "06" }: { index?: string }) {
                   <Reveal key={step.title} delay={0.06 * index} y={16}>
                     <div data-torch className="torch-card h-full p-4">
                       <span className="eyebrow text-royal">0{index + 1}</span>
-                      <h3 className="mt-2 font-display text-[0.98rem] font-semibold leading-snug tracking-tight">
+                      <h3 className="mt-2 font-grotesk text-[0.98rem] font-semibold leading-snug tracking-tight">
                         {step.title}
                       </h3>
                       <p className="mt-2 text-[0.78rem] leading-relaxed text-ink/55">

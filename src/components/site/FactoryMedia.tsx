@@ -72,7 +72,7 @@ export function VideoFrame({
 
   return (
     <MediaClip className={className} direction={direction} delay={delay}>
-      <div className="relative h-full w-full overflow-hidden bg-ink">
+      <div className="relative h-full w-full overflow-hidden bg-navy">
         <video
           ref={video.ref}
           src={video.src}

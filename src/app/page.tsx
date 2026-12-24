@@ -3,7 +3,7 @@ import { DealerCTA } from "@/components/site/DealerCTA";
 import { CinematicHero } from "@/components/site/CinematicHero";
 import { ProductShowcase } from "@/components/site/ProductShowcase";
 import { StoryScroll } from "@/components/site/StoryScroll";
-import { Marquee } from "@/components/site/Marquee";
+import { CategoryStrip, StatsStrip } from "@/components/site/HomeStrips";
 import { PageCta } from "@/components/site/PageCta";
 import { RangePreview } from "@/components/site/RangePreview";
 import { Series } from "@/components/site/Series";
@@ -64,8 +64,9 @@ export default function Home() {
     <>
       <main id="main">
         <CinematicHero />
+        <StatsStrip />
+        <CategoryStrip />
         <ProductShowcase />
-        <Marquee />
         <Series />
         <RangePreview />
         <TechnologyTeaser />

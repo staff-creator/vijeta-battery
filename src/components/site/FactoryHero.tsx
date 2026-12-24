@@ -54,7 +54,7 @@ export function FactoryHero() {
       ref={sectionRef}
       id="top"
       aria-labelledby="factory-tour-title"
-      className="ow-hero relative h-[100svh] min-h-[600px] overflow-hidden bg-ink"
+      className="ow-hero relative h-[100svh] min-h-[600px] overflow-hidden bg-navy"
     >
       {/* Cinematic media layer — real factory video, poster shows before playback. */}
       <div className="absolute inset-0 overflow-hidden">
@@ -85,7 +85,7 @@ export function FactoryHero() {
 
       {/* Oversized, low-opacity "FACTORY TOUR" watermark reinforces the section identity. */}
       <div aria-hidden="true" className="ow-hero-watermark pointer-events-none absolute inset-x-0 top-[9%] overflow-hidden">
-        <p className="whitespace-nowrap text-center font-display text-[clamp(4.5rem,15vw,16rem)] font-semibold uppercase leading-none tracking-[-0.06em] text-white/[0.05]">
+        <p className="whitespace-nowrap text-center font-grotesk text-[clamp(4.5rem,15vw,16rem)] font-semibold uppercase leading-none tracking-[-0.06em] text-white/[0.05]">
           Factory Tour
         </p>
       </div>
@@ -102,7 +102,7 @@ export function FactoryHero() {
           <motion.h1
             {...rise(0.16)}
             id="factory-tour-title"
-            className="mt-5 font-display text-[clamp(2.35rem,6.4vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.35)] sm:mt-6"
+            className="mt-5 font-grotesk text-[clamp(2.35rem,6.4vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.35)] sm:mt-6"
           >
             Built by skilled hands.
             <br />

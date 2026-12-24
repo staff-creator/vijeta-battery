@@ -56,7 +56,7 @@ export function StaticBattery({ className = "", variant = "blue" }: Props) {
         x="74"
         y="148"
         fill="#0a0f1e"
-        fontFamily="var(--font-plex-mono), sans-serif"
+        fontFamily="var(--font-barlow-body), sans-serif"
         fontSize="8"
         letterSpacing="1.2"
       >

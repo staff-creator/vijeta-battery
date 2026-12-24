@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { FloatingActions } from "@/components/site/FloatingActions";
@@ -7,22 +7,17 @@ import { ChatWidget } from "@/components/site/ChatWidget";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 
-const archivo = Archivo({
+const barlow = Barlow_Semi_Condensed({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  weight: ["500", "600", "700"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
-const inter = Inter({
+const barlowBody = Barlow({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow-body",
   display: "swap",
 });
 
@@ -102,68 +97,83 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-IN"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}
+      className={`${barlow.variable} ${barlowBody.variable}`}
     >
       {/* ===== VIJETA PRELOADER : START (HEAD PART) ===== */}
-      {/* REVERT NOTE: the original loader (flying p1-p4.webp images) is still
-          clean in git. To restore it later just run:
-          `git checkout -- src/app/layout.tsx` and delete public/loader/battery.gif */}
+      {/* Charging-battery loader drawn in CSS: five cells fill in sun yellow,
+          the battery tops out with a bolt, then the screen slides away. */}
       <head>
-      <link rel="preload" as="image" href="/loader/battery.gif" />
-      <link rel="preload" as="image" href="/loader/title.webp" />
       <style>{`
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: #ffffff;
+    background: #1436c8; color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity .4s ease, visibility .4s ease;
+    font-family: var(--font-barlow), "Arial Narrow", sans-serif;
+    transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
   }
-  #vj-loader.vj-hide { opacity: 0; visibility: hidden; }
-  /* Supplied Battery.gif (150x112, 120 frames) replaces the old flying-images
-     animation. The brand text + progress line below are intentionally unchanged. */
-  .vj-stage { position: relative; width: min(70vw, 260px); aspect-ratio: 150 / 112; }
-  .vj-battery { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .vj-title {
-    width: min(62vw, 270px); height: auto; margin-top: 18px;
-    opacity: 0; transform: translate3d(0, 12px, 0);
-    animation: vj-up .5s cubic-bezier(.2, .9, .25, 1) .95s forwards;
+  #vj-loader.vj-hide { transform: translate3d(0, -100%, 0); visibility: hidden; }
+
+  .vj-batt { position: relative; display: flex; align-items: center; }
+  .vj-shell {
+    position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    width: 168px; height: 80px; padding: 8px;
+    border: 4px solid #fff; border-radius: 10px;
   }
-  .vj-bar {
-    width: min(56vw, 230px); height: 3px; border-radius: 0;
-    background: #e3e5ea; margin-top: 22px; overflow: hidden;
-    opacity: 0; animation: vj-fade .25s ease .25s forwards;
+  .vj-nub { width: 9px; height: 30px; margin-left: 4px; background: #fff; border-radius: 0 4px 4px 0; }
+  .vj-cell {
+    border-radius: 3px; background: rgba(255,255,255,.14);
+    animation: vj-cell .28s ease forwards;
   }
-  .vj-bar i {
-    display: block; height: 100%; width: 100%; background: #1436c8;
-    transform: scaleX(0); transform-origin: left;
-    animation: vj-fill 1.5s cubic-bezier(.4, 0, .2, 1) .25s forwards;
+  .vj-cell:nth-child(1) { animation-delay: .25s; }
+  .vj-cell:nth-child(2) { animation-delay: .5s; }
+  .vj-cell:nth-child(3) { animation-delay: .75s; }
+  .vj-cell:nth-child(4) { animation-delay: 1s; }
+  .vj-cell:nth-child(5) { animation-delay: 1.25s; }
+  .vj-full .vj-cell { animation: none; background: #fff; }
+  .vj-bolt {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1);
   }
-  @keyframes vj-up   { to { opacity: 1; transform: translate3d(0, 0, 0); } }
-  @keyframes vj-fade { to { opacity: 1; } }
-  @keyframes vj-fill { to { transform: scaleX(1); } }
+  .vj-full .vj-bolt { opacity: 1; transform: scale(1); }
+
+  .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
+  .vj-sub {
+    margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+  }
+  @keyframes vj-cell { to { background: #ffc619; } }
   @media (prefers-reduced-motion: reduce) {
-    .vj-title, .vj-bar, .vj-bar i { animation-duration: .01s; animation-delay: 0s; }
+    .vj-cell { animation-duration: .01s; animation-delay: 0s !important; }
+    #vj-loader { transition: opacity .2s ease, visibility 0s linear .2s; }
+    #vj-loader.vj-hide { transform: none; opacity: 0; }
   }
 `}</style>
       </head>
       {/* ===== VIJETA PRELOADER : END (HEAD PART) ===== */}
       <body id="top" className="min-h-svh bg-paper font-sans text-ink">
-        {/* ===== VIJETA PRELOADER : START (BODY PART - <body> ke bilkul upar, #root se pehle) ===== */}
-        <div id="vj-loader" role="status" aria-label="Loading" suppressHydrationWarning>
-          <div className="vj-stage">
-            <img className="vj-battery" src="/loader/battery.gif" alt="" />
-          </div>
-          <img className="vj-title" src="/loader/title.webp" alt="Vijeta Battery" decoding="async" />
-          <div className="vj-bar"><i></i></div>
-        </div>
+        {/* ===== VIJETA PRELOADER : START (BODY PART) ===== */}
+        {/* Rendered as raw HTML so React hydration never re-mounts it mid-animation. */}
+        <div
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#1436c8" stroke="#1436c8" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries · Est. 1988</p></div>` }}
+        />
         <InlineScript html={`
   (function () {
-    var MIN = 1800, MAX = 3200, t0 = Date.now();
-    var el = document.getElementById('vj-loader'), done = false;
+    var MIN = 1900, MAX = 3200, FILL = 1550, t0 = Date.now();
+    var el = document.getElementById('vj-loader');
+    var batt = el && el.querySelector('.vj-batt'), done = false;
     document.documentElement.classList.add('vj-lock');
+    function tick() {
+      if (done) return;
+      var p = Math.min(100, Math.round(((Date.now() - t0) / FILL) * 100));
+      if (p >= 100) { if (batt) batt.classList.add('vj-full'); return; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
     function hide() {
       if (done) return; done = true;
+      if (batt) batt.classList.add('vj-full');
       el.classList.add('vj-hide');
       document.documentElement.classList.remove('vj-lock');
     }

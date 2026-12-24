@@ -42,7 +42,7 @@ export function ProductShowcase() {
   return (
     <section className="section-y bg-white">
       <div className="container-x">
-        <Reveal className="grid gap-8 border-t border-ink pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <Reveal className="grid gap-8 border-t border-navy pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow flex items-center gap-3 text-ink/60">
               <span aria-hidden="true" className="h-2 w-2 bg-royal" />

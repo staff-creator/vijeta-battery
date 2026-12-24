@@ -9,23 +9,28 @@
 @theme {
   --color-paper: #ffffff;
   --color-paper-deep: #f3f4f6;
-  --color-ink: #0c0f17;
-  --color-ink-soft: #161b27;
+  --color-ink: #0c1229;
+  --color-ink-soft: #16204a;
+  --color-navy: #0a1a57;
+  --color-navy-deep: #071242;
+  --color-sun: #ffc619;
+  --color-sun-deep: #f2b200;
   --color-royal: #1436c8;
   --color-royal-deep: #0e2797;
-  --color-volt: #6b88f2;
-  --color-volt-light: #a9b9f2;
-  --color-mist: #eef1f8;
+  --color-volt: #ffc619;
+  --color-volt-light: #ffc619;
+  --color-mist: #eaf0ff;
   --color-silver: #8a91a1;
   --color-gold: #1436c8;
-  --color-line: #e3e5ea;
-  --color-card: #f6f7f9;
-  --color-card-deep: #eef0f3;
+  --color-line: #dfe4ee;
+  --color-card: #f3f6fc;
+  --color-card-deep: #e8eef9;
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
+  --font-grotesk: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
 
   /* Square, engineered edges everywhere. */
   --radius-xs: 0px;
@@ -67,7 +72,7 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -75,19 +80,27 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-grotesk);
     font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.04;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
   ::selection {
-    background: var(--color-royal);
-    color: #fff;
+    background: var(--color-sun);
+    color: var(--color-navy);
   }
 
   :focus-visible {
@@ -134,18 +147,18 @@
 
   /* ---------- Type ---------- */
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-grotesk);
     font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1.3;
   }
 
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1;
   }
 
@@ -178,7 +191,7 @@
   }
 
   .spec {
-    font-family: var(--font-mono);
+    font-family: var(--font-grotesk);
     font-variant-numeric: tabular-nums;
   }
 
@@ -193,7 +206,7 @@
   }
 
   .story-scroll--home {
-    background-color: var(--color-ink);
+    background-color: var(--color-royal);
     background-image: none;
   }
 
@@ -202,7 +215,7 @@
   }
 
   .story-scroll--home .story-option[data-active="true"]::after {
-    background: #fff;
+    background: var(--color-sun);
   }
 
   .story-option {
@@ -378,12 +391,12 @@
   }
 
   .torch-card-ink {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
   }
 
   .torch-card-ink:hover {
-    background-color: var(--color-ink);
+    background-color: var(--color-navy);
     border-color: var(--color-royal);
   }
 
@@ -428,12 +441,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    border-radius: 2px;
-    padding: 0.95rem 1.4rem;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
+    border-radius: 4px;
+    padding: 0.95rem 1.45rem;
+    font-family: var(--font-grotesk);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0;
     line-height: 1;
     transition:
       background-color 0.2s ease,
@@ -461,8 +474,8 @@
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
   }
 
   .btn-ghost {
@@ -477,8 +490,8 @@
 
   .btn-ghost:hover,
   .btn-ghost:focus-visible {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
     color: #fff;
   }
 
@@ -493,17 +506,21 @@
     color: var(--color-ink) !important;
   }
 
-  .btn-light {
-    background-color: #fff;
-    color: var(--color-ink);
-    border: 1px solid #fff;
+  /* On blue and navy surfaces the main action is sun yellow. */
+  .btn-light,
+  .btn-sun {
+    background-color: var(--color-sun);
+    color: var(--color-navy);
+    border: 1px solid var(--color-sun);
   }
 
   .btn-light:hover,
-  .btn-light:focus-visible {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #fff;
+  .btn-light:focus-visible,
+  .btn-sun:hover,
+  .btn-sun:focus-visible {
+    background-color: #fff;
+    border-color: #fff;
+    color: var(--color-navy);
   }
 
   .link-arrow {
@@ -701,6 +718,49 @@
   .reveal-scroll.is-visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Home hero entrance: held while the loader is up, then a short staggered rise. */
+.hero-in {
+  animation: hero-in 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-swoosh path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-swoosh 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.55s forwards;
+}
+
+html.vj-lock .hero-in,
+html.vj-lock .hero-swoosh path {
+  animation-play-state: paused;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-swoosh {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+  .hero-swoosh path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

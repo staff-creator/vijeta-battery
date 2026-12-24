@@ -13,7 +13,7 @@ export function AboutHero() {
   const video = useLazyVideo("/videos/about-banner.mp4");
 
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative overflow-hidden bg-navy text-white">
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-60" />
       <div
         aria-hidden="true"
@@ -76,7 +76,7 @@ export function AboutHero() {
                 {aboutHero.primary.label}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link href={aboutHero.secondary.href} className="btn btn-ghost w-full sm:w-auto">
+              <Link href={aboutHero.secondary.href} className="btn btn-ghost w-full text-white sm:w-auto">
                 {aboutHero.secondary.label}
                 <span aria-hidden="true" className="text-royal">→</span>
               </Link>
@@ -91,7 +91,7 @@ export function AboutHero() {
               {aboutHero.facts.map((fact) => (
                 <div key={fact.label}>
                   <dt className="font-sans text-[0.68rem] font-medium text-white/40">{fact.label}</dt>
-                  <dd className="mt-1.5 font-display text-[0.9rem] font-semibold tracking-tight text-white/90">
+                  <dd className="mt-1.5 font-grotesk text-[0.9rem] font-semibold tracking-tight text-white/90">
                     {fact.value}
                   </dd>
                 </div>

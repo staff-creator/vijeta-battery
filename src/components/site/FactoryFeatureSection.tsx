@@ -124,13 +124,13 @@ export function FactoryFeatureSection({
               <div className="relative mt-5">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[7rem] font-semibold leading-none tracking-[-0.08em] text-royal/[0.06] sm:text-[9rem]"
+                  className="pointer-events-none absolute -top-10 right-0 select-none font-grotesk text-[7rem] font-semibold leading-none tracking-[-0.08em] text-royal/[0.06] sm:text-[9rem]"
                 >
                   {number}
                 </span>
                 <h2
                   id={`${id}-title`}
-                  className="relative max-w-[20ch] font-display text-[clamp(2.15rem,4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.045em]"
+                  className="relative max-w-[20ch] font-grotesk text-[clamp(2.15rem,4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.045em]"
                 >
                   {leadWords}{" "}
                   <span className="ow-accent factory-line">{accentWord}</span>

@@ -27,7 +27,7 @@ export function DispatchPackaging() {
 
         <div className="mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
           <Reveal className="lg:col-span-7">
-            <figure className="group relative h-[18rem] overflow-hidden rounded-2xl bg-ink sm:h-[24rem] sm:rounded-3xl lg:h-full lg:min-h-[24rem]">
+            <figure className="group relative h-[18rem] overflow-hidden rounded-2xl bg-navy sm:h-[24rem] sm:rounded-3xl lg:h-full lg:min-h-[24rem]">
               <Image
                 src="/dispatch-packaging.jpg"
                 alt="Stacks of sealed VIJETA battery cartons marked handle with care."
@@ -50,7 +50,7 @@ export function DispatchPackaging() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6 sm:rounded-3xl sm:p-8">
               <p className="eyebrow text-royal">{dispatchPacking.eyebrow}</p>
-              <h3 className="mt-3 max-w-[18ch] font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+              <h3 className="mt-3 max-w-[18ch] font-grotesk text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
                 {dispatchPacking.title}
               </h3>
               <p className="mt-4 text-[0.94rem] leading-[1.82] text-ink/60">
@@ -75,7 +75,7 @@ export function DispatchPackaging() {
           <Reveal className="lg:col-span-5">
             <div className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6 sm:rounded-3xl sm:p-8">
               <p className="eyebrow text-royal">{dispatchDetail.eyebrow}</p>
-              <h3 className="mt-3 max-w-[18ch] font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+              <h3 className="mt-3 max-w-[18ch] font-grotesk text-[clamp(1.4rem,2.2vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
                 {dispatchDetail.title}
               </h3>
               <p className="mt-4 text-[0.94rem] leading-[1.82] text-ink/60">
@@ -102,7 +102,7 @@ export function DispatchPackaging() {
           </Reveal>
 
           <Reveal delay={0.06} className="lg:col-span-7">
-            <figure className="group relative h-[16rem] overflow-hidden rounded-2xl bg-ink sm:h-[22rem] sm:rounded-3xl lg:h-full lg:min-h-[22rem]">
+            <figure className="group relative h-[16rem] overflow-hidden rounded-2xl bg-navy sm:h-[22rem] sm:rounded-3xl lg:h-full lg:min-h-[22rem]">
               <Image
                 src="/dispatch-packaging-detail.jpg"
                 alt="Close view of packed battery cartons marked and shrink-wrapped before dispatch."

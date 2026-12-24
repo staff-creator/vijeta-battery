@@ -35,7 +35,7 @@ export function QualityChecking() {
           <Reveal className="min-w-0">
             <div className="flex h-full flex-col rounded-3xl border border-royal/12 bg-white p-6 lg:p-8">
               <p className="eyebrow text-royal">{qualityDetail.eyebrow}</p>
-              <h3 className="mt-3 max-w-[20ch] font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+              <h3 className="mt-3 max-w-[20ch] font-grotesk text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
                 {qualityDetail.title}
               </h3>
               <p className="mt-4 text-[0.95rem] leading-[1.8] text-ink/60">
@@ -73,7 +73,7 @@ export function QualityChecking() {
 
           {/* Right: factory media */}
           <Reveal delay={0.08} className="min-w-0">
-            <div className="grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-ink md:grid-cols-[45fr_55fr]">
+            <div className="grid h-full grid-cols-1 overflow-hidden rounded-3xl bg-navy md:grid-cols-[45fr_55fr]">
               <figure className="group relative aspect-video overflow-hidden md:aspect-auto md:h-full">
                 <video
                   ref={lazyVideo.ref}

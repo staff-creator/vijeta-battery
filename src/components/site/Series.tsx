@@ -43,7 +43,7 @@ export function Series({ index = "02" }: { index?: string }) {
   return (
     <section id="series" className="section-y border-b border-line bg-white">
       <div className="container-x">
-        <Reveal className="border-t border-ink pt-8">
+        <Reveal className="border-t border-navy pt-8">
           <SectionLabel index={index} text="The series" />
         </Reveal>
 
@@ -69,7 +69,7 @@ export function Series({ index = "02" }: { index?: string }) {
               <article
                
                 className={`group relative flex h-full flex-col overflow-hidden p-6 sm:p-8 lg:min-h-[34rem] ${
-                  item.dark ? "bg-ink text-white" : "bg-white text-ink"
+                  item.dark ? "bg-navy text-white" : "bg-white text-ink"
                 }`}
               >
                 {item.dark ? (
@@ -87,7 +87,7 @@ export function Series({ index = "02" }: { index?: string }) {
                     >
                       {item.badge}
                     </span>
-                    <h3 className="mt-4 font-display text-[1.5rem] font-semibold tracking-tight sm:text-[1.6rem]">
+                    <h3 className="mt-4 font-grotesk text-[1.5rem] font-semibold tracking-tight sm:text-[1.6rem]">
                       {item.name}
                     </h3>
                   </div>

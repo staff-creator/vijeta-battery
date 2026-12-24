@@ -18,7 +18,7 @@ export function ValuesSection() {
           {values.map((value, index) => (
             <Reveal key={value.title} delay={index * 0.05} y={16} amount={0.12} className="h-full">
               <article className="value-card h-full rounded-2xl border border-royal/12 bg-paper p-6">
-                <span className="font-display text-[2.4rem] font-semibold leading-none text-royal/15">0{index + 1}</span>
+                <span className="font-grotesk text-[2.4rem] font-semibold leading-none text-royal/15">0{index + 1}</span>
                 <h3 className="mt-6 text-[1.15rem] font-semibold text-ink">{value.title}</h3>
                 <p className="mt-3 text-[0.88rem] leading-relaxed text-ink/55">{value.copy}</p>
               </article>

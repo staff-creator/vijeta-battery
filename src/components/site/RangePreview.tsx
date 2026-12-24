@@ -73,7 +73,7 @@ export function RangePreview() {
   return (
     <section id="range" className="section-y bg-white">
       <div className="container-x">
-        <Reveal className="grid gap-8 border-t border-ink pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+        <Reveal className="grid gap-8 border-t border-navy pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow flex items-center gap-3 text-ink/60">
               <span aria-hidden="true" className="h-2 w-2 bg-royal" />
@@ -82,7 +82,7 @@ export function RangePreview() {
             <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,4rem)] text-ink">
               Powering Every <span className="text-royal">Journey.</span>
             </h2>
-            <p className="mt-3 font-display text-[1.15rem] font-medium text-ink/70">
+            <p className="mt-3 font-grotesk text-[1.15rem] font-medium text-ink/70">
               One <span className="text-royal">Trusted</span> Battery Brand.
             </p>
           </div>
@@ -93,14 +93,14 @@ export function RangePreview() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {applications.map((item, index) => (
-            <div key={item.title} className="h-full">
+            <div key={item.title} className="h-full overflow-hidden rounded-[4px]">
               <Link
                 href="/products"
-                className="group relative flex h-full min-h-[28rem] flex-col bg-white p-5 transition-colors hover:bg-card sm:p-6"
+                className="group relative flex h-full min-h-[28rem] flex-col bg-royal p-5 text-white transition-colors hover:bg-navy sm:p-6"
               >
-                <div className="relative flex h-[11rem] w-full items-center justify-center gap-1 overflow-hidden border border-line bg-white px-2 sm:h-[11.5rem]">
+                <div className="relative flex h-[11rem] w-full items-center justify-center gap-1 overflow-hidden rounded-[4px] bg-white px-2 sm:h-[11.5rem]">
                   <div className="relative h-full w-[70%]">
                     <Image
                       src={item.image}
@@ -118,26 +118,26 @@ export function RangePreview() {
                   </span>
                 </div>
 
-                <span className="mt-5 eyebrow text-royal">
+                <span className="mt-5 eyebrow text-sun">
                   {item.category}
                 </span>
 
-                <h3 className="mt-2 text-[1.35rem] text-ink">
+                <h3 className="mt-2 text-[1.35rem] text-white">
                   {item.title}
                 </h3>
 
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-ink/55">{item.copy}</p>
+                <p className="mt-2 text-[0.86rem] leading-relaxed text-white/75">{item.copy}</p>
 
-                <span className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
+                <span className="mt-auto flex items-end justify-between gap-3 border-t border-white/20 pt-4">
                   <span className="flex flex-col gap-1.5">
                     {item.benefits.map((benefit) => (
-                      <span key={benefit} className="flex items-center gap-2 text-[0.76rem] font-medium text-ink/65">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-royal" />
+                      <span key={benefit} className="flex items-center gap-2 text-[0.78rem] font-medium text-white/85">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-sun" />
                         {benefit}
                       </span>
                     ))}
                   </span>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-royal transition-colors group-hover:border-royal group-hover:bg-royal group-hover:text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-sun text-navy">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>

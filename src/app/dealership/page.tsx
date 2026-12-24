@@ -75,7 +75,7 @@ export default function DealershipPage() {
               <Reveal key={benefit.title} delay={index * 0.06} y={16} className="h-full">
                 <div data-torch className="torch-card h-full p-5">
                   <span className="eyebrow text-royal">0{index + 1}</span>
-                  <h3 className="mt-4 font-display text-[1.1rem] font-semibold tracking-tight">
+                  <h3 className="mt-4 font-grotesk text-[1.1rem] font-semibold tracking-tight">
                     {benefit.title}
                   </h3>
                   <p className="mt-2 text-[0.86rem] leading-relaxed text-ink/60">{benefit.copy}</p>

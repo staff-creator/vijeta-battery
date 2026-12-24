@@ -127,7 +127,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             />
           </svg>
         </div>
-        <h3 className="mt-6 font-display text-[1.9rem] font-semibold tracking-tight">
+        <h3 className="mt-6 font-grotesk text-[1.9rem] font-semibold tracking-tight">
           Enquiry received.
         </h3>
         <p className="mt-3 max-w-[36ch] text-[0.9rem] leading-relaxed text-ink/60">
@@ -188,7 +188,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="eyebrow text-ink/40">Enquiry form</p>
-          <h3 className="mt-2 font-display text-[1.45rem] font-semibold tracking-tight">
+          <h3 className="mt-2 font-grotesk text-[1.45rem] font-semibold tracking-tight">
             Send us the details
           </h3>
         </div>

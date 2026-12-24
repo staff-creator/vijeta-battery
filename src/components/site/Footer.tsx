@@ -13,7 +13,7 @@ const companyLinks = pageLinks.filter((link) => link.href !== "/");
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
+    <footer className="relative overflow-hidden bg-navy text-white">
       <div
         aria-hidden="true"
         className="blueprint-dark pointer-events-none absolute inset-0 opacity-40"

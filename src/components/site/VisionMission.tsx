@@ -4,7 +4,7 @@ import { visionMission } from "@/lib/site";
 
 export function VisionMission() {
   return (
-    <section className="relative overflow-hidden border-y border-ink bg-ink text-white">
+    <section className="relative overflow-hidden border-y border-navy bg-navy text-white">
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-70" />
       <div
         aria-hidden="true"
@@ -26,7 +26,7 @@ export function VisionMission() {
             </Reveal>
             <Reveal delay={0.08} className="mt-10 border-t border-white/12 pt-8">
               <p className="eyebrow text-volt">Mission</p>
-              <p className="mt-5 max-w-[32ch] font-display text-[clamp(1.35rem,2.1vw,1.85rem)] font-semibold leading-[1.18] tracking-tight text-white/85">
+              <p className="mt-5 max-w-[32ch] font-grotesk text-[clamp(1.35rem,2.1vw,1.85rem)] font-semibold leading-[1.18] tracking-tight text-white/85">
                 {visionMission.mission}
               </p>
             </Reveal>
@@ -40,7 +40,7 @@ export function VisionMission() {
                   <div key={value.title} className="border-b border-white/12 py-6">
                     <div className="flex items-baseline gap-4">
                       <span className="eyebrow text-volt">0{index + 1}</span>
-                      <h3 className="font-display text-[1.1rem] font-semibold tracking-tight text-white">
+                      <h3 className="font-grotesk text-[1.1rem] font-semibold tracking-tight text-white">
                         {value.title}
                       </h3>
                     </div>

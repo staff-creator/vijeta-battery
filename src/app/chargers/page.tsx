@@ -77,7 +77,7 @@ export default function ChargersPage() {
 
           <h2
             id="charge-types-title"
-            className="mt-4 max-w-[26ch] font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
+            className="mt-4 max-w-[26ch] font-grotesk text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
           >
             Chargers for the batteries you work with.
           </h2>
@@ -88,7 +88,7 @@ export default function ChargersPage() {
                 <span className="font-sans text-[0.7rem] font-bold tracking-[0.18em] text-royal">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 font-display text-[1.2rem] font-semibold leading-tight">
+                <h3 className="mt-3 font-grotesk text-[1.2rem] font-semibold leading-tight">
                   {type.label}
                 </h3>
                 <p className="mt-2 font-sans text-[0.86rem] leading-relaxed text-ink/60">
@@ -108,7 +108,7 @@ export default function ChargersPage() {
               <p className="eyebrow font-medium text-royal">THE RANGE</p>
               <h2
                 id="charger-range-title"
-                className="mt-3 max-w-[24ch] font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
+                className="mt-3 max-w-[24ch] font-grotesk text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
               >
                 Every stage, up close
               </h2>
@@ -138,7 +138,7 @@ export default function ChargersPage() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="max-w-[18ch] font-display text-[1.3rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.4rem]">
+                  <h3 className="max-w-[18ch] font-grotesk text-[1.3rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.4rem]">
                     {product.title}
                   </h3>
                   <p className="mt-3 font-sans text-[0.86rem] leading-relaxed sm:text-[0.9rem]">
@@ -160,7 +160,7 @@ export default function ChargersPage() {
       <section className="border-t border-line bg-card">
         <div className="container-x flex flex-col gap-4 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="max-w-[26ch] font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
+            <h2 className="max-w-[26ch] font-grotesk text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
               Need chargers for your business?
             </h2>
             <p className="prose-lede mt-3 max-w-[36rem] !text-[0.94rem] sm:!text-[1rem]">

@@ -52,7 +52,7 @@ export function FactoryMachineryGrid() {
             <TextIn delay={0.07}>
               <h2
                 id="equipment-title"
-                className="mt-4 max-w-[20ch] font-display text-[clamp(2.2rem,4.8vw,3.7rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-royal"
+                className="mt-4 max-w-[20ch] font-grotesk text-[clamp(2.2rem,4.8vw,3.7rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-royal"
               >
                 The Equipment Behind Every <span className="ow-accent factory-line">Build</span>
               </h2>
@@ -86,7 +86,7 @@ export function FactoryMachineryGrid() {
                   </span>
                 </ImageFrame>
                 <figcaption className="mt-4 flex items-center justify-between gap-3 border-b border-ink/10 pb-3">
-                  <p className="font-display text-[0.95rem] font-semibold tracking-tight text-ink">
+                  <p className="font-grotesk text-[0.95rem] font-semibold tracking-tight text-ink">
                     {image.caption}
                   </p>
                   <span className="eyebrow ow-label">VIJETA · PLANT</span>

@@ -13,7 +13,7 @@ type Props = {
 
 /**
  * Scroll reveal: content is visible by default (fail-safe).
- * JS arms it and toggles visibility on scroll — appears entering view, hides leaving.
+ * JS arms it and reveals it once when it first enters view; it then stays put.
  */
 export function Reveal({ children, className = "", delay = 0, y = 26 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,8 +27,11 @@ export function Reveal({ children, className = "", delay = 0, y = 26 }: Props) {
     el.classList.add("reveal-scroll");
     const update = () => {
       const r = el.getBoundingClientRect();
-      const show = r.top < window.innerHeight * 0.85 && r.bottom > window.innerHeight * 0.1;
-      el.classList.toggle("is-visible", show);
+      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) {
+        el.classList.add("is-visible");
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      }
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

@@ -51,7 +51,7 @@ export function AboutTeaser() {
             <Reveal delay={0.12} className="mt-8 grid grid-cols-3 border-y border-line">
               {facts.map((fact) => (
                 <div key={fact.label} className="border-r border-line py-5 last:border-r-0 [&:not(:first-child)]:pl-4">
-                  <p className="font-display text-[1.5rem] font-semibold tracking-tight text-ink">
+                  <p className="font-grotesk text-[1.5rem] font-semibold tracking-tight text-ink">
                     {fact.value}
                   </p>
                   <p className="mt-1 eyebrow text-ink/40">

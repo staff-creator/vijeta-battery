@@ -13,7 +13,7 @@ type Props = {
 
 export function DealerCTA({ href = "/dealership", label = "Explore dealership" }: Props) {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative overflow-hidden bg-navy text-white">
       <div aria-hidden="true" className="blueprint-dark pointer-events-none absolute inset-0 opacity-80" />
       <div
         aria-hidden="true"

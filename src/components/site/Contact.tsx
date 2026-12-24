@@ -80,7 +80,7 @@ export function Contact({
                       >
                         <a
                           href={`tel:${phone.tel}`}
-                          className="font-display text-[1.02rem] font-semibold tracking-tight text-ink transition-colors hover:text-royal"
+                          className="font-grotesk text-[1.02rem] font-semibold tracking-tight text-ink transition-colors hover:text-royal"
                         >
                           {phone.label}
                         </a>

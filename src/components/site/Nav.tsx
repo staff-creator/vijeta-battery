@@ -166,20 +166,20 @@ function ProductsMenu() {
               <div className="flex flex-col gap-px bg-line py-0 pl-px">
                 <Link
                   href="/products/tbs-san-cell"
-                  className="group flex flex-1 flex-col justify-between bg-royal p-6 text-white transition-colors hover:bg-ink"
+                  className="group flex flex-1 flex-col justify-between bg-royal p-6 text-white transition-colors hover:bg-navy"
                 >
                   <span className="eyebrow text-white/70">Best seller</span>
-                  <span className="mt-6 flex items-center justify-between font-display text-xl font-semibold">
+                  <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
                     TBS SAN Cell
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
                 <Link
                   href="/chargers"
-                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-ink hover:text-white"
+                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-navy hover:text-white"
                 >
                   <span className="eyebrow text-ink/50 group-hover:text-white/60">New</span>
-                  <span className="mt-6 flex items-center justify-between font-display text-xl font-semibold">
+                  <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
                     Chargers
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
@@ -234,8 +234,8 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
-        <div className="hidden h-7 bg-ink text-white/70 xl:block">
-          <div className="container-x flex h-full items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.08em]">
+        <div className="hidden h-7 bg-royal text-white/80 xl:block">
+          <div className="container-x flex h-full items-center justify-between font-grotesk text-[0.7rem] font-medium uppercase tracking-[0.08em]">
             <span>Batteries · Est. 1988</span>
             <span className="flex items-center gap-6">
               <a href={`mailto:${site.email}`} className="normal-case tracking-normal hover:text-white">
@@ -283,10 +283,10 @@ export function Nav() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label="Open menu"
-                className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-line transition-colors hover:border-ink xl:hidden"
+                className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-line transition-colors hover:border-navy xl:hidden"
               >
-                <span className="h-px w-5 bg-ink" />
-                <span className="h-px w-5 bg-ink" />
+                <span className="h-px w-5 bg-navy" />
+                <span className="h-px w-5 bg-navy" />
               </button>
             </div>
           </div>
@@ -304,7 +304,7 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-0 z-[70] overflow-y-auto bg-ink text-white"
+            className="fixed inset-0 z-[70] overflow-y-auto bg-navy text-white"
           >
             <div className="container-x flex h-[76px] items-center justify-between">
               <Logo light />
@@ -455,7 +455,7 @@ export function Nav() {
               >
                 <div>
                   <p className="eyebrow text-white/40">Talk to us</p>
-                  <a href={`tel:${site.phonePrimary}`} className="mt-2 block font-display text-xl font-semibold tracking-tight text-white">
+                  <a href={`tel:${site.phonePrimary}`} className="mt-2 block font-grotesk text-xl font-semibold tracking-tight text-white">
                     {site.phonePrimaryLabel}
                   </a>
                   <a href={`mailto:${site.email}`} className="mt-1 block text-sm text-white/60 underline-offset-4 hover:underline">

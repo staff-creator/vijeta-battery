@@ -11,7 +11,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { amount: 0.6 });
+  const inView = useInView(ref, { amount: 0.6, once: true });
   const reduce = useReducedMotion();
   const from = value > 1000 ? value - 88 : 0;
   const [display, setDisplay] = useState(from);
@@ -78,7 +78,7 @@ export function StatsBand({
     <section
       id="stats"
       aria-labelledby="stats-title"
-      className="relative overflow-hidden border-y border-royal/10 bg-card"
+      className="relative overflow-hidden bg-navy text-white"
     >
       <div
         aria-hidden="true"
@@ -97,10 +97,10 @@ export function StatsBand({
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.65, ease }}
         >
-          <SectionLabel index={index} text="On record" />
+          <SectionLabel index={index} text="On record" light />
         </motion.div>
 
         <div className="mt-7 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
@@ -108,29 +108,29 @@ export function StatsBand({
             id="stats-title"
             initial={reduce ? false : { opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.4 }}
+            viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.75, ease }}
-            className="max-w-[15ch] text-[clamp(2.4rem,4.8vw,4.1rem)] leading-[1.02] tracking-[-0.03em] text-ink"
+            className="max-w-[15ch] text-[clamp(2.4rem,4.8vw,4.1rem)] text-white"
           >
             Numbers we can
             <br />
-            stand <em className="accent-serif text-royal">behind.</em>
+            stand <em className="accent-serif text-sun">behind.</em>
           </motion.h2>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.45 }}
+            viewport={{ once: true, amount: 0.45 }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
             className="max-w-[23rem] lg:text-right"
           >
-            <p className="text-[0.92rem] leading-relaxed text-ink/60">
+            <p className="text-[0.92rem] leading-relaxed text-white/65">
               Every figure comes off the same factory floor. No outsourced shortcuts,
               no skipped tests.
             </p>
             <Link
               href={cta.href}
-              className="mt-4 inline-flex items-center gap-2 border-b border-royal/30 pb-1 text-[0.8rem] font-semibold text-royal transition-colors hover:border-royal"
+              className="mt-4 inline-flex items-center gap-2 border-b border-sun/50 pb-1 text-[0.8rem] font-semibold text-sun transition-colors hover:border-sun"
             >
               {cta.label}
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -144,29 +144,29 @@ export function StatsBand({
               key={stat.label}
               initial={reduce ? false : { opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6, delay: statIndex * 0.07, ease }}
-              className="group border-t border-royal/20 pt-5 transition-transform duration-500 "
+              className="group border-b-2 border-white/15 pb-5"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="display text-[clamp(2.8rem,5.2vw,4.7rem)] leading-[0.82] text-royal">
+                <p className="display text-[clamp(2.8rem,5.2vw,4.7rem)] leading-[0.9] text-sun">
                   <Counter value={stat.value} suffix={stat.suffix ?? ""} />
                 </p>
-                <span className="mt-1 font-sans text-[0.6rem] font-semibold tracking-[0.18em] text-royal/35">
+                <span className="mt-1 eyebrow text-white/30">
                   {String(statIndex + 1).padStart(2, "0")}
                 </span>
               </div>
-              <p className="mt-4 eyebrow text-ink/70">
+              <p className="mt-4 eyebrow text-white">
                 {stat.label}
               </p>
-              <p className="mt-2 max-w-[18ch] text-[0.78rem] leading-relaxed text-ink/45">
+              <p className="mt-2 max-w-[18ch] text-[0.8rem] leading-relaxed text-white/55">
                 {stat.note}
               </p>
             </motion.div>
           ))}
         </div>
 
-        <p className="mt-12 border-t border-royal/15 pt-5 eyebrow text-ink/40 lg:mt-14">
+        <p className="mt-12 border-t border-white/15 pt-5 eyebrow text-white/40 lg:mt-14">
           VIJETA · Vijeta Accumulators and New Technologies · M.P. · India — manufacturing since 1988
         </p>
       </div>

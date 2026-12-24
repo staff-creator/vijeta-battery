@@ -44,7 +44,7 @@ export function PageHeader({ eyebrow, index, title, intro, crumb, path, meta = [
           <span className="text-ink/75">{crumb}</span>
         </nav>
 
-        <div className="mt-8 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid gap-10 border-t border-navy pt-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-2 w-2 bg-royal" />
@@ -63,7 +63,7 @@ export function PageHeader({ eyebrow, index, title, intro, crumb, path, meta = [
                 {meta.map((item) => (
                   <div key={item.label} className="flex flex-col-reverse gap-1.5 bg-white p-4">
                     <dt className="eyebrow text-ink/45">{item.label}</dt>
-                    <dd className="font-display text-[1.25rem] font-semibold leading-tight text-ink">
+                    <dd className="font-grotesk text-[1.25rem] font-semibold leading-tight text-ink">
                       {item.value}
                     </dd>
                   </div>
@@ -75,7 +75,7 @@ export function PageHeader({ eyebrow, index, title, intro, crumb, path, meta = [
       </div>
 
       {image && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-t border-line bg-ink sm:aspect-[1440/420]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden border-t border-line bg-navy sm:aspect-[1440/420]">
           <Image
             src={image}
             alt=""

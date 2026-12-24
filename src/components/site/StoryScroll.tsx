@@ -18,7 +18,7 @@ export function StoryScroll({ variant = "about" }: { variant?: "about" | "home" 
   const panel = panels[active];
 
   return (
-    <section ref={ref} className={`story-scroll relative h-[300svh] text-white ${variant === "home" ? "story-scroll--home" : "bg-ink"}`}>
+    <section ref={ref} className={`story-scroll relative h-[300svh] text-white ${variant === "home" ? "story-scroll--home" : "bg-navy"}`}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <div className="container-x grid w-full gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="self-start">

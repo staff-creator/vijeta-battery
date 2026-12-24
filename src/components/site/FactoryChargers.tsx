@@ -45,7 +45,7 @@ export function FactoryChargers() {
 
           <h2
             id="chargers-title"
-            className="ow-static mt-5 max-w-[19ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
+            className="ow-static mt-5 max-w-[19ch] font-grotesk text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             Built for the work behind every charge.
           </h2>

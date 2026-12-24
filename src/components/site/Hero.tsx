@@ -95,7 +95,7 @@ export function Hero() {
               { value: "1988", label: "Same plant since" },
             ].map((item) => (
               <div key={item.label} className="pr-3">
-                <p className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
+                <p className="font-grotesk text-[1.05rem] font-semibold tracking-tight text-ink">
                   {item.value}
                 </p>
                 <p className="mt-0.5 eyebrow text-ink/45 sm:text-[0.72rem] ">

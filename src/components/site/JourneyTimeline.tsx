@@ -118,7 +118,7 @@ export function JourneyTimeline() {
                 >
                   <div className="journey-card flex h-[15rem] flex-col justify-between rounded-2xl border border-royal/12 bg-paper p-6">
                     <div>
-                      <span className="font-display text-[2.6rem] font-semibold leading-none text-royal/15">{item.year}</span>
+                      <span className="font-grotesk text-[2.6rem] font-semibold leading-none text-royal/15">{item.year}</span>
                     </div>
                     <div>
                       <h3 className="text-[1.2rem] font-semibold leading-tight tracking-[-0.015em] text-ink">{item.title}</h3>

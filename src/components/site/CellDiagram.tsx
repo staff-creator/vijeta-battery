@@ -270,7 +270,7 @@ export function CellDiagram({ highlight }: Props) {
 
       {/* callouts */}
       <g
-        fontFamily="var(--font-plex-mono), sans-serif"
+        fontFamily="var(--font-barlow-body), sans-serif"
         fontSize="8"
         letterSpacing="1.4"
         fill="#b9c4dc"
@@ -334,7 +334,7 @@ export function CellDiagram({ highlight }: Props) {
       <g
         stroke="#ffffff"
         strokeOpacity="0.22"
-        fontFamily="var(--font-plex-mono), sans-serif"
+        fontFamily="var(--font-barlow-body), sans-serif"
         fill="#8d9ab4"
         fontSize="7"
         letterSpacing="1"
@@ -378,7 +378,7 @@ export function CellDiagram({ highlight }: Props) {
             x="312"
             y="378"
             textAnchor="middle"
-            fontFamily="var(--font-plex-mono), sans-serif"
+            fontFamily="var(--font-barlow-body), sans-serif"
             fontSize="7"
             letterSpacing="1.6"
             fill="#ffffff"
@@ -391,7 +391,7 @@ export function CellDiagram({ highlight }: Props) {
       <text
         x="22"
         y="508"
-        fontFamily="var(--font-plex-mono), sans-serif"
+        fontFamily="var(--font-barlow-body), sans-serif"
         fontSize="7"
         letterSpacing="1.4"
         fill="#7f8ba3"

@@ -70,7 +70,7 @@ export function About() {
                       <span className="eyebrow text-royal/70">
                         0{index + 1}
                       </span>
-                      <span className="font-display text-[1.05rem] font-semibold tracking-tight text-ink">
+                      <span className="font-grotesk text-[1.05rem] font-semibold tracking-tight text-ink">
                         {step.title}
                       </span>
                     </div>
@@ -109,7 +109,7 @@ export function About() {
                 <div aria-hidden="true" className="blueprint-dark absolute inset-0 opacity-70" />
                 <div className="relative">
                   <p className="eyebrow text-white/45">On record</p>
-                  <p className="mt-3 font-display text-[1.05rem] leading-snug tracking-tight">
+                  <p className="mt-3 font-grotesk text-[1.05rem] leading-snug tracking-tight">
                     Founded 1988.
                     <br />
                     Still on the same floor.

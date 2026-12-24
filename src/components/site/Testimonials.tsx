@@ -27,7 +27,7 @@ function GoogleMark() {
   return (
     <span
       aria-hidden="true"
-      className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white font-display text-[0.85rem] font-semibold text-royal"
+      className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white font-grotesk text-[0.85rem] font-semibold text-royal"
     >
       G
     </span>
@@ -81,7 +81,7 @@ export function Testimonials() {
   return (
     <section className="section-y bg-white">
       <div className="container-x">
-        <Reveal className="border-t border-ink pt-8">
+        <Reveal className="border-t border-navy pt-8">
           <SectionLabel index="06" text="Google reviews" />
         </Reveal>
 
@@ -91,7 +91,7 @@ export function Testimonials() {
               Rated by the people who <em className="accent-serif text-royal">use us.</em>
             </h2>
             <div className="mt-3 flex items-center gap-2.5">
-              <span className="font-display text-[1.6rem] font-semibold leading-none text-ink">
+              <span className="font-grotesk text-[1.6rem] font-semibold leading-none text-ink">
                 {data && data.rating > 0 ? data.rating.toFixed(1) : "—"}
               </span>
               <Stars rating={data?.rating ?? 0} large />
@@ -122,7 +122,7 @@ export function Testimonials() {
               href={data?.url ?? GOOGLE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group ml-1 inline-flex items-center gap-2 rounded-sm bg-royal px-4 py-2.5 font-sans text-[0.8rem] font-semibold text-white transition-colors hover:bg-ink"
+              className="group ml-1 inline-flex items-center gap-2 rounded-sm bg-royal px-4 py-2.5 font-sans text-[0.8rem] font-semibold text-white transition-colors hover:bg-navy"
             >
               <GoogleMark />
               Live Google rating
@@ -147,7 +147,7 @@ export function Testimonials() {
                   title={`${review.rating} out of 5 on Google`}
                   className="flex w-[7.5rem] shrink-0 snap-start flex-col items-center justify-center gap-2 bg-white px-3 py-5 transition-colors hover:bg-card sm:w-[8.5rem]"
                 >
-                  <span className="font-display text-[1.45rem] font-semibold leading-none text-ink">
+                  <span className="font-grotesk text-[1.45rem] font-semibold leading-none text-ink">
                     {review.rating.toFixed(1)}
                   </span>
                   <Stars rating={review.rating} />
@@ -155,7 +155,7 @@ export function Testimonials() {
               ))
             : [0, 1, 2, 3, 4].map((n) => (
                 <div key={n} className="flex w-[7.5rem] shrink-0 snap-start flex-col items-center justify-center gap-2 bg-white px-3 py-5 sm:w-[8.5rem]">
-                  <span className="font-display text-[1.45rem] font-semibold leading-none text-ink/25">—</span>
+                  <span className="font-grotesk text-[1.45rem] font-semibold leading-none text-ink/25">—</span>
                   <span className="h-[13px] w-[68px] rounded-sm bg-ink/10" />
                 </div>
               ))}

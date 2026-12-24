@@ -47,7 +47,7 @@ export function Technology({ index = "04" }: { index?: string }) {
                           }`}
                         />
                         <span
-                          className={`font-display text-[1.15rem] font-semibold tracking-tight transition-colors ${
+                          className={`font-grotesk text-[1.15rem] font-semibold tracking-tight transition-colors ${
                             isActive ? "text-ink" : "text-ink/55"
                           }`}
                         >

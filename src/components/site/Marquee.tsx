@@ -25,7 +25,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 
 export function Marquee() {
   return (
-    <section aria-label="Applications" className="marquee bg-ink py-3.5">
+    <section aria-label="Applications" className="marquee bg-navy py-3.5">
       <div className="marquee-track">
         <Row />
         <Row hidden />

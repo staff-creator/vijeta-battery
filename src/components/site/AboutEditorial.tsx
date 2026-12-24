@@ -54,7 +54,7 @@ export function VisionMissionEditorial() {
                 <p className="eyebrow text-royal">Our vision</p>
                 <p className="mt-5 text-[1.15rem] leading-[1.6] text-ink/75">{visionMission.vision}</p>
               </div>
-              <p className="mt-8 border-t border-royal/10 pt-5 font-display text-[1.1rem] font-semibold text-royal">
+              <p className="mt-8 border-t border-royal/10 pt-5 font-grotesk text-[1.1rem] font-semibold text-royal">
                 “{visionMission.motto}”
               </p>
             </article>

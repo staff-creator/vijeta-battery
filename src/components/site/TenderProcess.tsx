@@ -144,7 +144,7 @@ export function TenderProcess() {
             </p>
             <Link
               href="/contact"
-              className="relative inline-flex items-center gap-2 border-b border-ink/25 pb-1 text-[0.82rem] font-semibold text-ink transition-colors hover:border-ink"
+              className="relative inline-flex items-center gap-2 border-b border-ink/25 pb-1 text-[0.82rem] font-semibold text-ink transition-colors hover:border-navy"
             >
               Send a tender enquiry
               <ArrowUpRight className="h-3.5 w-3.5" />
