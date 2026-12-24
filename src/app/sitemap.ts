@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { homePowerGroups, homePowerSeries } from "@/lib/homePower";
 
-const base = "https://vijetabattery.com";
+const base = "https://vijetabatteries.com";
 const lastModified = new Date("2026-11-18");
 
 export default function sitemap(): MetadataRoute.Sitemap {

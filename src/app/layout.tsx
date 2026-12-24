@@ -22,7 +22,7 @@ const barlowBody = Barlow({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vijetabattery.com"),
+  metadataBase: new URL("https://vijetabatteries.com"),
   title: {
     default: "VIJETA Batteries — Lead-Acid Power Since 1988",
     template: "%s · VIJETA Batteries",
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     "auto rickshaw battery",
     "industrial battery",
     "Vijeta Accumulators and New Technologies battery manufacturer",
-    "vijetabattery.com",
+    "vijetabatteries.com",
   ],
   authors: [{ name: "VIJETA Batteries" }],
   creator: "VIJETA Batteries",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://vijetabattery.com",
+    url: "https://vijetabatteries.com",
     siteName: "VIJETA Batteries",
     title: "VIJETA Batteries — Lead-Acid Power Since 1988",
     description:

@@ -499,7 +499,7 @@ export function ChatWidget() {
               </div>
               <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px] text-white/75">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-emerald-300/25" />
-                Online · replies from vijetabattery.com
+                Online · replies from vijetabatteries.com
               </div>
             </header>
 
@@ -607,7 +607,7 @@ export function ChatWidget() {
               </div>
               <div className="mt-2 flex items-center justify-between gap-2 px-1">
                 <p className="text-[10px] leading-snug text-ink/45">
-                  Answers from vijetabattery.com · Exact fitment? Confirm with your dealer.
+                  Answers from vijetabatteries.com · Exact fitment? Confirm with your dealer.
                 </p>
                 <button
                   type="button"

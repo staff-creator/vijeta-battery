@@ -2,8 +2,8 @@ export const site = {
   name: "VIJETA",
   wordmark: "VIJETA",
   legalName: "Vijeta Accumulators and New Technologies",
-  domain: "vijetabattery.com",
-  url: "https://vijetabattery.com",
+  domain: "vijetabatteries.com",
+  url: "https://vijetabatteries.com",
   since: 1988,
   description:
     "Lead-acid batteries for cars, tractors, trucks, rickshaws and industry. Manufactured at Vijeta Accumulators and New Technologies since 1988. Gold series with 36 months of cover, Silver with 24.",
@@ -24,7 +24,7 @@ export const site = {
     country: "India",
   },
   whatsapp:
-    "https://wa.me/919981718000?text=Hi%20VIJETA%2C%20I%20found%20you%20on%20vijetabattery.com%20and%20I%27d%20like%20to%20enquire%20about%20a%20battery.",
+    "https://wa.me/919981718000?text=Hi%20VIJETA%2C%20I%20found%20you%20on%20vijetabatteries.com%20and%20I%27d%20like%20to%20enquire%20about%20a%20battery.",
 } as const;
 
 export const navLinks = [

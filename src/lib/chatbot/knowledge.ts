@@ -24,7 +24,7 @@ export const suggestedPrompts: string[] = [
 ];
 
 export const fallbackAnswer =
-  "I'm sorry, but that detail isn't available on vijetabattery.com. I can help with batteries, warranty, dealers and contact details — or connect you with our team on call or WhatsApp for a confirmed answer.";
+  "I'm sorry, but that detail isn't available on vijetabatteries.com. I can help with batteries, warranty, dealers and contact details — or connect you with our team on call or WhatsApp for a confirmed answer.";
 
 export const fallbackLinks: ChatLink[] = [
   { label: "Call us", href: callLink },

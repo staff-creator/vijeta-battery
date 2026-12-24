@@ -137,7 +137,7 @@ export async function POST(request: Request) {
     email,
     type,
     message,
-    source: "vijetabattery.com",
+    source: "vijetabatteries.com",
   };
 
   let logged = false;
@@ -204,7 +204,7 @@ export async function POST(request: Request) {
           "",
           ...rows.map(([label, value]) => `${label}: ${value}`),
           "",
-          "Source: vijetabattery.com",
+          "Source: vijetabatteries.com",
         ].join("\n"),
         html: `
           <div style="max-width:620px;margin:0 auto;border:1px solid #e2e6f0;background:#f7f8fb;">
