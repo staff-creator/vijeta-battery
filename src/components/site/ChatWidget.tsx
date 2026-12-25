@@ -381,9 +381,9 @@ export function ChatWidget() {
       <style>{`
         .vjchat-ring { animation: vjchat-pulse 2.6s ease-out infinite; }
         @keyframes vjchat-pulse {
-          0% { box-shadow: 0 0 0 0 rgba(20,54,200,0.45); }
-          70% { box-shadow: 0 0 0 12px rgba(20,54,200,0); }
-          100% { box-shadow: 0 0 0 0 rgba(20,54,200,0); }
+          0% { box-shadow: 0 0 0 0 rgba(15,42,146,0.45); }
+          70% { box-shadow: 0 0 0 12px rgba(15,42,146,0); }
+          100% { box-shadow: 0 0 0 0 rgba(15,42,146,0); }
         }
         .vjchat-cursor { animation: vjchat-blink 1s steps(1) infinite; }
         @keyframes vjchat-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }

@@ -18,7 +18,7 @@ function useLabelTexture() {
     ctx.fillRect(0, 0, 768, 960);
 
     // top blue band
-    ctx.fillStyle = "#1638c6";
+    ctx.fillStyle = "#0f2a92";
     ctx.fillRect(0, 0, 768, 206);
 
     // bolt mark
@@ -46,7 +46,7 @@ function useLabelTexture() {
     ctx.fillText("12V", 54, 404);
 
     // series
-    ctx.fillStyle = "#1638c6";
+    ctx.fillStyle = "#0f2a92";
     ctx.font = "800 60px Arial, Helvetica, sans-serif";
     ctx.fillText("HEAVY", 58, 486);
     ctx.fillText("DUTY", 58, 546);
@@ -63,7 +63,7 @@ function useLabelTexture() {
     ctx.fillText("MADE IN INDIA", 58, 734);
 
     // warranty row
-    ctx.fillStyle = "#1638c6";
+    ctx.fillStyle = "#0f2a92";
     ctx.fillRect(58, 786, 652, 78);
     ctx.fillStyle = "#ffffff";
     ctx.font = "800 34px Arial, Helvetica, sans-serif";
@@ -198,7 +198,7 @@ function Battery() {
 
         {/* cap band */}
         <RoundedBox args={[2.06, 0.32, 1.16]} radius={0.06} smoothness={4} position={[0, 1.45, 0]}>
-          <meshStandardMaterial color="#1638c6" metalness={0.55} roughness={0.26} />
+          <meshStandardMaterial color="#0f2a92" metalness={0.55} roughness={0.26} />
         </RoundedBox>
 
         {/* terminals */}
@@ -208,7 +208,7 @@ function Battery() {
         </mesh>
         <mesh position={[0.62, 1.72, 0.26]}>
           <cylinderGeometry args={[0.13, 0.13, 0.22, 32]} />
-          <meshStandardMaterial color="#1b3fd0" metalness={0.5} roughness={0.25} emissive="#1638c6" emissiveIntensity={0.35} />
+          <meshStandardMaterial color="#1b3fd0" metalness={0.5} roughness={0.25} emissive="#0f2a92" emissiveIntensity={0.35} />
         </mesh>
 
         {/* vent caps */}

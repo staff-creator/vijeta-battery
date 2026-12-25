@@ -5,7 +5,7 @@ type Props = {
 
 export function StaticBattery({ className = "", variant = "blue" }: Props) {
   const accent =
-    variant === "gold" ? "#b08a4a" : variant === "silver" ? "#5d6985" : "#1638c6";
+    variant === "gold" ? "#b08a4a" : variant === "silver" ? "#5d6985" : "#0f2a92";
   const accentDeep =
     variant === "gold" ? "#8c6a32" : variant === "silver" ? "#3d485f" : "#0b2385";
 

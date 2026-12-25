@@ -107,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: #1436c8; color: #fff;
+    background: #0f2a92; color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-barlow), "Arial Narrow", sans-serif;
     transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
@@ -156,7 +156,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Rendered as raw HTML so React hydration never re-mounts it mid-animation. */}
         <div
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#1436c8" stroke="#1436c8" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries · Est. 1988</p></div>` }}
+          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#0f2a92" stroke="#0f2a92" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries · Est. 1988</p></div>` }}
         />
         <InlineScript html={`
   (function () {

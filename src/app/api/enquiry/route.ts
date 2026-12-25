@@ -208,13 +208,13 @@ export async function POST(request: Request) {
         ].join("\n"),
         html: `
           <div style="max-width:620px;margin:0 auto;border:1px solid #e2e6f0;background:#f7f8fb;">
-            <div style="background:#1638c6;padding:26px 28px;">
+            <div style="background:#0f2a92;padding:26px 28px;">
               <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2.4px;color:#c9d5ff;">VIJETA BATTERIES · EST. 1988</p>
               <h1 style="margin:8px 0 0;font-family:Arial,sans-serif;font-size:22px;color:#ffffff;">New website enquiry</h1>
             </div>
             <table style="width:100%;border-collapse:collapse;background:#ffffff;">${rowsHtml}</table>
             <div style="padding:16px 28px;font-family:Arial,sans-serif;font-size:11px;color:#7b8396;line-height:1.7;">
-              Reference <strong style="color:#1638c6;">${escapeHtml(reference)}</strong> · ${escapeHtml(receivedLabel)} IST<br/>
+              Reference <strong style="color:#0f2a92;">${escapeHtml(reference)}</strong> · ${escapeHtml(receivedLabel)} IST<br/>
               Reply to this email to reach the customer${email ? "" : " (no email given — call instead)"}.
             </div>
           </div>
