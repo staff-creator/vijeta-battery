@@ -7,14 +7,14 @@ export const site = {
   since: 1988,
   description:
     "Lead-acid batteries for cars, tractors, trucks, rickshaws and industry. Manufactured at Vijeta Accumulators and New Technologies since 1988. Gold series with 36 months of cover, Silver with 24.",
-  phonePrimary: "+919981718000",
-  phonePrimaryLabel: "+91 99817 18000",
+  phonePrimary: "+919425074551",
+  phonePrimaryLabel: "+91 94250 74551",
   phones: [
     { label: "+91 94250 74551", tel: "+919425074551", note: "Sales executive" },
     { label: "+91 99817 18000", tel: "+919981718000", note: "Plant & general" },
     { label: "+91 93025 30420", tel: "+919302530420", note: "Enquiries" },
   ],
-  email: "vijetabatteries@gmail.com",
+  email: "vijetaaccumulators@gmail.com",
   address: {
     line1: "Plot No. 7-A, Industrial Estate",
     line2: "Near Chandan Nagar Police Station, Scheme Number 71",

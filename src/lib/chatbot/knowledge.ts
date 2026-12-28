@@ -216,7 +216,7 @@ export const knowledgeEntries: KnowledgeEntry[] = [
   {
     id: "contact-address",
     keywords: ["contact", "phone", "number", "address", "vijeta accumulators", "indore", "chandan nagar", "plant", "factory", "location", "email", "call", "telephone", "where made", "head office"],
-    answer: "VIJETA's plant is at Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002 — the Vijeta Accumulators and New Technologies plant. Call +91 99817 18000 (plant & general) or email vijetabatteries@gmail.com. For enquiries, +91 93025 30420 is also available.",
+    answer: "VIJETA's plant is at Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002 — the Vijeta Accumulators and New Technologies plant. Call +91 99817 18000 (plant & general) or email vijetaaccumulators@gmail.com. For enquiries, +91 93025 30420 is also available.",
     links: [{ label: "Contact page", href: "/contact" }, { label: "Call us", href: callLink }],
     weight: 3,
   },
