@@ -14,10 +14,11 @@ export type BluePalette = {
 
 export const bluePalettes: BluePalette[] = [
   { id: "current", name: "Current navy blue", royal: "#0f2a92", deep: "#0a1e6e", navy: "#0a1a57", navyDeep: "#071242" },
-  { id: "admiral", name: "Admiral", royal: "#253065", deep: "#19224d", navy: "#181f44", navyDeep: "#121836" },
-  { id: "admiral-deep", name: "Deep admiral", royal: "#212c5c", deep: "#161e43", navy: "#141b3b", navyDeep: "#0e142c" },
-  { id: "ink-indigo", name: "Ink indigo", royal: "#222c62", deep: "#171f4a", navy: "#161c41", navyDeep: "#101532" },
-  { id: "regal-ink", name: "Regal ink", royal: "#242a5c", deep: "#181d44", navy: "#161a3c", navyDeep: "#10132d" },
-  { id: "ink", name: "Ink", royal: "#1d2a5d", deep: "#131d44", navy: "#121a3b", navyDeep: "#0c132c" },
-  { id: "oxford", name: "Oxford", royal: "#1c2b54", deep: "#121d3b", navy: "#101932", navyDeep: "#0b1123" },
+  { id: "admiral", name: "Admiral", royal: "#253065", deep: "#182049", navy: "#111731", navyDeep: "#0b0f22" },
+  { id: "bright-admiral", name: "Bright admiral", royal: "#29367a", deep: "#1c275e", navy: "#161e46", navyDeep: "#101737" },
+  { id: "lapis", name: "Lapis", royal: "#273b8b", deep: "#1c2c6e", navy: "#162355", navyDeep: "#111c45" },
+  { id: "marine", name: "Marine", royal: "#243f89", deep: "#192f6b", navy: "#142552", navyDeep: "#101d42" },
+  { id: "royal-ink", name: "Royal ink", royal: "#2b3b91", deep: "#1f2c75", navy: "#1a245b", navyDeep: "#141d4d" },
+  { id: "cobalt-ink", name: "Cobalt ink", royal: "#234795", deep: "#183677", navy: "#142b5c", navyDeep: "#10234c" },
+  { id: "heritage", name: "Heritage blue", royal: "#304897", deep: "#23377b", navy: "#1d2d62", navyDeep: "#182654" },
 ];
