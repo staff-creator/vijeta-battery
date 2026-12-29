@@ -13,12 +13,12 @@
   --color-ink-soft: #16204a;
   --color-navy: #0a1a57;
   --color-navy-deep: #071242;
-  --color-sun: #ffc619;
-  --color-sun-deep: #f2b200;
+  --color-sun: #c9a14a;
+  --color-sun-deep: #a8843a;
   --color-royal: #0f2a92;
   --color-royal-deep: #0a1e6e;
-  --color-volt: #ffc619;
-  --color-volt-light: #ffc619;
+  --color-volt: #c9a14a;
+  --color-volt-light: #c9a14a;
   --color-mist: #eaf0ff;
   --color-silver: #8a91a1;
   --color-gold: #0f2a92;
@@ -875,4 +875,14 @@ html.vj-lock .hero-swoosh path {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Team blue picker (BluePicker): make room for the bar above the nav. */
+html.vj-has-bar body {
+  padding-top: var(--vj-bar-h, 0px);
+}
+
+html.vj-has-bar body > header,
+html.vj-has-bar header.fixed {
+  top: var(--vj-bar-h, 0px);
 }

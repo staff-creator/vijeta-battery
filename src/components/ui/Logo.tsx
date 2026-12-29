@@ -20,19 +20,19 @@ export function Logo({ light = false, compact = false, className = "" }: Props) 
           aria-hidden="true"
           className="h-full w-full"
         >
-          <rect x="8" y="2" width="7" height="9" rx="0.5" fill={light ? "#FFFFFF" : "#0f2a92"} />
-          <rect x="25" y="2" width="7" height="9" rx="0.5" fill={light ? "#FFFFFF" : "#0f2a92"} />
+          <rect x="8" y="2" width="7" height="9" rx="0.5" style={{ fill: light ? "#FFFFFF" : "var(--color-royal)" }} />
+          <rect x="25" y="2" width="7" height="9" rx="0.5" style={{ fill: light ? "#FFFFFF" : "var(--color-royal)" }} />
           <rect
             x="1.5"
             y="9.5"
             width="37"
             height="33"
             rx="2"
-            fill={light ? "#FFFFFF" : "#0f2a92"}
+            style={{ fill: light ? "#FFFFFF" : "var(--color-royal)" }}
           />
           <path
             d="M23.4 15.5 13.2 27.1h6.1l-2.2 9.2 10.3-12.2h-6.2l2.2-8.6Z"
-            fill={light ? "#0f2a92" : "#FFFFFF"}
+            style={{ fill: light ? "var(--color-royal)" : "#FFFFFF" }}
           />
         </svg>
       </span>

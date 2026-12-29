@@ -1,3 +1,5 @@
+import { BluePicker } from "@/components/site/BluePicker";
+import { bluePalettes } from "@/lib/bluePalettes";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
@@ -107,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: #0f2a92; color: #fff;
+    background: var(--color-royal, #0f2a92); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-barlow), "Arial Narrow", sans-serif;
     transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
@@ -136,13 +138,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1);
   }
   .vj-full .vj-bolt { opacity: 1; transform: scale(1); }
+  .vj-bolt path { fill: var(--color-royal, #0f2a92); stroke: var(--color-royal, #0f2a92); }
 
   .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
   .vj-sub {
     margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
     color: rgba(255,255,255,.7);
   }
-  @keyframes vj-cell { to { background: #ffc619; } }
+  @keyframes vj-cell { to { background: #c9a14a; } }
   @media (prefers-reduced-motion: reduce) {
     .vj-cell { animation-duration: .01s; animation-delay: 0s !important; }
     #vj-loader { transition: opacity .2s ease, visibility 0s linear .2s; }
@@ -152,6 +155,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* ===== VIJETA PRELOADER : END (HEAD PART) ===== */}
       <body id="top" className="min-h-svh bg-paper font-sans text-ink">
+        {/* Applies a saved blue option (see BluePicker) before first paint. */}
+        <InlineScript html={`
+  (function () {
+    try {
+      var p = ${JSON.stringify(Object.fromEntries(bluePalettes.map((b) => [b.id, [b.royal, b.deep]])))}[localStorage.getItem('vj-blue')];
+      if (p) { var s = document.documentElement.style; s.setProperty('--color-royal', p[0]); s.setProperty('--color-royal-deep', p[1]); }
+    } catch (e) {}
+  })();
+`} />
         {/* ===== VIJETA PRELOADER : START (BODY PART) ===== */}
         {/* Rendered as raw HTML so React hydration never re-mounts it mid-animation. */}
         <div
@@ -190,6 +202,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <BluePicker />
         <SmoothScroll />
         <Nav />
         {children}
