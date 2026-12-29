@@ -159,8 +159,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <InlineScript html={`
   (function () {
     try {
-      var p = ${JSON.stringify(Object.fromEntries(bluePalettes.map((b) => [b.id, [b.royal, b.deep]])))}[localStorage.getItem('vj-blue')];
-      if (p) { var s = document.documentElement.style; s.setProperty('--color-royal', p[0]); s.setProperty('--color-royal-deep', p[1]); }
+      var p = ${JSON.stringify(Object.fromEntries(bluePalettes.map((b) => [b.id, [b.royal, b.deep, b.navy, b.navyDeep]])))}[localStorage.getItem('vj-blue')];
+      if (p) { var s = document.documentElement.style; s.setProperty('--color-royal', p[0]); s.setProperty('--color-royal-deep', p[1]); s.setProperty('--color-navy', p[2]); s.setProperty('--color-navy-deep', p[3]); }
     } catch (e) {}
   })();
 `} />

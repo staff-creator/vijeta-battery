@@ -46,6 +46,8 @@ export function BluePicker() {
     const root = document.documentElement.style;
     root.setProperty("--color-royal", p.royal);
     root.setProperty("--color-royal-deep", p.deep);
+    root.setProperty("--color-navy", p.navy);
+    root.setProperty("--color-navy-deep", p.navyDeep);
     setActive(id);
     try {
       localStorage.setItem(KEY, id);
