@@ -68,30 +68,40 @@ export function BluePicker() {
       id="vj-blue-bar"
       role="region"
       aria-label="Blue options"
-      className="fixed inset-x-0 top-0 z-[2147483646] flex flex-wrap items-center justify-center gap-2 border-b border-black/10 bg-white/95 px-3 py-2 text-[13px] text-ink shadow-[0_6px_20px_rgba(10,26,87,0.12)] backdrop-blur"
+      className="fixed inset-x-0 top-0 z-[2147483646] flex flex-col items-center gap-1.5 border-b border-black/10 bg-white/95 px-3 py-2 text-[13px] text-ink shadow-[0_6px_20px_rgba(10,26,87,0.12)] backdrop-blur"
     >
-      <span className="mr-1 font-semibold uppercase tracking-[0.14em] text-ink/60">Pick a blue</span>
-      {bluePalettes.map((p) => {
-        const on = p.id === active;
-        return (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => pick(p.id)}
-            aria-pressed={on}
-            className={`flex items-center gap-2 rounded-[4px] border px-3 py-1.5 font-semibold transition-colors ${
-              on ? "border-ink bg-ink text-white" : "border-black/15 bg-white hover:border-ink"
-            }`}
-          >
-            <span aria-hidden="true" className="h-4 w-4 rounded-[3px] ring-1 ring-black/10" style={{ background: p.royal }} />
-            {p.name}
-            <span className={`font-normal ${on ? "text-white/60" : "text-ink/45"}`}>{p.royal}</span>
-          </button>
-        );
-      })}
+      {(["brighter", "darker"] as const).map((group) => (
+        <div key={group} className="flex w-full flex-wrap items-center justify-center gap-2">
+          <span className="w-[92px] shrink-0 text-right font-semibold uppercase tracking-[0.14em] text-ink/55">
+            {group === "brighter" ? "Brighter" : "Darker"}
+          </span>
+          {bluePalettes
+            .filter((p) => p.group === group || (group === "brighter" && p.group === "current"))
+            .map((p) => {
+              const on = p.id === active;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => pick(p.id)}
+                  aria-pressed={on}
+                  className={`flex items-center gap-2 rounded-[4px] border px-3 py-1.5 font-semibold transition-colors ${
+                    on ? "border-ink bg-ink text-white" : "border-black/15 bg-white hover:border-ink"
+                  }`}
+                >
+                  <span aria-hidden="true" className="h-4 w-4 rounded-[3px] ring-1 ring-black/10" style={{ background: p.royal }} />
+                  {p.name}
+                  <span className={`font-normal ${on ? "text-white/60" : "text-ink/45"}`}>{p.royal}</span>
+                </button>
+              );
+            })}
+          {group === "darker" && (
       <button type="button" onClick={close} className="ml-1 rounded-[4px] px-2 py-1.5 text-ink/55 underline-offset-4 hover:underline">
         Close
       </button>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
