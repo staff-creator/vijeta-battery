@@ -114,8 +114,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
   if (status === "success") {
     return (
-      <div data-torch className="torch-card relative rounded-xl p-5 sm:p-6">
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-royal" />
+      <div className="relative rounded-[12px] border border-ink/15 bg-white p-5 text-ink sm:p-8">
         <div className="flex h-12 w-12 items-center justify-center rounded-sm border border-royal/25 bg-royal/5 text-royal">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
             <path
@@ -130,26 +129,26 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
         <h3 className="mt-6 font-grotesk text-[1.9rem] font-semibold tracking-tight">
           Enquiry received.
         </h3>
-        <p className="mt-3 max-w-[36ch] text-[0.9rem] leading-relaxed text-ink/60">
+        <p className="mt-3 max-w-[36ch] text-[1rem] leading-relaxed text-ink/75">
           Thank you, {values.name.split(" ")[0] || "there"}. Our team will get back to you
           on {values.phone || "the number you gave"}.
         </p>
         {reference && (
-          <p className="mt-5 inline-flex items-center gap-2 border border-line bg-paper px-3 py-2 eyebrow text-ink/55">
+          <p className="mt-5 inline-flex items-center gap-2 border border-line bg-paper px-3 py-2 eyebrow text-ink/75">
             Reference
             <span className="text-royal">{reference}</span>
           </p>
         )}
 
         <div className="mt-7 border-t border-line pt-5">
-          <p className="eyebrow text-ink/35">
+          <p className="eyebrow text-ink/75">
             What happens next
           </p>
-          <p className="mt-2 text-[0.8rem] leading-relaxed text-ink/55">
+          <p className="mt-2 text-[1rem] leading-relaxed text-ink/75">
             Our team checks the details and calls you to confirm the right battery and
             the nearest dealer. If it is urgent, WhatsApp is faster.
           </p>
-          <Link href="/products" className="link-arrow mt-3 text-[0.78rem]">
+          <Link href="/products" className="link-arrow mt-3 text-[1rem]">
             Browse the range while you wait
             <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -172,7 +171,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               setValues({ ...initial, type: defaultType ?? "" });
               setReference("");
             }}
-            className="text-[0.78rem] font-medium text-ink/45 underline-offset-4 hover:text-ink hover:underline"
+            className="text-[1rem] font-medium text-ink/75 underline-offset-4 hover:text-ink hover:underline"
           >
             Send another enquiry
           </button>
@@ -182,25 +181,20 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
   }
 
   return (
-    <div data-torch className="torch-card relative rounded-xl p-5 sm:p-6">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-royal" />
+    <div className="relative rounded-[12px] border border-ink/15 bg-white p-5 text-ink sm:p-8">
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="eyebrow text-ink/40">Enquiry form</p>
-          <h3 className="mt-2 font-grotesk text-[1.45rem] font-semibold tracking-tight">
+          <h3 className="font-display text-[1.75rem] font-bold leading-none sm:text-[2.25rem]">
             Send us the details
           </h3>
         </div>
-        <span className="hidden border border-line px-2.5 py-1 eyebrow text-ink/35 sm:inline-block">
-          Under a minute
-        </span>
       </div>
 
       {status === "error" && serverError && (
         <p
           role="alert"
-          className="mt-5 border border-[#b42318]/25 bg-[#b42318]/[0.04] px-3.5 py-3 text-[0.8rem] leading-relaxed text-[#8f1d14]"
+          className="mt-5 border border-[#b42318]/25 bg-[#b42318]/[0.04] px-3.5 py-3 text-[1rem] leading-relaxed text-[#8f1d14]"
         >
           {serverError}
         </p>
@@ -209,7 +203,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
       <form onSubmit={onSubmit} className="mt-6" noValidate>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="name" className="eyebrow mb-2 block text-ink/45">
+            <label htmlFor="name" className="eyebrow mb-2 block text-ink/75">
               Name <span className="text-royal">*</span>
             </label>
             <input
@@ -224,14 +218,14 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="Your full name"
             />
             {errors.name && (
-              <p id="name-error" className="mt-1.5 text-[0.7rem] text-[#b42318]">
+              <p id="name-error" className="mt-1.5 text-[1rem] text-[#b42318]">
                 {errors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="phone" className="eyebrow mb-2 block text-ink/45">
+            <label htmlFor="phone" className="eyebrow mb-2 block text-ink/75">
               Mobile <span className="text-royal">*</span>
             </label>
             <input
@@ -248,14 +242,14 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="+91 00000 00000"
             />
             {errors.phone && (
-              <p id="phone-error" className="mt-1.5 text-[0.7rem] text-[#b42318]">
+              <p id="phone-error" className="mt-1.5 text-[1rem] text-[#b42318]">
                 {errors.phone}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="city" className="eyebrow mb-2 block text-ink/45">
+            <label htmlFor="city" className="eyebrow mb-2 block text-ink/75">
               City
             </label>
             <input
@@ -270,8 +264,8 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           </div>
 
           <div>
-            <label htmlFor="email" className="eyebrow mb-2 block text-ink/45">
-              Email <span className="font-sans text-[0.75rem] normal-case tracking-normal text-ink/30">(optional)</span>
+            <label htmlFor="email" className="eyebrow mb-2 block text-ink/75">
+              Email <span className="font-sans text-[1rem] normal-case tracking-normal text-ink/75">(optional)</span>
             </label>
             <input
               id="email"
@@ -286,7 +280,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="you@example.com"
             />
             {errors.email && (
-              <p id="email-error" className="mt-1.5 text-[0.7rem] text-[#b42318]">
+              <p id="email-error" className="mt-1.5 text-[1rem] text-[#b42318]">
                 {errors.email}
               </p>
             )}
@@ -294,7 +288,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
         </div>
 
         <div className="mt-4">
-          <label htmlFor="type" className="eyebrow mb-2 block text-ink/45">
+          <label htmlFor="type" className="eyebrow mb-2 block text-ink/75">
             Looking for <span className="text-royal">*</span>
           </label>
           <div className="relative">
@@ -319,14 +313,14 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             <svg
               viewBox="0 0 12 12"
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-ink/40"
+              className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-ink/75"
               fill="none"
             >
               <path d="m2 4.5 4 4 4-4" stroke="currentColor" strokeWidth="1.2" />
             </svg>
           </div>
           {errors.type && (
-            <p id="type-error" className="mt-1.5 text-[0.7rem] text-[#b42318]">
+            <p id="type-error" className="mt-1.5 text-[1rem] text-[#b42318]">
               {errors.type}
             </p>
           )}
@@ -334,10 +328,10 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
         <div className="mt-4">
           <div className="mb-2 flex items-baseline justify-between gap-3">
-            <label htmlFor="message" className="eyebrow text-ink/45">
+            <label htmlFor="message" className="eyebrow text-ink/75">
               Vehicle or message
             </label>
-            <span className="eyebrow text-ink/25">{values.message.length}/1200</span>
+            <span className="eyebrow text-ink/75">{values.message.length}/1200</span>
           </div>
           <textarea
             id="message"
@@ -380,12 +374,11 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           ) : (
             <>
               Send enquiry
-              <ArrowUpRight className="h-4 w-4" />
             </>
           )}
         </button>
 
-        <p className="mt-3 text-center text-[0.78rem] leading-relaxed text-ink/40">
+        <p className="mt-3 text-center text-[1rem] leading-relaxed text-ink/75">
           We use these details only to answer your enquiry. No mailing list.
         </p>
       </form>

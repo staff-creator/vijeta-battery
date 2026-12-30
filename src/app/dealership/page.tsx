@@ -1,10 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight } from "@/components/ui/Icons";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import Image from "next/image";
 import { Contact } from "@/components/site/Contact";
-import { DealerCTA } from "@/components/site/DealerCTA";
-import { PageHeader } from "@/components/site/PageHeader";
+import { PageHero, body, gold, h2, h3, textLink } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -37,91 +33,54 @@ const benefits = [
 export default function DealershipPage() {
   return (
     <main id="main">
-      <PageHeader
-        eyebrow="For the trade"
-        index="01"
+      <PageHero
         crumb="Dealership"
         path="/dealership"
-        title={
-          <>
-            A counter worth
-            <br />
-            <em className="accent-serif text-royal">standing behind.</em>
-          </>
-        }
-        intro="We are expanding our dealer network across central India. If you run a workshop, garage or auto-parts counter, let us talk about territory, margins and stocking a brand customers come back for."
-        meta={[
-          { label: "Network", value: "Central India" },
-          { label: "Series", value: "Gold & Silver" },
-          { label: "Support", value: "Direct from Vijeta Accumulators and New Technologies" },
-          { label: "Sales line", value: site.phones[2].label },
-        ]}
-      />
+        title="Sell Vijeta at your counter"
+        intro="We're adding dealers across central India. If you run a workshop, garage or parts shop, let's talk territory, margins and stock."
+        image="/dispatch-packaging.jpg"
+        alt="Stacked cartons ready to leave the Vijeta factory"
+      >
+        <a href="#enquiry" className={gold}>
+          Become a dealer
+        </a>
+        <a href={`tel:${site.phonePrimary}`} className={`${textLink} justify-center`}>
+          Call 94250 74551
+        </a>
+      </PageHero>
 
-      <section className="section-y bg-paper">
-        <div className="container-x">
-          <Reveal>
-            <SectionLabel index="01" text="What we bring" />
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="mt-8 max-w-[18ch] text-[clamp(2.5rem,4.6vw,4rem)]">
-              A partnership, not
-              <br />
-              just a <em className="accent-serif text-royal">supply line.</em>
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((benefit, index) => (
-              <Reveal key={benefit.title} delay={index * 0.06} y={16} className="h-full">
-                <div data-torch className="torch-card h-full p-5">
-                  <span className="eyebrow text-royal">0{index + 1}</span>
-                  <h3 className="mt-4 font-grotesk text-[1.1rem] font-semibold tracking-tight">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2 text-[0.86rem] leading-relaxed text-ink/60">{benefit.copy}</p>
-                </div>
-              </Reveal>
+      <section className="section-y bg-white">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 className={`${h2} max-w-[11ch]`}>What you get from us</h2>
+          <dl>
+            {benefits.map((item) => (
+              <div key={item.title} className="border-t border-ink/20 py-6 first:border-0 first:pt-0 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-8">
+                <dt className={h3}>{item.title}</dt>
+                <dd className={`mt-2 sm:mt-0 ${body}`}>{item.copy}</dd>
+              </div>
             ))}
-          </div>
-          <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-            <p className="eyebrow text-ink/40">
-              Prefer to talk first? The sales line is the fastest route.
-            </p>
-            <a href={`tel:${site.phones[2].tel}`} className="link-arrow">
-              Call {site.phones[2].label}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </Reveal>
+          </dl>
         </div>
       </section>
 
-      <DealerCTA href="#enquiry" label="Start a dealer enquiry" />
+      <section className="bg-royal text-white lg:grid lg:grid-cols-2">
+        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
+          <Image src="/inverter-battery.jpg" alt="A finished Vijeta inverter battery outside the factory" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[50%_60%]" />
+        </div>
+        <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
+          <h2 className={`${h2} max-w-[14ch]`}>One maker, most of what your customers ask for</h2>
+          <p className="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-white/90">
+            Cars, tractors, rickshaws, trucks, home inverters and chargers. You order from the people who build them.
+          </p>
+        </div>
+      </section>
 
       <Contact
         id="enquiry"
-        index="02"
         defaultType="Dealership"
-        title={
-          <>
-            Let’s talk
-            <br />
-            <em className="accent-serif text-royal">territory.</em>
-          </>
-        }
-        intro="Tell us your city, your counter and what you stock today. We will come back with territory, series and stock details — no waiting on a call centre."
+        title="Tell us about your shop"
+        intro="Your city, your counter and what you stock today. We'll come back with territory, series and stock details."
       />
-
-      <section className="border-t border-line bg-white py-8">
-        <div className="container-x flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[0.88rem] text-ink/60">
-            Just looking for a battery for your own vehicle?
-          </p>
-          <Link href="/contact" className="link-arrow">
-            Use the regular enquiry form
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
     </main>
   );
 }

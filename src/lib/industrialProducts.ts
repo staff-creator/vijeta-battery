@@ -2,7 +2,8 @@ export type IndustrialProduct = {
   slug: string;
   name: string;
   category: string;
-  image: string;
+  /** Vijeta's own photo. Leave out when there isn't one; the page shows the key facts instead. */
+  image?: string;
   hoverImage?: string;
   detailImage?: string;
   intro: string;
@@ -214,7 +215,6 @@ export const industrialProducts: IndustrialProduct[] = [
     slug: "ndp-tubular",
     name: "NDP & HDP Tubular Range",
     category: "DP & HDP Tubular",
-    image: "/products/ndp-tubular.png",
     intro:
       "Time-tested tubular batteries in PP and transparent SAN containers with an outstanding track record in industrial standby and cyclic applications.",
     details: [
@@ -239,7 +239,6 @@ export const industrialProducts: IndustrialProduct[] = [
     slug: "hdp-tubular",
     name: "HDP Tubular Range",
     category: "DP & HDP Tubular",
-    image: "/products/hdp-tubular.png",
     intro:
       "Heavy-duty tubular batteries engineered for frequent charge-discharge cycles, rapid recharge and dependable operation under demanding industrial conditions.",
     details: [
@@ -260,7 +259,6 @@ export const industrialProducts: IndustrialProduct[] = [
     slug: "opzs-tbs",
     name: "TBS / OPzS Range",
     category: "TBS / OPzS Stationary Cells",
-    image: "/products/opzs-tbs.png",
     intro:
       "Rugged tubular standby batteries with Torr tubular technology, designed for critical float applications and long service life.",
     details: [
@@ -294,7 +292,6 @@ export const industrialProducts: IndustrialProduct[] = [
     slug: "plante-range",
     name: "Plante Range",
     category: "Plante — Stationary Cells",
-    image: "/products/plante-range.png",
     intro:
       "Plante batteries are synonymous with reliability — the first choice in power plants, substations and core industries wherever standby power is critical.",
     details: [

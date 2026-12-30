@@ -50,7 +50,7 @@ export function ProductShowcase() {
             </p>
             <h2 className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] text-ink">
               Batteries built for{" "}
-              <span className="text-royal">The Way India moves.</span>
+              <span className="text-brand-gradient">The Way India moves.</span>
             </h2>
           </div>
           <p className="max-w-[34rem] text-[1rem] leading-[1.7] text-ink/60 lg:justify-self-end">
@@ -79,7 +79,7 @@ export function ProductShowcase() {
                 <span className="spec text-[0.72rem] uppercase tracking-[0.06em] text-ink/55">{product.note}</span>
                 <ArrowUpRight className="h-4 w-4 text-royal transition-transform " />
               </span>
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-royal opacity-0 transition-opacity group-hover:opacity-100" />
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] brand-gradient opacity-0 transition-opacity group-hover:opacity-100" />
             </Link>
           ))}
         </div>

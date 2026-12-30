@@ -1,7 +1,6 @@
-import { PageCta } from "@/components/site/PageCta";
-import { PageHeader } from "@/components/site/PageHeader";
-import { Warranty } from "@/components/site/Warranty";
+import { Band, PageHero, Points, SeriesPlates, SpecTable, Steps, gold, h2, body } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
+import { claimSteps, site, warrantyRows } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Warranty & claims",
@@ -13,39 +12,46 @@ export const metadata = pageMetadata({
 export default function WarrantyPage() {
   return (
     <main id="main">
-      <PageHeader
-        eyebrow="Cover & claims"
-        index="01"
+      <PageHero
         crumb="Warranty"
         path="/warranty"
-        title={
-          <>
-            Cover that holds
-            <br />
-            at the <em className="accent-serif text-royal">counter.</em>
-          </>
-        }
-        intro="Every VIJETA battery is covered through our authorised dealer network. Keep your invoice and a claim stays simple — for you and for the dealer."
-        meta={[
-          { label: "Gold series", value: "36 months" },
-          { label: "Silver series", value: "24 months" },
-          { label: "Covers", value: "Manufacturing defects" },
-          { label: "Proof needed", value: "Invoice + warranty card" },
-        ]}
-      />
-      <Warranty index="01" />
-      <PageCta
-        title={
-          <>
-            Still have a
-            <br />
-            <em className="accent-serif text-royal">question?</em>
-          </>
-        }
-        copy="Our sales line answers warranty questions directly, or send us the battery details and we will guide you to the right dealer."
-        primary={{ label: "Contact us", href: "/contact" }}
-        secondary={{ label: "Read the FAQs", href: "/faq" }}
-      />
+        title="36 months on Gold, 24 on Silver"
+        intro="Every Vijeta battery is covered through the dealer you bought it from. Keep the invoice and the claim stays simple."
+        aside={<SeriesPlates bare />}
+      >
+        <a href={`tel:${site.phonePrimary}`} className={gold}>
+          Call about a claim
+        </a>
+      </PageHero>
+
+      <section className="section-y bg-white">
+        <div className="container-x">
+          <h2 className={h2}>How to claim</h2>
+          <Steps items={claimSteps} />
+        </div>
+      </section>
+
+      <section className="section-y bg-mist">
+        <div className="container-x grid gap-12 grid-cols-1 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className={h2}>What&rsquo;s covered</h2>
+            <p className={`mt-4 max-w-[34rem] ${body}`}>
+              Manufacturing defects are covered for the full term. These are not:
+            </p>
+            <Points items={["Normal wear", "Misuse", "Physical damage", "Charging by someone unauthorised"]} />
+          </div>
+          <div className="min-w-0">
+            <h2 className={h2}>Side by side</h2>
+            <SpecTable
+              caption="Gold and Silver compared"
+              headers={["", "Gold", "Silver"]}
+              rows={warrantyRows.map((row) => [row.label, row.gold, row.silver])}
+            />
+          </div>
+        </div>
+      </section>
+
+      <Band title="Not sure where to go?" copy="Tell us the battery and your city. We'll point you to the right dealer." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

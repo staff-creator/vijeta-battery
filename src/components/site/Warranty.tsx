@@ -54,7 +54,7 @@ export function Warranty({ index = "06" }: { index?: string }) {
                     <span className="eyebrow text-ink/35">Compare</span>
                   </div>
                   <div className="relative border-l border-line px-4 py-4 sm:px-6">
-                    <span className="absolute inset-x-0 top-0 h-[2px] bg-royal" />
+                    <span className="absolute inset-x-0 top-0 h-[2px] brand-gradient" />
                     <p className="font-grotesk text-[0.95rem] font-semibold tracking-tight">Gold</p>
                     <p className="mt-0.5 eyebrow text-ink/40">
                       Premium

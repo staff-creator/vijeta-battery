@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
 /**
- * Home hero, built in code: royal-blue field, heavy condensed headline with the
+ * Home hero, built in code: navy field, heavy condensed headline with the
  * key phrase in sun yellow, two actions, three proof points, and a collage of
  * real VIJETA photography (home, assembly, the cell line). It hands straight
  * into the yellow stats strip below.
@@ -51,7 +51,9 @@ function Bolt({ className = "" }: { className?: string }) {
 
 export function CinematicHero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-royal pt-[76px] text-white">
+    <section id="top" className="relative overflow-hidden bg-navy pt-[76px] text-white">
+      {/* Logo blue-to-green band along the bottom edge. */}
+      <span aria-hidden="true" className="brand-gradient absolute inset-x-0 bottom-0 z-10 h-1.5" />
       {/* Oversized bolt watermark: the brand mark used as texture. */}
       <Bolt className="pointer-events-none absolute -left-[6%] top-[8%] h-[118%] w-auto text-white/[0.045]" />
 
@@ -106,7 +108,7 @@ export function CinematicHero() {
           >
             {proof.map((item) => (
               <li key={item} className="flex items-center gap-2.5 text-[0.95rem] font-medium text-white/85">
-                <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-sun text-navy">
+                <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full bg-sun text-ink">
                   <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none">
                     <path d="m2.5 6.2 2.2 2.2 4.8-4.9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -137,7 +139,7 @@ export function CinematicHero() {
                 <span className="text-[0.95rem] font-semibold leading-tight text-white sm:text-[1.02rem]">
                   {tile.label}
                 </span>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-sun text-navy transition-colors group-hover:bg-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-sun text-ink transition-colors group-hover:bg-white">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </span>

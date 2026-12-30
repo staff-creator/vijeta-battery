@@ -15,7 +15,22 @@ export function FooterWordmark() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    videoRef.current?.play().catch(() => {});
+    const video = videoRef.current;
+    if (!video) return;
+    // The file only downloads once the footer is close; phones get a lighter copy.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return video.pause();
+        if (!video.getAttribute("src")) {
+          const phone = window.matchMedia("(max-width: 639px)").matches;
+          video.src = phone ? "/videos/vijeta-footer-phone.mp4" : "/videos/vijeta-footer.mp4";
+        }
+        video.play().catch(() => {});
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -34,15 +49,13 @@ export function FooterWordmark() {
             maskComposite: "intersect",
             WebkitMaskComposite: "source-in",
           }}
-          src="/videos/vijeta-footer.mp4"
           poster="/videos/vijeta-footer-poster.jpg"
           width={1920}
           height={1080}
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
         />
       </div>
     </div>

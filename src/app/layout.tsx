@@ -1,5 +1,4 @@
-import { BluePicker } from "@/components/site/BluePicker";
-import { bluePalettes } from "@/lib/bluePalettes";
+import { PhoneBar } from "@/components/home/PhoneBar";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
@@ -109,7 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: var(--color-royal, #0f2a92); color: #fff;
+    background: var(--color-navy, #0448c0); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-barlow), "Arial Narrow", sans-serif;
     transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
@@ -138,14 +137,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1);
   }
   .vj-full .vj-bolt { opacity: 1; transform: scale(1); }
-  .vj-bolt path { fill: var(--color-royal, #0f2a92); stroke: var(--color-royal, #0f2a92); }
+  .vj-bolt path { fill: var(--color-navy, #0448c0); stroke: var(--color-navy, #0448c0); }
 
   .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
   .vj-sub {
     margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
     color: rgba(255,255,255,.7);
   }
-  @keyframes vj-cell { to { background: #c9a14a; } }
+  @media (max-width: 639px) {
+    .vj-cell { animation-duration: .16s; }
+    .vj-cell:nth-child(1) { animation-delay: .08s; }
+    .vj-cell:nth-child(2) { animation-delay: .2s; }
+    .vj-cell:nth-child(3) { animation-delay: .32s; }
+    .vj-cell:nth-child(4) { animation-delay: .44s; }
+    .vj-cell:nth-child(5) { animation-delay: .56s; }
+  }
+  @keyframes vj-cell { to { background: #56b80a; } }
   @media (prefers-reduced-motion: reduce) {
     .vj-cell { animation-duration: .01s; animation-delay: 0s !important; }
     #vj-loader { transition: opacity .2s ease, visibility 0s linear .2s; }
@@ -155,25 +162,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* ===== VIJETA PRELOADER : END (HEAD PART) ===== */}
       <body id="top" className="min-h-svh bg-paper font-sans text-ink">
-        {/* Applies a saved blue option (see BluePicker) before first paint. */}
-        <InlineScript html={`
-  (function () {
-    try {
-      var p = ${JSON.stringify(Object.fromEntries(bluePalettes.map((b) => [b.id, [b.royal, b.deep, b.navy, b.navyDeep]])))}[localStorage.getItem('vj-blue')];
-      if (p) { var s = document.documentElement.style; s.setProperty('--color-royal', p[0]); s.setProperty('--color-royal-deep', p[1]); s.setProperty('--color-navy', p[2]); s.setProperty('--color-navy-deep', p[3]); }
-    } catch (e) {}
-  })();
-`} />
         {/* ===== VIJETA PRELOADER : START (BODY PART) ===== */}
         {/* Rendered as raw HTML so React hydration never re-mounts it mid-animation. */}
         <div
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#0f2a92" stroke="#0f2a92" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries · Est. 1988</p></div>` }}
+          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#0448c0" stroke="#0448c0" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries · Est. 1988</p></div>` }}
         />
         <InlineScript html={`
   (function () {
-    var MIN = 1900, MAX = 3200, FILL = 1550, t0 = Date.now();
+    var phone = window.matchMedia('(max-width: 639px)').matches;
+    var MIN = phone ? 950 : 1900, MAX = phone ? 2000 : 3200, FILL = phone ? 750 : 1550, t0 = Date.now();
     var el = document.getElementById('vj-loader');
+    // Once per visit: later page loads go straight to the content.
+    try {
+      if (sessionStorage.getItem('vj-seen')) { if (el) el.style.display = 'none'; return; }
+      sessionStorage.setItem('vj-seen', '1');
+    } catch (e) {}
     var batt = el && el.querySelector('.vj-batt'), done = false;
     document.documentElement.classList.add('vj-lock');
     function tick() {
@@ -202,11 +206,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <BluePicker />
         <SmoothScroll />
         <Nav />
         {children}
         <Footer />
+        <PhoneBar />
         <FloatingActions />
         <ChatWidget />
         <noscript>

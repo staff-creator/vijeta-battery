@@ -80,7 +80,7 @@ export function RangePreview() {
               Applications
             </p>
             <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,4rem)] text-ink">
-              Powering Every <span className="text-royal">Journey.</span>
+              Powering Every <span className="text-brand-gradient">Journey.</span>
             </h2>
             <p className="mt-3 font-grotesk text-[1.15rem] font-medium text-ink/70">
               One <span className="text-royal">Trusted</span> Battery Brand.
@@ -98,7 +98,7 @@ export function RangePreview() {
             <div key={item.title} className="h-full overflow-hidden rounded-[4px]">
               <Link
                 href="/products"
-                className="group relative flex h-full min-h-[28rem] flex-col bg-royal p-5 text-white transition-colors hover:bg-navy sm:p-6"
+                className="group relative flex h-full min-h-[28rem] flex-col brand-gradient-deep p-5 text-white transition-colors hover:bg-navy hover:bg-none sm:p-6"
               >
                 <div className="relative flex h-[11rem] w-full items-center justify-center gap-1 overflow-hidden rounded-[4px] bg-white px-2 sm:h-[11.5rem]">
                   <div className="relative h-full w-[70%]">
@@ -137,7 +137,7 @@ export function RangePreview() {
                       </span>
                     ))}
                   </span>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-sun text-navy">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-sun text-ink">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>

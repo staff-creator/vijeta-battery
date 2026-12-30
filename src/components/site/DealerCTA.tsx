@@ -42,7 +42,7 @@ export function DealerCTA({ href = "/dealership", label = "Explore dealership" }
 
           <div className="lg:col-span-5 lg:pt-12">
             <Reveal delay={0.12}>
-              <div className="bg-royal p-7">
+              <div className="brand-gradient-deep p-7">
                 <p className="eyebrow text-white/70">The conversation</p>
                 <ul className="mt-4 space-y-3">
                   {["Territory & distribution", "Stock planning", "Warranty support"].map(

@@ -234,7 +234,7 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
-        <div className="hidden h-7 bg-royal text-white/80 xl:block">
+        <div className="hidden h-7 brand-gradient-deep text-white/80 xl:block">
           <div className="container-x flex h-full items-center justify-between font-grotesk text-[0.7rem] font-medium uppercase tracking-[0.08em]">
             <span>Batteries · Est. 1988</span>
             <span className="flex items-center gap-6">

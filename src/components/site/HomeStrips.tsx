@@ -6,7 +6,7 @@ import { CategoryIcon } from "./CategoryIcon";
 /** Sun-yellow band of the headline numbers, straight under the hero. */
 export function StatsStrip() {
   return (
-    <section aria-label="VIJETA in numbers" className="bg-sun text-navy">
+    <section aria-label="VIJETA in numbers" className="bg-sun text-ink">
       <div className="container-x">
         <dl className="grid grid-cols-2 divide-navy/15 py-6 sm:py-7 lg:grid-cols-4 lg:divide-x">
           {stats.map((item) => (
@@ -15,7 +15,7 @@ export function StatsStrip() {
                 {item.value}
                 {item.suffix}
               </dd>
-              <dt className="eyebrow text-navy/75">{item.label}</dt>
+              <dt className="eyebrow text-ink/75">{item.label}</dt>
             </div>
           ))}
         </dl>
