@@ -32,7 +32,7 @@ const powerMenus = [
 const mobileLinks = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Our Work", href: "/our-work" },
+  { label: "Our work", href: "/our-work" },
   { label: "About", href: "/about" },
   { label: "Technology", href: "/technology" },
   { label: "Warranty", href: "/warranty" },
@@ -50,7 +50,7 @@ function Chevron({ className = "" }: { className?: string }) {
 }
 
 const primaryLinks = [
-  { label: "Our Work", href: "/our-work" },
+  { label: "Our work", href: "/our-work" },
   { label: "About", href: "/about" },
   { label: "Technology", href: "/technology" },
   { label: "Dealership", href: "/dealership" },
@@ -168,7 +168,7 @@ function ProductsMenu() {
                     ))}
                   </ul>
                   <Link href={menu.href} className="link-arrow mt-4 text-[0.8rem]">
-                    View all {menu.label}
+                    View all {menu.label.toLowerCase()}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -180,7 +180,7 @@ function ProductsMenu() {
                 >
                   <span className="eyebrow text-white/70">Best seller</span>
                   <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
-                    TBS SAN Cell
+                    SAN 100 cell
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -246,7 +246,7 @@ export function Nav() {
       <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
         <div className="hidden h-7 brand-gradient-deep text-white/80 xl:block">
           <div className="container-x flex h-full items-center justify-between font-grotesk text-[0.7rem] font-medium uppercase tracking-[0.08em]">
-            <span>Batteries · Est. 1988</span>
+            <span className="normal-case tracking-normal">Factory in Indore. We deliver across India.</span>
             <span className="flex items-center gap-6">
               <a href={`mailto:${site.email}`} className="normal-case tracking-normal hover:text-white">
                 {site.email}
@@ -395,7 +395,7 @@ export function Nav() {
                                 onClick={() => setOpen(false)}
                                 className="mt-1 inline-flex w-fit items-center gap-2 font-sans text-[0.8rem] font-medium text-volt-light"
                               >
-                                View all {menu.label}
+                                View all {menu.label.toLowerCase()}
                                 <ArrowUpRight className="h-3.5 w-3.5" />
                               </Link>
                             </div>
@@ -416,7 +416,7 @@ export function Nav() {
                 }`}
               >
                 <span className="display text-[clamp(1.6rem,6vw,2.6rem)]">Chargers</span>
-                <span className="eyebrow text-white/35">NEW</span>
+                <span className="eyebrow text-white/35">New</span>
               </Link>
 
               <Link
@@ -424,7 +424,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center gap-2 border-b border-white/40 pb-1 font-sans text-[0.9rem] font-semibold text-white transition-colors hover:text-white"
               >
-                ★ TBS SAN Cell · Best Seller
+                Our best seller: SAN 100 cell
               </Link>
 
               <p className="eyebrow mt-9 text-white/40">Explore</p>

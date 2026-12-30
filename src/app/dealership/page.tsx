@@ -5,28 +5,28 @@ import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Dealership",
+  title: "Become a battery dealer",
   description:
-    "Become a VIJETA Batteries dealer in Madhya Pradesh and central India. Territory support, stock planning, warranty backing and direct factory contact.",
+    "Sell Vijeta batteries in Madhya Pradesh and central India. Talk to the factory about territory, margins, stock planning and warranty support.",
   path: "/dealership",
 });
 
 const benefits = [
   {
-    title: "Territory & distribution",
-    copy: "We talk through your area, the vehicles your customers run and the stock mix that makes sense for your counter.",
+    title: "Your territory",
+    copy: "We talk through your area, the vehicles your customers run and the stock mix that suits your shop.",
   },
   {
     title: "Stock planning",
-    copy: "Gold and Silver, six applications and the fast-moving sizes — planned with you so capital is not sitting still.",
+    copy: "Gold and Silver, six applications and the fast-moving sizes. We plan it with you, so your money isn't stuck in slow stock.",
   },
   {
     title: "Warranty support",
-    copy: "Clear claim handling through Vijeta Accumulators and New Technologies. Your customers deal with you, and you deal with a team that answers.",
+    copy: "Your customers bring the claim to you, and you deal directly with our team.",
   },
   {
-    title: "Factory-direct contact",
-    copy: "No layers between your counter and the plant. If a batch or a claim needs attention, we pick up the phone.",
+    title: "A direct line to the plant",
+    copy: "You deal with the factory itself. If a batch or a claim needs attention, call us.",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function DealershipPage() {
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
           <h2 className={`${h2} max-w-[14ch]`}>One maker, most of what your customers ask for</h2>
           <p className="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-white/90">
-            Cars, tractors, rickshaws, trucks, home inverters and chargers. You order from the people who build them.
+            Cars, tractors, rickshaws, trucks, home inverters and chargers, all from one supplier.
           </p>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function DealershipPage() {
         id="enquiry"
         defaultType="Dealership"
         title="Tell us about your shop"
-        intro="Your city, your counter and what you stock today. We'll come back with territory, series and stock details."
+        intro="Send your city, the kind of shop you run and what you stock today. We'll reply about territory, series and stock."
       />
     </main>
   );

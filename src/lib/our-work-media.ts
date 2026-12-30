@@ -109,33 +109,33 @@ export const chargerProducts = [
   {
     code: "01",
     tag: "Finished unit",
-    title: "Complete Charger Assembly",
+    title: "The finished charger",
     detail:
-      "Transformer, control card and cabling seated inside the cabinet — the finished unit, ready for its final check before dispatch.",
+      "Transformer, control card and cabling fitted inside the cabinet, ready for the final check before dispatch.",
     image: ourWorkMedia.chargers.complete,
   },
   {
     code: "02",
     tag: "Control electronics",
-    title: "Control & Metering Build",
+    title: "Controls and meters",
     detail:
-      "Control board, meters and switchgear laid out and wired by hand inside the enclosure before the unit moves on.",
+      "The control board, meters and switchgear are laid out and wired by hand inside the cabinet.",
     image: ourWorkMedia.chargers.controls,
   },
   {
     code: "03",
     tag: "Power stage",
-    title: "Transformer & Rectifier Stage",
+    title: "Transformer and rectifier",
     detail:
-      "A larger cabinet built around its transformer and rectifier stack, with cables routed, terminated and dressed into place.",
+      "A larger cabinet, built around its transformer and rectifier stack.",
     image: ourWorkMedia.chargers.power,
   },
   {
     code: "04",
     tag: "Fabrication",
-    title: "Cabinet Enclosures",
+    title: "Cabinets",
     detail:
-      "Formed, cut and vented cabinets prepared and stacked before assembly begins — the shell that starts every build.",
+      "Cut, formed and vented, then stacked ready for assembly.",
     image: ourWorkMedia.chargers.enclosures,
   },
   {

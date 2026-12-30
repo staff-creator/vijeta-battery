@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { answer } from "@/lib/chatbot/engine";
-import { askLLM, type ChatTurn } from "@/lib/chatbot/llm";
+import { answer, type ChatTurn } from "@/lib/chatbot/engine";
+import { askLLM } from "@/lib/chatbot/llm";
 
 type Payload = {
   message?: unknown;
@@ -32,10 +32,10 @@ function cleanTurns(value: unknown): ChatTurn[] {
     .filter((turn): turn is Record<string, unknown> => typeof turn === "object" && turn !== null)
     .filter((turn) => turn.role === "user" || turn.role === "assistant")
     .filter((turn) => typeof turn.content === "string")
-    .slice(-8)
+    .slice(-24)
     .map((turn) => ({
       role: turn.role as ChatTurn["role"],
-      content: (turn.content as string).slice(0, 800),
+      content: (turn.content as string).slice(0, 600),
     }));
 }
 
@@ -71,10 +71,11 @@ export async function POST(request: Request) {
   }
 
   const history = cleanTurns(body.history);
-  const result = (await askLLM(message, history)) ?? answer(message);
+  const result = answer(message, history);
+  const reply = (await askLLM(message, history)) ?? result.reply;
 
   return NextResponse.json(
-    { ok: true, ...result },
+    { ok: true, ...result, reply },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

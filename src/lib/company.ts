@@ -85,8 +85,8 @@ export const journey = [
 export const articles = [
   {
     slug: "extend-battery-life",
-    title: "7 Simple Tips to Extend Your Automotive Battery Life",
-    excerpt: "Learn practical maintenance techniques to improve battery performance and increase service life.",
+    title: "How to make your car battery last longer",
+    excerpt: "Small habits that keep a battery healthy, from clean terminals to checking the alternator.",
     image: "/hero-battery.jpg",
     tag: "Maintenance",
     body: [
@@ -101,31 +101,31 @@ export const articles = [
   },
   {
     slug: "high-cranking-power",
-    title: "Understanding High Cranking Power in Modern Batteries",
-    excerpt: "Discover why cranking power is crucial for reliable engine starts under demanding conditions.",
+    title: "What cranking power means when you buy a battery",
+    excerpt: "Why some batteries start a cold engine easily, and what to match when you replace yours.",
     image: "/applications/car-suv.jpeg",
     tag: "Technology",
     body: [
       "Cranking power is the burst of energy a battery delivers to the starter motor in the first few seconds of ignition. It matters most on cold mornings and under load.",
       "A lead-acid battery produces this surge through a large plate surface area and low internal resistance. The more effectively the plates conduct, the more reliable the start.",
       "Indian conditions are demanding: high under-hood temperatures in summer, cold dawns in winter and long stretches of rough road. A battery built with a denser grid and high-purity lead alloy handles these better.",
-      "VIJETA batteries are engineered for high cranking power, with in-house grid casting and 100% load testing before every unit leaves the plant at Vijeta Accumulators and New Technologies.",
+      "At Vijeta we cast our own grids and load-test every battery before it leaves the plant.",
       "When choosing a replacement battery, match the capacity and cranking rating recommended for your vehicle rather than choosing on price alone.",
     ],
   },
   {
     slug: "select-right-battery",
-    title: "How to Select the Right Battery for Your Vehicle",
-    excerpt: "A complete buyer's guide to choosing the perfect battery based on vehicle type and usage.",
+    title: "How to choose the right battery for your vehicle",
+    excerpt: "What to check before you buy: the vehicle, how you use it and the papers to keep.",
     image: "/applications/tractor.jpeg",
     tag: "Buying guide",
     body: [
       "The right battery starts with the right application. A hatchback, a tractor and a commercial truck place very different demands on a battery.",
       "Start with the make, model, fuel type and year of your vehicle. These determine the case size, terminal layout and minimum capacity needed.",
       "Consider your usage pattern. Daily commuting, long highway drives, agricultural work and fleets each call for different reserves and durability.",
-      "VIJETA offers two series built on the same production line: Gold with 36 months of warranty for heavy use and longer cover, and Silver with 24 months for dependable daily driving.",
+      "Vijeta makes two series on the same production line: Gold, with 36 months of warranty for heavy use, and Silver, with 24 months for daily driving.",
       "Always buy through an authorised dealer so the warranty card and invoice are recorded correctly. Keep both documents safe for any future claim.",
-      "If you are unsure, send the vehicle details to our sales line and we will confirm the right series and the nearest authorised dealer.",
+      "If you are unsure, send us the vehicle details and we will confirm the right series and the nearest authorised dealer.",
     ],
   },
 ];

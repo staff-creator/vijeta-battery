@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 import { categories, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Batteries & applications",
+  title: "Batteries, inverters and chargers",
   description:
-    "Explore VIJETA Gold (36 months) and Silver (24 months) series, and batteries for cars, tractors, rickshaws, trucks, industry and solar.",
+    "Batteries for cars, tractors, rickshaws and trucks, tubular inverter batteries, home inverters, SAN cells for industry and chargers. See the specs and ask for a price.",
   path: "/products",
 });
 
@@ -37,8 +37,8 @@ export default function ProductsPage() {
       <PageHero
         crumb="Products"
         path="/products"
-        title="Our products"
-        intro="Batteries for vehicles, homes and industry, plus the inverters and chargers that go with them."
+        title="Batteries, inverters and chargers"
+        intro="Pick by where you'll use it: in a vehicle, at home or on an industrial site."
         image="/inverter-battery.jpg"
         alt="A finished Vijeta inverter battery outside the factory"
         focus="50% 62%"
@@ -100,7 +100,7 @@ export default function ProductsPage() {
         <div className="container-x">
           <h2 className={h2}>Gold or Silver</h2>
           <p className={`mb-8 mt-4 max-w-[34rem] sm:mb-10 ${body}`}>
-            Vehicle batteries come in two series, built on the same line and tested the same way.
+            Vehicle batteries come in two series, built on the same line and tested the same way. What changes is the load they suit and how long they&rsquo;re covered.
           </p>
           <SeriesPlates />
         </div>

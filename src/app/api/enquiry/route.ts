@@ -175,10 +175,10 @@ export async function POST(request: Request) {
       const rows: Array<[string, string]> = [
         ["Name", name],
         ["Mobile", phone],
-        ["City", city || "—"],
-        ["Email", email || "—"],
+        ["City", city || "Not given"],
+        ["Email", email || "Not given"],
         ["Looking for", type],
-        ["Message", message || "—"],
+        ["Message", message || "Not given"],
       ];
 
       const rowsHtml = rows
@@ -197,7 +197,7 @@ export async function POST(request: Request) {
           `"VIJETA Website" <${process.env.SMTP_USER}>`,
         to: process.env.MAIL_TO ?? site.email,
         replyTo: email || undefined,
-        subject: `New enquiry — ${type} — ${name}`,
+        subject: `New enquiry: ${type}, ${name}`,
         text: [
           `New website enquiry (${reference})`,
           `Received: ${receivedLabel} IST`,
@@ -208,14 +208,14 @@ export async function POST(request: Request) {
         ].join("\n"),
         html: `
           <div style="max-width:620px;margin:0 auto;border:1px solid #e2e6f0;background:#f7f8fb;">
-            <div style="background:#0448c0;padding:26px 28px;">
-              <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2.4px;color:#c9d5ff;">VIJETA BATTERIES · EST. 1988</p>
+            <div style="background:#0b2a6f;padding:26px 28px;">
+              <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2.4px;color:#c9d5ff;">Vijeta Batteries, vijetabatteries.com</p>
               <h1 style="margin:8px 0 0;font-family:Arial,sans-serif;font-size:22px;color:#ffffff;">New website enquiry</h1>
             </div>
             <table style="width:100%;border-collapse:collapse;background:#ffffff;">${rowsHtml}</table>
             <div style="padding:16px 28px;font-family:Arial,sans-serif;font-size:11px;color:#7b8396;line-height:1.7;">
-              Reference <strong style="color:#0448c0;">${escapeHtml(reference)}</strong> · ${escapeHtml(receivedLabel)} IST<br/>
-              Reply to this email to reach the customer${email ? "" : " (no email given — call instead)"}.
+              Reference <strong style="color:#0b2a6f;">${escapeHtml(reference)}</strong> · ${escapeHtml(receivedLabel)} IST<br/>
+              Reply to this email to reach the customer${email ? "" : " (no email given, so call instead)"}.
             </div>
           </div>
         `,

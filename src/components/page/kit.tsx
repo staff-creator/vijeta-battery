@@ -82,7 +82,7 @@ type BandProps = { title: string; copy: string; label: string; href: string; ton
 
 export function Band({ title, copy, label, href, tone = "gold" }: BandProps) {
   const external = href.startsWith("http");
-  const action = `${button} shrink-0 ${tone === "gold" ? "bg-ink text-white [--sweep:#0448c0]" : "bg-sun text-ink"}`;
+  const action = `${button} shrink-0 ${tone === "gold" ? "bg-ink text-white [--sweep:var(--color-royal)]" : "bg-sun text-ink"}`;
   return (
     <section data-band className={tone === "gold" ? "bg-sun text-ink" : "bg-royal text-white"}>
       <div className="container-x flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">

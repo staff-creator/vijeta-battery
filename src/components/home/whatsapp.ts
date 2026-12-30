@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
 
-const base = site.whatsapp.split("?")[0];
+export const whatsappBase = site.whatsapp.split("?")[0];
 
-export const whatsappLink = (message: string) => `${base}?text=${encodeURIComponent(message)}`;
+export const whatsappLink = (message: string) => `${whatsappBase}?text=${encodeURIComponent(message)}`;

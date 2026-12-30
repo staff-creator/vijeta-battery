@@ -11,20 +11,24 @@
   --color-paper-deep: #f3f4f6;
   --color-ink: #0c1229;
   --color-ink-soft: #16204a;
-  --color-navy: #0448c0;
-  --color-navy-deep: #03389a;
+  --color-navy: #0b2a6f;
+  --color-navy-deep: #071d4f;
   --color-sun: #c9a14a;
   --color-sun-deep: #a8843a;
-  --color-royal: #0448c0;
-  --color-royal-deep: #03389a;
+  --color-royal: #0b2a6f;
+  --color-royal-deep: #071d4f;
   --color-volt: #c9a14a;
   --color-volt-light: #c9a14a;
-  --color-mist: #eaf0ff;
+  --color-mist: #e8eef9;
   --color-silver: #8a91a1;
-  --color-gold: #0448c0;
+  --color-gold: #0b2a6f;
   /* Logo green (the battery cells in the VIJETA mark) and a deeper tone for surfaces that carry white text. */
   --color-leaf: #56b80a;
   --color-leaf-deep: #3a8a0c;
+  /* Section surfaces. Use these instead of raw hex. */
+  --color-tile: #cad7f2;
+  --color-band: #04123a;
+  --color-foot: #030b26;
   --color-line: #dfe4ee;
   --color-card: #f3f6fc;
   --color-card-deep: #e8eef9;

@@ -97,7 +97,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           data.error === "rate_limited"
             ? "Too many attempts from this connection. Please call or WhatsApp us instead."
             : data.error === "delivery_unavailable"
-              ? "Email delivery is being set up. Please call or WhatsApp us with your requirement — your details were not saved."
+              ? "Email delivery is being set up. Please call or WhatsApp us with your requirement. Your details were not saved."
               : "That didn’t go through. Try again, or message us on WhatsApp.",
         );
         setStatus("error");
@@ -127,7 +127,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           </svg>
         </div>
         <h3 className="mt-6 font-grotesk text-[1.9rem] font-semibold tracking-tight">
-          Enquiry received.
+          We have your enquiry
         </h3>
         <p className="mt-3 max-w-[36ch] text-[1rem] leading-relaxed text-ink/75">
           Thank you, {values.name.split(" ")[0] || "there"}. Our team will get back to you

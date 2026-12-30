@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "VIJETA Batteries",
     short_name: "VIJETA",
     description:
-      "Lead-acid batteries for cars, tractors, trucks, rickshaws and industry. Since 1988.",
+      "Batteries for cars, tractors, trucks, rickshaws, home inverters and industry, made in Indore.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4f5f2",
-    theme_color: "#0448c0",
+    theme_color: "#0b2a6f",
     icons: [
       {
         src: "/icon.svg",

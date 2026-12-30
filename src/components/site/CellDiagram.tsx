@@ -1,8 +1,8 @@
 type Highlight = "terminals" | "plates" | "case" | "all";
 
-const BLUE = "#0448c0";
+const BLUE = "var(--color-royal)";
 const PALE = "#b9cbf3";
-const GOLD = "#c9a14a";
+const GOLD = "var(--color-sun)";
 const GREEN = "#56b80a";
 
 /** Exploded battery: the chosen part takes full colour, the rest stay pale. */

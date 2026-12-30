@@ -1,0 +1,155 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.lead,
+.wide {
+  grid-column: span 2;
+}
+.tile {
+  --fill: var(--color-royal);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 1rem 1rem 1.25rem;
+  background: linear-gradient(var(--fill), var(--fill)) no-repeat 50% 100% / 100% 0% var(--color-tile);
+  transition:
+    background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.25s ease 0.1s;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.line {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+/* Every product stands on the same line at the foot of its tile. */
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 7.5rem;
+  padding-top: 1rem;
+}
+.stand {
+  position: relative;
+  display: block;
+}
+.stand::before {
+  content: "";
+  position: absolute;
+  inset: auto -3% -4px;
+  height: 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  filter: blur(6px);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.45s;
+}
+.shot {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.road {
+  --fill: var(--color-ink);
+  background-color: var(--color-sun);
+}
+.vehicles {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+}
+.vehicles img {
+  height: auto;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Picked up: the tile fills with colour, the product leaves the ground and its shadow spreads. */
+.tile:active,
+.tile:focus-visible {
+  color: #fff;
+  background-size: 100% 100%;
+}
+.tile:active .shot {
+  transform: translateY(-8px);
+}
+.tile:active .vehicles img {
+  transform: translateX(6%);
+}
+@media (hover: hover) {
+  .tile:hover {
+    color: #fff;
+    background-size: 100% 100%;
+  }
+  .tile:hover .shot {
+    transform: translateY(-12px);
+  }
+  .tile:hover .stand::before {
+    opacity: 0.6;
+    transform: scaleX(0.86);
+  }
+  .tile:hover .vehicles img {
+    transform: translateX(10%);
+  }
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: 1.25rem;
+  }
+  .tile {
+    padding: 1.375rem 1.5rem 1.75rem;
+  }
+  .name {
+    font-size: 1.5rem;
+  }
+  .line {
+    font-size: 1.0625rem;
+  }
+  .stage {
+    min-height: 12.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lead {
+    grid-row: span 2;
+  }
+  .lead .tile {
+    padding: 2rem 2rem 2.75rem;
+  }
+  .lead .name {
+    font-size: 2.5rem;
+  }
+  .lead .line {
+    font-size: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .shot,
+  .stand::before,
+  .vehicles img {
+    transition: none;
+  }
+  .tile .shot,
+  .tile .vehicles img {
+    transform: none !important;
+  }
+}

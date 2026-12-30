@@ -3,9 +3,9 @@ import { pageMetadata } from "@/lib/seo";
 import { claimSteps, site, warrantyRows } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Warranty & claims",
+  title: "Battery warranty and claims",
   description:
-    "VIJETA warranty cover: 36 months on Gold, 24 months on Silver. What is covered, what is not, and how to make a claim through your authorised dealer.",
+    "Vijeta battery warranty: 36 months on Gold, 24 months on Silver. What is covered, what is not, and how to claim through your authorised dealer.",
   path: "/warranty",
 });
 
@@ -16,7 +16,7 @@ export default function WarrantyPage() {
         crumb="Warranty"
         path="/warranty"
         title="36 months on Gold, 24 on Silver"
-        intro="Every Vijeta battery is covered through the dealer you bought it from. Keep the invoice and the claim stays simple."
+        intro="Claims go through the dealer you bought the battery from. Keep your invoice and warranty card safe."
         aside={<SeriesPlates bare />}
       >
         <a href={`tel:${site.phonePrimary}`} className={gold}>

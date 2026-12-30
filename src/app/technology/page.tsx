@@ -4,9 +4,9 @@ import { Band, Facts, PageHero, body, gold, h2 } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Inside the cell",
+  title: "Inside a lead-acid battery",
   description:
-    "How VIJETA builds a lead-acid battery: grid casting, plate design, lead-calcium alloy, sealed case and unit-by-unit load testing at Vijeta Accumulators and New Technologies.",
+    "What each part of a Vijeta battery does: the plates that start the engine, the lead-calcium grids, the sealed case and the load test before it leaves our Indore plant.",
   path: "/technology",
 });
 
@@ -34,18 +34,18 @@ export default function TechnologyPage() {
         </div>
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
           <h2 className={h2}>The basics</h2>
-          <p className={`mb-4 mt-4 max-w-[32rem] ${body}`}>For our automotive batteries.</p>
+          <p className={`mb-4 mt-4 max-w-[32rem] ${body}`}>For our vehicle batteries.</p>
           <Facts
             items={[
               { label: "Voltage", value: "12 V, from 6 cells" },
               { label: "Grid alloy", value: "Lead-calcium" },
               { label: "Case", value: "Impact-resistant PP" },
-              { label: "Load-tested", value: "Every single one" },
+              { label: "Warranty", value: "36 months Gold, 24 Silver" },
             ]}
           />
         </div>
       </section>
-      <Band title="Which one suits you?" copy="Answer two quick questions and we'll confirm the fit." label="Find my battery" href="/#finder" />
+      <Band title="Which one suits you?" copy="Tell us what it's for and we'll confirm the fit." label="Find my battery" href="/#finder" />
     </main>
   );
 }

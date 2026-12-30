@@ -5,9 +5,9 @@ import { Band, PageHero, body, gold, h2 } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Our work — factory tour",
+  title: "Factory tour in Indore",
   description:
-    "Step inside our manufacturing floor and discover the people, processes and equipment behind every Vijeta battery.",
+    "Watch Vijeta batteries being made in Indore: plates joined by hand, cells fitted and stacked, the machines that seal the cases and the bench where chargers are wired.",
   path: "/our-work",
 });
 
@@ -42,7 +42,7 @@ export default function OurWorkPage() {
         crumb="Our work"
         path="/our-work"
         title="Walk the factory floor"
-        intro="This is where every Vijeta battery is made: our own plant in Indore, with our own people."
+        intro="Short clips and photos from our plant in Indore: the plates, the cells, the machines and the chargers."
         clip="/our-work/hero-v2.mp4"
         image="/our-work/hero-poster-v2.jpg"
         alt="The Vijeta assembly hall in Indore"

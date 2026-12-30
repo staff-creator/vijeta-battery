@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve("."),
     rules: {
-      "*.css": {
+      // Only the Tailwind entry file. A wider rule also catches *.module.css and turns it into global CSS.
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

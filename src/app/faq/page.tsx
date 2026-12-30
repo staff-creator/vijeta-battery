@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Questions & answers",
+  title: "Battery questions answered",
   description:
-    "Answers to common VIJETA Battery questions: choosing a battery, Gold vs Silver, warranty claims, old battery exchange, dealerships and where batteries are made.",
+    "Answers on tubular, flat-plate and VRLA batteries, working out backup, tenders and GeM, warranty claims, topping up, old batteries and dealerships.",
   path: "/faq",
 });
 
@@ -29,7 +29,7 @@ export default function FAQPage() {
         crumb="Questions"
         path="/faq"
         title="Questions we get every day"
-        intro="Straight answers from the people who build and sell the batteries."
+        intro="Battery types and sizes, tenders, warranty, care and dealerships. Pick a topic, then tap a question."
         image="/quality-checking.jpg"
         alt="Workers fitting plates into battery cells at the Vijeta factory"
         focus="50% 35%"

@@ -3,9 +3,9 @@ import { Contact } from "@/components/site/Contact";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact & enquiries",
+  title: "Contact the factory",
   description:
-    "Send a VIJETA enquiry and we will come back with the right battery, the right series and the nearest authorised dealer.",
+    "Call, WhatsApp or write to the Vijeta battery factory in Indore. Tell us the vehicle, home or site and we will suggest a battery and your nearest dealer.",
   path: "/contact",
 });
 

@@ -31,7 +31,7 @@ export const industrialProducts: IndustrialProduct[] = [
   {
     slug: "tbs-san-cell",
     name: "SAN 100",
-    category: "TBS / OPzS — Transparent SAN",
+    category: "TBS / OPzS, transparent SAN",
     image: "/products/tbs-san-cell-real.jpg",
     hoverImage: "/products/tbs-san-cell-detail.jpg",
     cutouts: [
@@ -40,15 +40,15 @@ export const industrialProducts: IndustrialProduct[] = [
       { src: "/products/san-100-terminals.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
     ],
     intro:
-      "Tubular battery cells in transparent SAN containers, built for dependable standby and cyclic power in industrial applications.",
+      "2 V tubular cells in clear SAN containers, for standby and cyclic use in industry. You can see the plates and acid level from outside.",
     note:
-      "Currently these cells in SAN Containers are available equivalent to OPzS 100 to OPzS 1000 Ah range. For any requirement above 1000 Ah please write or contact us.",
+      "We make these cells in sizes equivalent to OPzS 100 to OPzS 1000 Ah. If you need more than 1000 Ah, contact us.",
     badge: "Best Seller",
     featured: true,
     atAGlance: [
       { label: "Container", value: "Transparent SAN" },
-      { label: "Capacity", value: "OPzS 100 – OPzS 1000 Ah" },
-      { label: "Duty", value: "Standby float + cyclic" },
+      { label: "Capacity", value: "OPzS 100 to OPzS 1000 Ah" },
+      { label: "Duty", value: "Standby float and cyclic" },
       { label: "Standard", value: "IS 1651:2019" },
       { label: "Warranty", value: "24 months" },
       { label: "Model, 100 Ah", value: "OPZS100P-2TBS100" },
@@ -56,7 +56,7 @@ export const industrialProducts: IndustrialProduct[] = [
     materials: [
       {
         title: "Tubular positive plates",
-        copy: "Cast on high-pressure HADI machines to resist corrosion and deliver long service life.",
+        copy: "Cast on high-pressure HADI machines, so they resist corrosion and last longer.",
       },
       {
         title: "Acid-resistant gauntlets",
@@ -68,11 +68,11 @@ export const industrialProducts: IndustrialProduct[] = [
       },
       {
         title: "Transparent SAN container",
-        copy: "Electrolyte level, plate condition and separators can be checked visually at a glance.",
+        copy: "You can check the electrolyte level, plates and separators without opening the cell.",
       },
       {
-        title: "Level indicator & vent plug",
-        copy: "Electrolyte level indicator with a micro porous ceramic vent plug.",
+        title: "Level indicator and vent plug",
+        copy: "An electrolyte level indicator, with a micro porous ceramic vent plug.",
       },
     ],
     quality: [
@@ -82,10 +82,10 @@ export const industrialProducts: IndustrialProduct[] = [
       "Conforms to IS 1651:2019",
     ],
     details: [
-      "Low self-discharge, rapid recharge and high Ampere-hour and Watt-hour efficiencies make these cells suitable for both standby float and frequent charge/discharge duties.",
+      "They lose little charge when idle, recharge quickly and give high Ampere-hour and Watt-hour efficiency. That suits both standby float and frequent charge and discharge.",
       "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
-    applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
+    applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
     features: [
       "Transparent SAN container for clear visual monitoring",
       "Tubular positive plates cast on high-pressure HADI machines",
@@ -98,11 +98,11 @@ export const industrialProducts: IndustrialProduct[] = [
       headers: [
         "Type / Designation",
         "C-10 Capacity upto 1.80 V/Cell (AH)",
-        "Charging Current — Starting rate (A)",
-        "Charging Current — Finishing rate (A)",
+        "Charging current, starting rate (A)",
+        "Charging current, finishing rate (A)",
         "Total Min. Input during Initial Charging (AH)",
-        "Weight ±5% — Dry (Kg)",
-        "Weight ±5% — With Acid filled (Kg)",
+        "Weight ±5%, dry (Kg)",
+        "Weight ±5%, with acid filled (Kg)",
         "App. Qty. of Acid 1.230 Sp. Gr. (Liters)",
         "Length ±5 (mm)",
         "Width ±5 (mm)",
@@ -125,24 +125,24 @@ export const industrialProducts: IndustrialProduct[] = [
   {
     slug: "san-200",
     name: "SAN 200",
-    category: "TBS / OPzS — Transparent SAN",
+    category: "TBS / OPzS, transparent SAN",
     image: "/products/san-200.jpg",
     hoverImage: "/products/san-200-hover.jpg",
     detailImage: "/products/san-200-detail.jpg",
     intro:
-      "A 200 Ah tubular cell in a transparent SAN container, built for longer backup and dependable standby and cyclic power in industrial applications.",
+      "A 200 Ah, 2 V tubular cell in a clear SAN container, for standby and cyclic use where the backup has to last longer.",
     note:
-      "Available as the 4 TBS 200 / OPzS 200 equivalent at 200 Ah. For any other capacity, write or contact us.",
+      "This is the 4 TBS 200, equivalent to OPzS 200, at 200 Ah. For any other capacity, contact us.",
     atAGlance: [
       { label: "Container", value: "Transparent SAN" },
       { label: "Capacity", value: "200 Ah (C10)" },
-      { label: "Duty", value: "Standby float + cyclic" },
+      { label: "Duty", value: "Standby float and cyclic" },
       { label: "Standard", value: "IS 1651:2013" },
     ],
     materials: [
       {
         title: "Tubular positive plates",
-        copy: "Cast on high-pressure HADI machines to resist corrosion and deliver long service life.",
+        copy: "Cast on high-pressure HADI machines, so they resist corrosion and last longer.",
       },
       {
         title: "Acid-resistant gauntlets",
@@ -154,11 +154,11 @@ export const industrialProducts: IndustrialProduct[] = [
       },
       {
         title: "Transparent SAN container",
-        copy: "Electrolyte level, plate condition and separators can be checked visually at a glance.",
+        copy: "You can check the electrolyte level, plates and separators without opening the cell.",
       },
       {
-        title: "Level indicator & vent plug",
-        copy: "Electrolyte level indicator with a micro porous ceramic vent plug.",
+        title: "Level indicator and vent plug",
+        copy: "An electrolyte level indicator, with a micro porous ceramic vent plug.",
       },
     ],
     quality: [
@@ -168,10 +168,10 @@ export const industrialProducts: IndustrialProduct[] = [
       "Conforms to IS 1651:2013",
     ],
     details: [
-      "Rated at 200 Ah on the 10-hour rate to 1.80 V per cell, it is built for standby float and frequent charge/discharge duty, with low self-discharge and rapid recharge.",
+      "Rated at 200 Ah on the 10-hour rate to 1.80 V per cell, it is built for standby float and for frequent charge and discharge. It has low self-discharge and recharges quickly.",
       "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
-    applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
+    applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
     features: [
       "Transparent SAN container for clear visual monitoring",
       "Tubular positive plates cast on high-pressure HADI machines",
@@ -184,11 +184,11 @@ export const industrialProducts: IndustrialProduct[] = [
       headers: [
         "Type / Designation",
         "C-10 Capacity upto 1.80 V/Cell (AH)",
-        "Charging Current — Starting rate (A)",
-        "Charging Current — Finishing rate (A)",
+        "Charging current, starting rate (A)",
+        "Charging current, finishing rate (A)",
         "Total Min. Input during Initial Charging (AH)",
-        "Weight ±5% — Dry (Kg)",
-        "Weight ±5% — With Acid filled (Kg)",
+        "Weight ±5%, dry (Kg)",
+        "Weight ±5%, with acid filled (Kg)",
         "App. Qty. of Acid 1.230 Sp. Gr. (Liters)",
         "Length ±5 (mm)",
         "Width ±5 (mm)",
@@ -204,22 +204,22 @@ export const industrialProducts: IndustrialProduct[] = [
     name: "NDP & HDP Tubular Range",
     category: "DP & HDP Tubular",
     intro:
-      "Time-tested tubular batteries in PP and transparent SAN containers with an outstanding track record in industrial standby and cyclic applications.",
+      "Tubular batteries in PP or clear SAN containers, for industrial standby and cyclic use.",
     details: [
-      "The batteries have tubular plates specially cast in high-pressure HADI machines to battle corrosion effectively and ensure longevity. These low-maintenance batteries are extremely abuse-resistant and operate under arduous conditions with great reliability and efficiency.",
-      "Tubular cells have built their reputation on the ability to provide instant power to equipment. They offer excellent discharge performance, long and reliable service life, low self-discharge, a superior all-round voltage profile and high energy (Wh) output. They recharge rapidly with higher Ampere-hour and Watt-hour efficiencies and conform to IS 1651:2013.",
-      "Ideal for cyclic applications, these batteries are widely used in Transmission & Distribution, Power, Cement, Steel, Oil & Gas and Petrochemical sectors.",
+      "The tubular plates are cast in high-pressure HADI machines, so they resist corrosion and last longer. The batteries need little maintenance and stand up to rough use and hard conditions.",
+      "They give equipment instant power, with low self-discharge, a good voltage profile and high energy (Wh) output. They recharge quickly, with high Ampere-hour and Watt-hour efficiency, and conform to IS 1651:2013.",
+      "They suit cyclic use and are widely used in transmission and distribution, power, cement, steel, oil and gas, and petrochemicals.",
     ],
-    applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
+    applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
     features: [
-      "PP & Transparent SAN container",
+      "PP or transparent SAN container",
       "Tubular positive plates",
       "Pasted negative plates",
       "High tensile, acid-resistant polyester gauntlets",
       "High porosity envelope separators",
       "Electrolyte level indicator",
       "Micro porous ceramic vent plug",
-      "Superior high discharge performance conforming to IS:1651",
+      "High discharge performance, conforming to IS:1651",
       "Low maintenance",
     ],
   },
@@ -228,14 +228,14 @@ export const industrialProducts: IndustrialProduct[] = [
     name: "HDP Tubular Range",
     category: "DP & HDP Tubular",
     intro:
-      "Heavy-duty tubular batteries engineered for frequent charge-discharge cycles, rapid recharge and dependable operation under demanding industrial conditions.",
+      "Heavy-duty tubular batteries for sites that charge and discharge often and need a quick recharge.",
     details: [
-      "High-pressure cast tubular plates resist corrosion and ensure longevity, even under arduous operating conditions. The batteries are abuse-resistant, low-maintenance and deliver excellent discharge performance.",
-      "They are ideal for cyclic applications and widely used in Transmission & Distribution, Power, Cement, Steel, Oil & Gas and Petrochemical sectors. Conforms to IS 1651:2013.",
+      "The tubular plates are cast under high pressure, so they resist corrosion and last longer in hard conditions. The batteries stand up to rough use and need little maintenance.",
+      "They are widely used in transmission and distribution, power, cement, steel, oil and gas, and petrochemicals. They conform to IS 1651:2013.",
     ],
-    applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
+    applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
     features: [
-      "PP & Transparent SAN container",
+      "PP or transparent SAN container",
       "Tubular positive plates cast on high-pressure HADI machines",
       "High tensile, acid-resistant polyester gauntlets",
       "High porosity envelope separators",
@@ -248,13 +248,13 @@ export const industrialProducts: IndustrialProduct[] = [
     name: "TBS / OPzS Range",
     category: "TBS / OPzS Stationary Cells",
     intro:
-      "Rugged tubular standby batteries with Torr tubular technology, designed for critical float applications and long service life.",
+      "Tubular standby batteries with Torr tubular technology, for critical float applications.",
     details: [
-      "A truly reliable standby battery has to account for load, duration, DC bus voltage window, frequency and depth of discharge, ambient temperature, criticality of operations and charging facility. These cells are tailored to meet all of these needs.",
-      "The facility to measure specific gravity, voltage and cell temperature allows anomalies to be detected well in advance, making preventive maintenance easy and readiness during emergency discharge assured.",
-      "They offer around 15 years of service in diverse standby float applications, withstand high ambient temperatures, require very low maintenance and conform to IS 1651:2013.",
+      "Choosing a standby battery means looking at the load, duration, DC bus voltage window, frequency and depth of discharge, ambient temperature, how critical the site is and the charging facility. These cells are tailored to all of these.",
+      "You can measure specific gravity, voltage and cell temperature, so a problem shows up well before an emergency discharge and preventive maintenance is easy.",
+      "They conform to IS 1651:2013.",
     ],
-    applications: ["Power Plants", "Substations", "Oil and Gas Pipelines", "Switchgear Operations", "UPS Systems", "Non-Conventional Energy Systems", "Railway Signalling", "Telecommunications"],
+    applications: ["Power plants", "Substations", "Oil and gas pipelines", "Switchgear operations", "UPS systems", "Non-conventional energy systems", "Railway signalling", "Telecommunications"],
     features: [
       "Positive tubular plates cast at 100 Bar in imported HADI machines",
       "Lead Antimony alloy spines for low water loss and less topping up",
@@ -268,9 +268,9 @@ export const industrialProducts: IndustrialProduct[] = [
     userBenefits: [
       "Withstands high ambient temperatures",
       "Service life of around 15 years in standby float applications",
-      "Low footprint",
+      "Small footprint",
       "Insulated connectors protect operators from electric shocks",
-      "Only once-in-a-year topping up",
+      "Topping up only once a year",
       "Suitable for cyclic and standby duties",
       "Satisfactory operation up to 45°C electrolyte temperature",
       "Rapid charging",
@@ -279,24 +279,24 @@ export const industrialProducts: IndustrialProduct[] = [
   {
     slug: "plante-range",
     name: "Plante Range",
-    category: "Plante — Stationary Cells",
+    category: "Plante stationary cells",
     intro:
-      "Plante batteries are synonymous with reliability — the first choice in power plants, substations and core industries wherever standby power is critical.",
+      "Plante cells for power plants, substations and core industries where standby power is critical.",
     details: [
-      "With proper care, Plante batteries can last 20 years or more. They use 99.99% pure lead in the positive plate and low antimony lead alloy in the negative plate, ensuring long life and ruggedness under extreme conditions.",
-      "They handle extreme temperatures, offer excellent discharge capabilities and operate within a narrow charge-discharge voltage window. Transparent SAN containers allow visual monitoring of electrolyte level, plate colour and separator condition, while the vent system makes specific gravity measurements easy.",
-      "Conforms to BS 6290: Part 2: 1999, IS 1652:2013 and IEC 60896.",
+      "With proper care, Plante batteries can last 20 years or more. They use 99.99% pure lead in the positive plate and low antimony lead alloy in the negative plate.",
+      "They handle extreme temperatures and work within a narrow charge-discharge voltage window. The clear SAN container shows the electrolyte level, plate colour and separator condition, and the vent system makes specific gravity easy to measure.",
+      "They conform to BS 6290: Part 2: 1999, IS 1652:2013 and IEC 60896.",
     ],
-    applications: ["Power Plants", "Substations", "Process Industries", "UPS Systems", "C & I", "Emergency Lighting", "Telecommunication"],
+    applications: ["Power plants", "Substations", "Process industries", "UPS systems", "Commercial and industrial", "Emergency lighting", "Telecommunication"],
     features: [
-      "Excellent high rate discharge performance",
+      "Good high rate discharge performance",
       "Transparent containers for easy maintenance",
       "Expected service life greater than 20 years at 27°C",
       "No aging margin required as per IEEE 485:1997",
       "Topping up once in 12/18 months",
       "Capable of rapid charging",
       "Insulated inter-cell connectors",
-      "Superior voltage profile and energy (Wh) output",
+      "Good voltage profile and energy (Wh) output",
       "Higher Ah and Wh efficiencies than tubular cells of similar capacity",
     ],
   },

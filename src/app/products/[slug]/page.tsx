@@ -53,7 +53,7 @@ export default async function ProductDetailPage({ params }: Props) {
       <section className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className={`${h2} max-w-[12ch]`}>{product.badge ? "Our best seller" : "Why buyers pick it"}</h2>
+            <h2 className={`${h2} max-w-[12ch]`}>{product.badge ? "Our best seller" : "What it does well"}</h2>
             {product.details?.map((paragraph) => (
               <p key={paragraph} className={`mt-5 max-w-[38rem] ${body}`}>
                 {paragraph}

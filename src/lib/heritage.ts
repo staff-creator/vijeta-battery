@@ -335,9 +335,9 @@ export const origin = {
   eyebrow: "The beginning",
   title: "It started with accumulators, torches, and a return counter.",
   paragraphs: [
-    "In 1988 the family opened a small manufacturing unit in Madhya Pradesh. The first products were accumulators and torches — small, unglamorous electrical goods, assembled by hand and sold through dealers who could return anything that failed.",
-    "That return counter taught the rule the business still runs on: a product must do exactly what its label says, for as long as it says. No inflated ratings. No quiet shortcuts.",
-    "In 2000 the workshop moved into lead-acid batteries and chargers. Casting, pasting, assembly, formation and testing were brought under one roof at Vijeta Accumulators and New Technologies, so the family could control every stage instead of trusting someone else's.",
+    "In 1988 the family opened a small workshop in Madhya Pradesh. It made accumulators and torches by hand and sold them through dealers, who could return anything that failed.",
+    "That taught us the rule we still work to: a product should do what its label says, for as long as it says.",
+    "In 2000 we moved into lead-acid batteries and chargers. Casting, pasting, assembly, formation and testing came under one roof at Vijeta Accumulators and New Technologies, so we could control every stage ourselves.",
   ],
   pullQuote: "A battery is judged on the morning it must start.",
   pullNote: "The rule on our floor, since 1988.",
@@ -365,14 +365,14 @@ export const milestones: Milestone[] = [
     year: "1988",
     label: "The beginning",
     title: "Accumulators and torches",
-    body: "A small family unit opens in Madhya Pradesh, building accumulators and torches checked by hand.",
+    body: "A small workshop opens in Madhya Pradesh. Every piece is checked by hand.",
     logo: "/timelinelogo/1988.png",
   },
   {
     year: "1994",
     label: "Selling",
-    title: "A counter that took returns",
-    body: "Sales move through local dealers, and anything that fails comes back to the counter. That rule still runs the plant.",
+    title: "Selling through dealers",
+    body: "Sales go through local dealers, who can send back anything that fails.",
     logo: "/timelinelogo/1994.png",
   },
   {
@@ -393,20 +393,20 @@ export const milestones: Milestone[] = [
     year: "2010",
     label: "Technology",
     title: "Plates built for Indian roads",
-    body: "Denser grids and higher-purity lead alloy lift cranking power for Indian heat and cold starts.",
+    body: "Denser grids and higher-purity lead alloy give more cranking power in summer heat and on cold mornings.",
     logo: "/timelinelogo/2010.png",
   },
   {
     year: "2016",
     label: "Quality",
-    title: "Testing becomes the habit",
-    body: "Every unit is load-tested before dispatch. IS 1651 and ISO 9001 processes put a test report in the box with the battery.",
+    title: "Every battery gets tested",
+    body: "Every unit is load-tested before dispatch, under IS 1651 and ISO 9001 processes, and a test report goes in the box.",
     logo: "/timelinelogo/2016.png",
   },
   {
     year: "2019",
     label: "Range",
-    title: "One line, many duties",
+    title: "A wider range",
     body: "The same plant builds for cars, tractors, trucks, rickshaws, inverters and industrial backup.",
     logo: "/timelinelogo/2019.png",
   },
@@ -414,21 +414,21 @@ export const milestones: Milestone[] = [
     year: "2021",
     label: "Two series",
     title: "Gold and Silver",
-    body: "The range splits into Gold with 36 months of cover and Silver with 24. Same line, same tests, two clear promises.",
+    body: "The range splits into two series: Gold with 36 months of cover and Silver with 24.",
     logo: "/timelinelogo/2021.png",
   },
   {
     year: "2023",
     label: "Tenders",
     title: "Into government supply",
-    body: "State power utilities, transmission and generation companies and central PSUs are supplied through tenders.",
+    body: "We supply state power utilities, transmission and generation companies and central PSUs through tenders.",
     logo: "/timelinelogo/2023.png",
   },
   {
     year: "2026",
     label: "Today",
     title: "The next generation",
-    body: "The second generation runs the plant. The range runs from cars to substations, and every unit still leaves load-tested.",
+    body: "The second generation runs the plant, and the range goes from car batteries to cells for substations.",
     logo: "/timelinelogo/2026.png",
   },
 ];
@@ -531,13 +531,13 @@ export const plantSteps = [
   },
   {
     index: "02",
-    title: "Oxide & paste",
+    title: "Paste mixing",
     copy: "Lead oxide is mixed into an active paste with controlled water and acid ratios.",
   },
   {
     index: "03",
-    title: "Pasting & curing",
-    copy: "Paste is applied to the grids and cured under controlled humidity and heat so it bonds for the long term.",
+    title: "Pasting and curing",
+    copy: "Paste is applied to the grids and cured under controlled humidity and heat so it bonds.",
   },
   {
     index: "04",
@@ -551,7 +551,7 @@ export const plantSteps = [
   },
   {
     index: "06",
-    title: "Filling & charging",
+    title: "Filling and charging",
     copy: "Electrolyte is filled and every battery receives its initial charge.",
   },
   {
@@ -620,28 +620,28 @@ export const tenderCapabilities = [
 export const tenderSteps = [
   {
     index: "01",
-    title: "Spec review",
-    copy: "Share the tender number or specification. We confirm what we can meet and flag any clause we cannot.",
+    title: "We check the spec",
+    copy: "Send the tender number or specification. We tell you what we can meet and flag any clause we can't.",
   },
   {
     index: "02",
-    title: "Bid with documents",
-    copy: "Certificates, test reports and declarations go in with the bid the first time, not in a second round.",
+    title: "We bid with the papers",
+    copy: "Certificates, test reports and declarations go in with the first bid, not in a second round.",
   },
   {
     index: "03",
-    title: "Manufacture & test",
-    copy: "Your order is built and batch-tested at Vijeta Accumulators and New Technologies, with reports for every lot.",
+    title: "We build and test",
+    copy: "Your order is made and batch-tested at our plant, with reports for every lot.",
   },
   {
     index: "04",
-    title: "Deliver & install",
-    copy: "Delivered to your site, installed and commissioned where the tender requires it.",
+    title: "We deliver and install",
+    copy: "It comes to your site, and we install and commission it where the tender requires.",
   },
   {
     index: "05",
-    title: "Buyback & warranty",
-    copy: "Old units collected for authorised recycling, and a named contact for claims through the cover period.",
+    title: "Buyback and warranty",
+    copy: "Old units are collected for authorised recycling. You get a named contact for claims through the cover period.",
   },
 ];
 
@@ -765,12 +765,12 @@ export type FaqCategory = {
 };
 
 export const faqCategories: FaqCategory[] = [
-  { id: "about", label: "About VIJETA", blurb: "Who makes the battery, and where." },
-  { id: "tenders", label: "Tenders & GeM", blurb: "Documents, standards and institutional supply." },
-  { id: "products", label: "Products & technical", blurb: "Choosing the right chemistry and capacity." },
-  { id: "warranty", label: "Warranty & service", blurb: "Cover, claims and what is excluded." },
-  { id: "care", label: "Care & safety", blurb: "Top-ups, installation and disposal." },
-  { id: "orders", label: "Orders & dealership", blurb: "Quotes, minimums and territory." },
+  { id: "about", label: "About Vijeta", blurb: "Who makes the battery, and where." },
+  { id: "tenders", label: "Tenders and GeM", blurb: "What we can supply, and the papers that go with it." },
+  { id: "products", label: "Choosing a battery", blurb: "Types, sizes and how much backup you need." },
+  { id: "warranty", label: "Warranty and service", blurb: "Cover, claims and what is excluded." },
+  { id: "care", label: "Care and safety", blurb: "Top-ups, installation and disposal." },
+  { id: "orders", label: "Orders and dealership", blurb: "Quotes, minimums and territory." },
 ];
 
 export type FaqItem = {
@@ -782,34 +782,34 @@ export type FaqItem = {
 
 export const faqItems: FaqItem[] = [
   {
-    id: "how-long",
+    id: "factory-address",
     category: "about",
-    q: "How long have you been making batteries?",
-    a: "Since 1988. The family began with accumulators and torches, moved into lead-acid batteries and chargers in 2000, and still runs the plant at Vijeta Accumulators and New Technologies today.",
+    q: "Where is the factory?",
+    a: "Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002. The plant's number is +91 99817 18000.",
   },
   {
     id: "manufacture",
     category: "about",
     q: "Do you manufacture the batteries yourselves?",
-    a: "Yes. Grid casting, paste mixing, cell assembly, formation charging and load testing happen under one roof at Vijeta Accumulators and New Technologies. We do not rebrand another maker's battery.",
+    a: "Yes. We cast the grids, mix the paste, assemble the cells, charge them and load-test them at our own plant. We do not rebrand another maker's battery.",
   },
   {
     id: "customers",
     category: "about",
     q: "Who are your main customers?",
-    a: "State electricity boards, power utilities, PSUs and public institutions through open tenders, along with telecom operators, industrial plants and an authorised dealer network.",
+    a: "State electricity boards, power utilities, PSUs and public institutions through open tenders, along with telecom operators, industrial plants and our authorised dealers.",
   },
   {
     id: "plant-visit",
     category: "about",
     q: "Can we visit the plant before ordering?",
-    a: "Yes. Plant visits and pre-dispatch inspections are welcome by appointment. Call the plant line and we will fix a time with the team on the floor.",
+    a: "Yes. Plant visits and pre-dispatch inspections are welcome by appointment. Call +91 99817 18000 and we will fix a time.",
   },
   {
     id: "tenders",
     category: "tenders",
     q: "Do you supply through government tenders?",
-    a: "Yes. A significant share of our business comes through open tenders with state electricity boards, power utilities and PSUs. Share the tender number and our desk will confirm fit, quantity and documentation.",
+    a: "Yes. A significant share of our business comes through open tenders with state electricity boards, power utilities and PSUs. Send the tender number and we will confirm the fit, the quantity and the documents.",
   },
   {
     id: "gem",
@@ -851,19 +851,19 @@ export const faqItems: FaqItem[] = [
     id: "delivery-time",
     category: "tenders",
     q: "How soon can you deliver after an order?",
-    a: "It depends on quantity and location. We state a firm delivery period in the bid and hold to it. For urgent departmental requirements, tell us the deadline before the bid and we will confirm feasibility.",
+    a: "It depends on quantity and location. We state a firm delivery period in the bid and hold to it. If it is urgent, tell us the deadline before the bid and we will say whether we can meet it.",
   },
   {
     id: "chemistry",
     category: "products",
-    q: "Tubular, flat-plate or VRLA — what is the difference?",
+    q: "What is the difference between tubular, flat-plate and VRLA?",
     a: "Tubular batteries hold active material in tubes, handle deep discharge and last longest, but need water top-ups. Flat-plate costs less and has a shorter life. VRLA or SMF is sealed and maintenance-free, which suits UPS systems and indoor rooms, but it is more sensitive to heat.",
   },
   {
     id: "ups",
     category: "products",
     q: "Which battery should we use for a UPS or server room?",
-    a: "Usually a sealed VRLA battery, because there is no water to top up and no fume to manage. Share the UPS rating and the backup time you need and we will size the bank.",
+    a: "Usually a sealed VRLA battery, because there is no water to top up and no fumes to manage. Send the UPS rating and the backup time you need and we will size the bank.",
   },
   {
     id: "long-cuts",
@@ -881,13 +881,13 @@ export const faqItems: FaqItem[] = [
     id: "capacity",
     category: "products",
     q: "How do we work out the capacity we need?",
-    a: "A quick estimate: Ah is roughly (load in watts × backup hours) ÷ (battery voltage × 0.8). For example, 500 W for 2 hours on 12 V needs about 104 Ah, so choose 120–150 Ah. Send us the load list and we will check it.",
+    a: "A quick estimate: Ah is roughly (load in watts × backup hours) ÷ (battery voltage × 0.8). For example, 500 W for 2 hours on 12 V needs about 104 Ah, so choose 120 to 150 Ah. Send us the load list and we will check it.",
   },
   {
     id: "solar",
     category: "products",
     q: "Do you make solar batteries?",
-    a: "Yes. Deep-cycle batteries for solar street lights, pumps and off-grid systems. Share the panel size, load and nightly backup requirement and we will size the bank.",
+    a: "Yes, deep-cycle batteries for solar street lights, pumps and off-grid systems. Send the panel size, the load and the backup you need each night, and we will size the bank.",
   },
   {
     id: "custom",
@@ -953,7 +953,7 @@ export const faqItems: FaqItem[] = [
     id: "individuals",
     category: "orders",
     q: "Do you sell to individuals?",
-    a: "We supply dealers, fleets and institutions. For a single battery, your nearest authorised dealer is the right counter. Call us and we will point you to one.",
+    a: "We supply dealers, fleets and institutions. For a single battery, go to your nearest authorised dealer. Call us and we will point you to one.",
   },
   {
     id: "dealers",

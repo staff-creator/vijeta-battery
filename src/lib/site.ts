@@ -6,7 +6,7 @@ export const site = {
   url: "https://vijetabatteries.com",
   since: 1988,
   description:
-    "Lead-acid batteries for cars, tractors, trucks, rickshaws and industry. Manufactured at Vijeta Accumulators and New Technologies since 1988. Gold series with 36 months of cover, Silver with 24.",
+    "Lead-acid batteries for cars, tractors, trucks, auto rickshaws, home inverters and industry, made in Indore, Madhya Pradesh. Gold series with 36 months of warranty, Silver with 24.",
   phonePrimary: "+919425074551",
   phonePrimaryLabel: "+91 94250 74551",
   phones: [
@@ -64,25 +64,25 @@ export const categories = [
   {
     tag: "Automotive",
     title: "Car & SUV",
-    copy: "Starting power for petrol, diesel and CNG cars. Hatchback to SUV, daily commute to weekend highway.",
+    copy: "For petrol, diesel and CNG cars, from hatchbacks to SUVs.",
     icon: "car",
   },
   {
     tag: "Agriculture",
     title: "Tractor",
-    copy: "High-torque cranking for cold dawns, long field hours and the vibration that comes with them.",
+    copy: "High-torque cranking for cold mornings, long field hours and constant vibration.",
     icon: "tractor",
   },
   {
     tag: "Urban",
     title: "Auto rickshaw",
-    copy: "Compact, vibration-resistant power for three-wheelers that run from first light to last fare.",
+    copy: "Compact, vibration-resistant batteries for three-wheelers on the road all day.",
     icon: "rickshaw",
   },
   {
     tag: "Heavy duty",
     title: "Commercial & HCV",
-    copy: "Trucks, buses and LCVs. Built for long hauls, rough roads and restart after restart.",
+    copy: "For trucks, buses and LCVs that do long hauls, rough roads and repeated starts.",
     icon: "truck",
   },
   {
@@ -127,28 +127,28 @@ export const technology = [
     key: "cranking",
     title: "Cranking power",
     copy:
-      "A wide plate surface and a low-resistance grid deliver the burst a cold engine asks for — first turn, no hesitation. That is the whole job, and we build for it.",
+      "A cold engine needs a short, heavy burst of current. A wide plate surface and a low-resistance grid let the battery deliver it on the first turn.",
     highlight: "terminals",
   },
   {
     key: "life",
     title: "Service life",
     copy:
-      "Premium lead-calcium alloy resists corrosion and water loss, so capacity holds through Indian summers instead of fading quietly after the first year.",
+      "The grids are lead-calcium alloy. It resists corrosion and water loss, so the battery holds its capacity through Indian summers.",
     highlight: "plates",
   },
   {
     key: "maintenance",
     title: "Low maintenance",
     copy:
-      "Tight electrolyte control and a sealed, impact-resistant case mean fewer top-ups, fewer surprises and less time with the bonnet open.",
+      "A sealed, impact-resistant case and tight control of the electrolyte mean fewer top-ups.",
     highlight: "case",
   },
   {
     key: "testing",
-    title: "Tested, unit by unit",
+    title: "Load testing",
     copy:
-      "Every battery is formation-charged, load-tested and inspected before it leaves Vijeta Accumulators and New Technologies. Nothing goes out on a promise.",
+      "Every battery is formation-charged, load-tested and inspected before it leaves the plant.",
     highlight: "all",
   },
 ] as const;
@@ -171,7 +171,7 @@ export const warrantyRows = [
 export const claimSteps = [
   {
     title: "Buy from an authorised dealer",
-    copy: "Ask for the warranty card and an invoice in your name. That is what the cover rests on.",
+    copy: "Ask for the warranty card and an invoice in your name. The cover depends on them.",
   },
   {
     title: "Keep the invoice",

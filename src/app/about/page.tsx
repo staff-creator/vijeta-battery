@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "About the factory",
   description:
-    "VIJETA Batteries began in 1988 with accumulators and torches. Nearly four decades later the same family makes lead-acid batteries at Vijeta Accumulators and New Technologies — and every unit still leaves load-tested.",
+    "Vijeta Accumulators and New Technologies makes lead-acid batteries in Indore, Madhya Pradesh. See the plant, how a battery is made, who we supply and how we handle tenders.",
   path: "/about",
 });
 
@@ -18,8 +18,8 @@ export default function AboutPage() {
       <PageHero
         crumb="About"
         path="/about"
-        title="One family, one plant, since 1988"
-        intro="We started with torches and accumulators. Today we make batteries for cars, tractors, homes and power companies, and we still test every one."
+        title="Who makes your battery"
+        intro="Vijeta is a battery plant in Indore. We cast the grids, mix the paste, build the cells and test them ourselves, for car owners and power companies alike."
         image="/quality-checking.jpg"
         alt="Workers fitting plates into battery cells at the Vijeta factory"
         focus="50% 35%"
@@ -77,7 +77,7 @@ export default function AboutPage() {
           className="relative aspect-[4/3] sm:aspect-[21/9]"
         />
         <div className="container-x section-y">
-          <h2 className={`${h2} max-w-[16ch]`}>Eight steps, all under our roof</h2>
+          <h2 className={`${h2} max-w-[16ch]`}>Eight steps from lead to battery</h2>
           <Steps items={plantSteps} columns="lg:grid-cols-4" />
         </div>
       </section>
