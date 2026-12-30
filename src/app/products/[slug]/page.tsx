@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, Facts, PageHero, Points, SpecTable, body, gold, h2, h3 } from "@/components/page/kit";
+import { Band, Cutout, Facts, PageHero, Points, SpecTable, body, gold, h2, h3, heroShot } from "@/components/page/kit";
 import { industrialProducts } from "@/lib/industrialProducts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,6 +30,8 @@ export default async function ProductDetailPage({ params }: Props) {
     { label: "Used in", value: product.applications.slice(0, 3).join(", ") },
   ];
 
+  const [front, ...closeUps] = product.cutouts ?? [];
+
   return (
     <main id="main">
       <PageHero
@@ -38,10 +40,10 @@ export default async function ProductDetailPage({ params }: Props) {
         parent={{ label: "All products", href: "/products" }}
         title={product.name}
         intro={product.intro}
-        image={product.detailImage ?? product.image}
+        image={front ? undefined : (product.detailImage ?? product.image)}
         alt={`${product.name} cell, photographed at Vijeta`}
         focus="50% 45%"
-        aside={<Facts items={facts} />}
+        aside={front ? <Cutout src={front.src} alt={front.alt} priority sizes="(max-width: 1024px) 90vw, 45vw" className={heroShot} /> : <Facts items={facts} />}
       >
         <a href={ask} target="_blank" rel="noopener noreferrer" className={gold}>
           Ask for a price
@@ -65,8 +67,26 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {product.table && (
+      {closeUps.length > 0 && (
         <section className="section-y bg-mist">
+          <div className="container-x">
+            <h2 className={h2}>Up close</h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {closeUps.map((view) => (
+                <figure key={view.src}>
+                  <span className="block rounded-[12px] bg-white p-6">
+                    <Cutout src={view.src} alt={view.alt} sizes="(max-width: 640px) 90vw, 45vw" className="h-80 lg:h-[30rem]" />
+                  </span>
+                  <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{view.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {product.table && (
+        <section className={`section-y ${closeUps.length > 0 ? "bg-white" : "bg-mist"}`}>
           <div className="container-x">
             <h2 className={h2}>Full specifications</h2>
             {product.table.rows.length > 1 ? (

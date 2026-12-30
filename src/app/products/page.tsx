@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, PageHero, SeriesPlates, body, gold, h2, h3, textLink } from "@/components/page/kit";
+import { Band, Cutout, PageHero, SeriesPlates, body, gold, h2, h3, textLink } from "@/components/page/kit";
 import { homeFamilies } from "@/lib/homeProducts";
 import { industrialProducts } from "@/lib/industrialProducts";
 import { pageMetadata } from "@/lib/seo";
@@ -21,7 +21,10 @@ const vehicles = [
   { title: "Commercial & HCV", image: "/finder/commercial.webp" },
 ].map((item) => ({ ...item, copy: categories.find((category) => category.title === item.title)?.copy ?? "" }));
 
-const homeBattery = homeFamilies[0].photos[0];
+const homeShots = {
+  "inverter-batteries": homeFamilies[0].models[0].photo,
+  "home-inverters": homeFamilies[1].hero,
+};
 
 // Kept off this page at the client's request; their own pages stay live.
 const hidden = new Set(["ndp-tubular", "plante-range"]);
@@ -106,20 +109,12 @@ export default function ProductsPage() {
       <section id="home" className="section-y bg-white">
         <div className="container-x">
           <h2 className={h2}>For homes</h2>
-          <div className="mt-8 grid gap-x-16 gap-y-8 lg:mt-12 lg:grid-cols-2 lg:items-center">
-            <Link href="/products/inverter-batteries" className="block rounded-[12px] bg-mist p-6 sm:p-10">
-              <Image
-                src={homeBattery.src}
-                alt={homeBattery.alt}
-                width={homeBattery.width}
-                height={homeBattery.height}
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="mx-auto h-auto w-full max-w-[30rem] mix-blend-multiply"
-              />
-            </Link>
-            <div className="grid gap-10">
+          <div className="mt-8 grid gap-x-6 gap-y-12 lg:mt-12 lg:grid-cols-2">
               {homeFamilies.map((family) => (
                 <div key={family.slug}>
+                  <Link href={`/products/${family.slug}`} className="mb-5 block rounded-[12px] bg-mist p-6 sm:p-10">
+                    <Cutout src={homeShots[family.slug].src} alt={homeShots[family.slug].alt} sizes="(max-width: 1024px) 90vw, 45vw" className="h-56 sm:h-80" />
+                  </Link>
                   <h3 className={h3}>{family.name}</h3>
                   <ul className="mt-3">
                     {family.models.map((model) => (
@@ -139,7 +134,6 @@ export default function ProductsPage() {
                   </Link>
                 </div>
               ))}
-            </div>
           </div>
         </div>
       </section>
@@ -150,17 +144,25 @@ export default function ProductsPage() {
           <p className={`mt-4 max-w-[36rem] ${body}`}>
             Tubular cells for substations, plants, solar and telecom. The clear SAN case lets your team check the plates and acid level without opening anything.
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:mt-12">
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:mt-12 lg:grid-cols-3">
             {cells.map((product) => (
               <Link key={product.slug} href={`/products/${product.slug}`} className="block">
-                <span className="relative block aspect-[3/4] overflow-hidden rounded-[12px] bg-ink/10 lg:aspect-[4/3]">
-                  {product.image && <Image src={product.image} alt={`${product.name} cell`} fill sizes="(max-width: 1024px) 50vw, 640px" className="object-cover object-[50%_55%]" />}
+                <span className="relative block aspect-[3/4] overflow-hidden rounded-[12px] bg-white">
+                  {product.cutouts ? <Image src={product.cutouts[0].src} alt={product.cutouts[0].alt} fill sizes="(max-width: 1024px) 50vw, 420px" className="object-contain p-5" /> : product.image && <Image src={product.image} alt={`${product.name} cell`} fill sizes="(max-width: 1024px) 50vw, 640px" className="object-cover object-[50%_55%]" />}
                 </span>
                 <span className={`mt-4 block ${h3}`}>{product.name}</span>
                 <span className="mt-1 block text-[1.0625rem] leading-snug text-ink/75">{product.atAGlance?.[1].value}</span>
                 <span className={`${textLink} text-royal`}>See the specs</span>
               </Link>
             ))}
+            <Link href="/chargers" className="col-span-2 block lg:col-span-1">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px] bg-white lg:aspect-[3/4]">
+                <Image src="/products/charger-front.webp" alt="Vijeta 30 V, 10 A battery charger" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-contain p-5" />
+              </span>
+              <span className={`mt-4 block ${h3}`}>Charger</span>
+              <span className="mt-1 block text-[1.0625rem] leading-snug text-ink/75">30 V, 10 A manual, for 15-cell lead acid banks</span>
+              <span className={`${textLink} text-royal`}>See the specs</span>
+            </Link>
           </div>
           <ul className="mt-10">
             {ranges.map((product) => (
@@ -171,12 +173,6 @@ export default function ProductsPage() {
                 </Link>
               </li>
             ))}
-            <li className="border-t border-ink/20">
-              <Link href="/chargers" className="grid gap-1 py-6 hover:text-royal lg:grid-cols-[22rem_1fr] lg:gap-10">
-                <span className={h3}>Chargers</span>
-                <span className={body}>30 V, 10 A float cum boost chargers for 15-cell lead acid banks, wired by hand on our floor.</span>
-              </Link>
-            </li>
           </ul>
         </div>
       </section>

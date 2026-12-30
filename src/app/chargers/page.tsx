@@ -1,24 +1,36 @@
 import Image from "next/image";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, PageHero, SpecTable, body, gold, h2, h3 } from "@/components/page/kit";
+import { Band, Cutout, PageHero, Points, SpecTable, body, gold, h2, h3, heroShot } from "@/components/page/kit";
 import { chargerProducts } from "@/lib/our-work-media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Battery chargers",
   description:
-    "Vijeta 30 V, 10 A float cum boost battery chargers for 15-cell lead acid banks, built on our own factory floor in Indore.",
+    "Vijeta 30 V, 10 A manual battery charger for 15-cell lead acid banks, with 18 to 42 V output, three meters and a 24-month guarantee.",
   path: "/chargers",
 });
 
 const specs = [
+  ["Type", "VANT/1P/30/Man./10"],
   ["Battery bank", "Lead acid, 15 cells (about 30 V)"],
-  ["Boost charging", "10 A"],
-  ["DC load while charging", "Up to 6 A, continuous"],
-  ["Modes", "Float cum boost, switches by itself"],
+  ["Output", "18 to 42 V DC, 10 A maximum"],
+  ["Voltage control", "Manual, with coarse and fine knobs"],
   ["Mains input", "230 V AC, 50 Hz (works from 170 to 270 V)"],
+  ["Meters", "AC voltage, DC voltage and DC current"],
+  ["Lights", "5, including earth fault + and -"],
+  ["Protection", "MCB and fuse on both the AC and DC sides"],
   ["Cabinet sizes", "410 x 450 x 310 mm or 400 x 555 x 310 mm"],
   ["Weight", "22 kg"],
+  ["Guarantee", "24 months"],
+];
+
+const howTo = [
+  "Connect the battery with the right polarity",
+  "Set the voltage with the coarse knob, then the fine one",
+  "Watch the meters while it charges",
+  "Turn it off when the battery is full",
+  "Risk of electric shock. Charge in a ventilated place, away from fire, sparks, water and children",
 ];
 
 const askHref = whatsappLink("Hi VIJETA, I need a battery charger for ");
@@ -31,10 +43,16 @@ export default function ChargersPage() {
         path="/chargers"
         parent={{ label: "All products", href: "/products" }}
         title="Chargers, wired by hand"
-        intro="30 V, 10 A float cum boost chargers for 15-cell lead acid banks, built on the same floor as our batteries."
-        image="/our-work/charger-bench.jpg"
-        alt="A Vijeta worker preparing charger wiring by hand at the bench"
-        focus="40% 30%"
+        intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built on the same floor as our batteries."
+        aside={
+          <Cutout
+            src="/products/charger-front.webp"
+            alt="Front panel of the Vijeta 30 V, 10 A charger with three meters, two voltage knobs, breakers and indicator lights"
+            priority
+            sizes="(max-width: 1024px) 90vw, 45vw"
+            className={heroShot}
+          />
+        }
       >
         <a href={askHref} target="_blank" rel="noopener noreferrer" className={gold}>
           Ask for a charger
@@ -46,17 +64,30 @@ export default function ChargersPage() {
           <div>
             <h2 className={`${h2} max-w-[11ch]`}>30&nbsp;V, 10&nbsp;A charger</h2>
             <p className={`mt-5 max-w-[30rem] ${body}`}>
-              It moves between boost and float on its own, and can run a DC load while the bank charges.
+              You set the voltage yourself, from 18 to 42 V, and read it on three meters on the front. It does not switch off by itself, so turn it off when the battery is full.
             </p>
             <p className="mt-5 max-w-[30rem] rounded-[12px] bg-mist p-5 text-[1.0625rem] leading-relaxed">
               Only for 15-cell lead acid banks. Don&rsquo;t use it on 12 V, 24 V or lithium batteries. Need another voltage? Ask us.
             </p>
+            <figure className="mt-6 max-w-[30rem]">
+              <span className="block rounded-[12px] bg-mist p-6">
+                <Cutout src="/products/charger-back.webp" alt="Back of the charger cabinet with its air vents" sizes="(max-width: 1024px) 90vw, 30rem" className="h-56" />
+              </span>
+              <figcaption className="mt-3 text-[1.0625rem]">Vented back panel</figcaption>
+            </figure>
           </div>
           <SpecTable headers={["", "30 V, 10 A"]} rows={specs} caption="30 V, 10 A charger specifications" />
         </div>
       </section>
 
       <section className="section-y bg-mist">
+        <div className="container-x">
+          <h2 className={h2}>Using it safely</h2>
+          <Points items={howTo} columns="" />
+        </div>
+      </section>
+
+      <section className="section-y bg-white">
         <div className="container-x">
           <h2 className={`${h2} max-w-[14ch]`}>How one gets built</h2>
           <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12 ">

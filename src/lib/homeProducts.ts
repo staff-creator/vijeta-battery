@@ -10,17 +10,18 @@ export type HomeModel = {
   /** Short line for menus and cards. */
   summary: string;
   pick: string;
+  photo: HomePhoto;
 };
 
-export type HomePhoto = { src: string; width: number; height: number; alt: string; caption: string };
+/** Cut-outs sit on white; the rest are ordinary photos that fill their frame. */
+export type HomePhoto = { src: string; alt: string; caption?: string; cutout: boolean };
 
 export type HomeFamily = {
   slug: "inverter-batteries" | "home-inverters";
   name: string;
   intro: string;
-  photos: HomePhoto[];
-  /** Shown beside the title when there is no product photo yet. */
-  facts: { label: string; value: string }[];
+  hero: HomePhoto;
+  closeUps: HomePhoto[];
   chooseTitle: string;
   models: HomeModel[];
   specs: string[][];
@@ -28,31 +29,25 @@ export type HomeFamily = {
   care: string[];
 };
 
-const photo = (view: string, width: number, height: number, alt: string, caption: string): HomePhoto => ({
-  src: `/products/battery-150-tall-${view}.webp`,
-  width,
-  height,
-  alt,
-  caption,
-});
+const cutout = (name: string, alt: string, caption?: string): HomePhoto => ({ src: `/products/${name}.webp`, alt, caption, cutout: true });
+const full = (name: string, alt: string, caption?: string): HomePhoto => ({ ...cutout(name, alt, caption), cutout: false });
 
 export const homeFamilies: HomeFamily[] = [
   {
     slug: "inverter-batteries",
     name: "Inverter batteries",
     intro: "Three 12 V tubular batteries for home UPS and inverters. Pick by how long the power must last and how much height you have.",
-    photos: [
-      photo("front", 1460, 1308, "Vijeta 150 Ah tall tubular battery from the front, white with a blue lid", "150 Ah tall, front"),
-      photo("angle", 1460, 1369, "Vijeta 150 Ah tall tubular battery at an angle, showing the rope handle", "150 Ah tall, at an angle"),
-      photo("side", 854, 1460, "Side of the Vijeta 150 Ah tall tubular battery with its rope handle", "Rope handle and L-type terminals"),
-      photo("top", 1050, 1400, "Blue lid of the battery with six float indicators, vent caps and red and black terminals", "Six float indicators in one row"),
+    hero: full("battery-150-short-outdoor", "A Vijeta 150 Ah short tubular battery outside the factory"),
+    closeUps: [
+      full("battery-150-tall-top", "Blue lid of the tall battery with six float indicators in a row, vent caps and red and black terminals", "Tall: six floats in one row"),
+      cutout("battery-150-tall-side", "Side of the tall battery with its rope handle and L-type terminals", "Tall: rope handles"),
+      cutout("battery-150-short-side", "Side of the short battery with its blue clip handle and six float indicators in two rows", "Short: clip handles, floats in two rows"),
     ],
-    facts: [],
     chooseTitle: "Which one do you need?",
     models: [
-      { id: "150ah", name: "150 Ah tall", summary: "About 3 hours at 300 W", pick: "For a 700 to 1100 VA inverter. It works best with an 880 or 900 VA one." },
-      { id: "150ah-short", name: "150 Ah short", summary: "Same backup, less height", pick: "The same backup in a lower case, for places where height is limited." },
-      { id: "225ah", name: "225 Ah tall", summary: "About 5 hours at 300 W", pick: "For a 900 to 1500 VA inverter, or longer power cuts." },
+      { id: "150ah", name: "150 Ah tall", summary: "About 3 hours at 300 W", pick: "For a 700 to 1100 VA inverter. It works best with an 880 or 900 VA one.", photo: cutout("battery-150-tall-front", "Vijeta 150 Ah tall tubular battery, front") },
+      { id: "150ah-short", name: "150 Ah short", summary: "Same backup, less height", pick: "The same backup in a lower case, for places where height is limited.", photo: cutout("battery-150-short-main", "Vijeta 150 Ah short tubular battery") },
+      { id: "225ah", name: "225 Ah tall", summary: "About 5 hours at 300 W", pick: "For a 900 to 1500 VA inverter, or longer power cuts. It comes in the same case as the 150 Ah tall.", photo: cutout("battery-150-tall-angle", "Vijeta tall tubular battery at an angle, the case the 225 Ah comes in") },
     ],
     specs: [
       ["Backup at 300 W", "About 3 hours", "About 3 hours", "About 5 hours"],
@@ -80,15 +75,12 @@ export const homeFamilies: HomeFamily[] = [
     slug: "home-inverters",
     name: "Home inverters",
     intro: "Two home UPS inverters that keep lights, fans and small appliances on when the power goes. One can also charge from solar panels.",
-    photos: [],
-    facts: [
-      { label: "Vijeta 880 VA", value: "680 W, one 12 V battery" },
-      { label: "Micromax 950Q", value: "760 W, solar or mains" },
-    ],
+    hero: cutout("inverter-880-front", "Front of the Vijeta 880 VA digital home UPS with its five status lights and on/off switch"),
+    closeUps: [],
     chooseTitle: "Mains only, or solar too?",
     models: [
-      { id: "880va", name: "Vijeta 880 VA", summary: "680 W, one battery", pick: "Runs on one 12 V, 150 Ah tubular battery. That gives about 3 hours at a 300 W load." },
-      { id: "950q", name: "Micromax 950Q", summary: "760 W, solar or mains", pick: "A Microlyte solar home UPS by Micromax Energy, which we also supply. Panels and battery are not included." },
+      { id: "880va", name: "Vijeta 880 VA", summary: "680 W, one battery", pick: "Runs on one 12 V, 150 Ah tubular battery. That gives about 3 hours at a 300 W load.", photo: cutout("inverter-880-top", "Vijeta 880 VA home UPS seen from above") },
+      { id: "950q", name: "Micromax 950Q", summary: "760 W, solar or mains", pick: "A Microlyte solar home UPS by Micromax Energy, which we also supply. Panels and battery are not included.", photo: cutout("inverter-micromax-950q", "Micromax Microlyte 950Q solar home UPS, grey with an orange border") },
     ],
     specs: [
       ["Power", "880 VA / 680 W", "950 VA / 760 W"],

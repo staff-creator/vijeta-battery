@@ -4,6 +4,8 @@ export type IndustrialProduct = {
   category: string;
   /** Vijeta's own photo. Leave out when there isn't one; the page shows the key facts instead. */
   image?: string;
+  /** Cut-outs on white: the first sits beside the title, the rest get their own section. */
+  cutouts?: { src: string; alt: string; caption: string }[];
   hoverImage?: string;
   detailImage?: string;
   intro: string;
@@ -32,6 +34,11 @@ export const industrialProducts: IndustrialProduct[] = [
     category: "TBS / OPzS — Transparent SAN",
     image: "/products/tbs-san-cell-real.jpg",
     hoverImage: "/products/tbs-san-cell-detail.jpg",
+    cutouts: [
+      { src: "/products/san-100-front.webp", alt: "Vijeta SAN 100 cell from the front, with MAX and MIN level marks on its label", caption: "Front" },
+      { src: "/products/san-100-angle.webp", alt: "Vijeta SAN 100 cell at an angle, its plates visible through the clear container", caption: "See the plates and the level from outside. MAX and MIN are marked on the label" },
+      { src: "/products/san-100-terminals.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
+    ],
     intro:
       "Tubular battery cells in transparent SAN containers, built for dependable standby and cyclic power in industrial applications.",
     note:
@@ -44,6 +51,7 @@ export const industrialProducts: IndustrialProduct[] = [
       { label: "Duty", value: "Standby float + cyclic" },
       { label: "Standard", value: "IS 1651:2019" },
       { label: "Warranty", value: "24 months" },
+      { label: "Model, 100 Ah", value: "OPZS100P-2TBS100" },
     ],
     materials: [
       {

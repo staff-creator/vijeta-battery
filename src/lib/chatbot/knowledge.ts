@@ -314,7 +314,7 @@ export const knowledgeEntries: KnowledgeEntry[] = [
   {
     id: "chargers-accessories",
     keywords: ["charger", "chargers", "accessories", "terminals", "cable", "small parts", "battery charger", "charger accessories", "spare parts", "parts"],
-    answer: "We build a 30 V, 10 A float cum boost charger for 15-cell lead acid banks. It works from 170 to 270 V mains and is not meant for 12 V, 24 V or lithium batteries. For other chargers or accessories, please ask our team.",
+    answer: "We build a 30 V, 10 A manual charger for 15-cell lead acid banks, with 18 to 42 V output and a 24-month guarantee. You set the voltage yourself and turn it off when the battery is full, as it does not switch off by itself. It is not meant for 12 V, 24 V or lithium batteries. For other chargers or accessories, please ask our team.",
     links: [{ label: "Chargers", href: "/chargers" }, { label: "WhatsApp", href: whatsappLink }],
     weight: 2,
   },

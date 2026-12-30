@@ -194,6 +194,18 @@ export function Facts({ items }: { items: readonly { label: string; value: strin
   );
 }
 
+/** A product photo cut out on white, blended into whatever tint sits behind it. */
+export function Cutout({ src, alt, sizes, className = "", priority = false }: { src: string; alt: string; sizes: string; className?: string; priority?: boolean }) {
+  return (
+    <span className={`relative block w-full ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain mix-blend-multiply" />
+    </span>
+  );
+}
+
+/** Height of a cut-out photo beside a page title. */
+export const heroShot = "h-[30svh] lg:h-[min(62svh,34rem)]";
+
 /** First column stays put while the rest scrolls sideways on phones. */
 export function SpecTable({ headers, rows, caption }: { headers: readonly string[]; rows: readonly (readonly string[])[]; caption: string }) {
   return (
