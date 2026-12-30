@@ -29,11 +29,11 @@ const needs: Need[] = [
   { id: "industry", label: "Industry", image: sanCell, question: "What is it for?", example: "Substation bank, 200 Ah" },
 ];
 
-const cities = ["Indore", "Bhopal", "Ujjain", "Jabalpur", "Gwalior"];
+const OTHER = "other";
 const inputClass =
-  "h-14 w-full rounded-[8px] border-2 border-ink/25 bg-white px-4 text-[1.125rem] text-ink placeholder:text-ink/55 focus:border-royal focus:outline-none";
+  "h-14 w-full rounded-[8px] border-2 border-ink/25 bg-white px-4 text-[1.125rem] text-ink placeholder:text-ink/55 focus:border-royal focus:outline-none disabled:bg-ink/5 disabled:text-ink/55";
 const goldButton =
-  "flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-sun px-5 text-[1.125rem] font-semibold text-ink transition-colors hover:bg-[#d6b05c] active:bg-[#b98f3c]";
+  "flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-sun px-5 text-[1.125rem] font-semibold text-ink sweep";
 
 /**
  * The battery from the VIJETA logo, scaled up into the page's main control.
@@ -43,7 +43,12 @@ export function BatteryFinder() {
   const [step, setStep] = useState(0);
   const [need, setNeed] = useState<Need | null>(null);
   const [detail, setDetail] = useState("");
-  const [city, setCity] = useState("");
+  const [places, setPlaces] = useState<Record<string, string[]> | null>(null);
+  const [state, setState] = useState("");
+  const [picked, setPicked] = useState("");
+  const [typed, setTyped] = useState("");
+  const city = picked === OTHER ? typed.trim() : picked;
+  const place = [city, state].filter(Boolean).join(", ");
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -53,6 +58,8 @@ export function BatteryFinder() {
 
   const go = (next: number) => {
     moved.current = true;
+    // The city list is only fetched once someone starts using the finder.
+    if (!places) import("./indiaCities.json").then((list) => setPlaces(list.default));
     setStep(next);
   };
 
@@ -68,21 +75,21 @@ export function BatteryFinder() {
   const lines = [
     `Battery for: ${need?.label ?? ""}`,
     detail.trim() ? `Details: ${detail.trim()}` : "Details: not sure, please help",
-    city.trim() ? `City: ${city.trim()}` : "",
+    place ? `City: ${place}` : "",
   ].filter(Boolean);
   const message = `Hi VIJETA, I need a battery.\n${lines.join("\n")}`;
 
   const title = [
     "What is it for?",
     need?.question ?? "",
-    "Which city are you in?",
+    "Where are you?",
     "Ready to send",
   ][step];
 
   return (
-    <div className="relative mx-auto w-full max-w-[36rem] pt-4 lg:pt-5">
-      <span aria-hidden="true" className="absolute left-1/2 top-0 h-6 w-[34%] -translate-x-1/2 rounded-t-[10px] bg-royal" />
-      <div className="relative flex min-h-[26.5rem] flex-col rounded-[1.5rem] border-[6px] border-royal bg-white p-3.5 text-ink sm:p-6 lg:min-h-[31rem]">
+    <div className="relative w-full pt-4 lg:pt-5">
+      <span aria-hidden="true" className="absolute left-1/2 top-0 h-6 w-[34%] -translate-x-1/2 lg:w-[22%] rounded-t-[10px] bg-royal" />
+      <div className="relative flex min-h-[26rem] flex-col rounded-[1.5rem] border-[6px] border-royal bg-white p-3.5 text-ink sm:p-6 lg:min-h-[25.5rem]">
         <div className="flex min-h-11 items-center justify-between gap-3">
           <h3
             ref={heading}
@@ -104,7 +111,7 @@ export function BatteryFinder() {
 
         <div key={step} className={`mt-3 flex flex-1 flex-col ${step > 0 ? "finder-step" : ""}`}>
           {step === 0 && (
-            <ul className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+            <ul data-tiles="" className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
               {needs.map((item) => (
                 <li key={item.id}>
                   <button
@@ -114,9 +121,9 @@ export function BatteryFinder() {
                       setNeed(item);
                       go(1);
                     }}
-                    className="flex h-full min-h-[6.25rem] w-full flex-col items-center justify-end gap-1.5 rounded-[8px] bg-mist px-2 pb-2 pt-2.5 text-[1rem] font-semibold transition-colors hover:bg-[#d5e2ff] active:bg-[#bfd3ff] sm:min-h-[10rem]"
+                    className="flex h-full min-h-[6.25rem] overflow-hidden w-full flex-col items-center justify-end gap-1.5 rounded-[8px] bg-mist px-2 pb-2 pt-2.5 text-[1rem] font-semibold transition-colors hover:bg-[#d5e2ff] active:bg-[#bfd3ff] sm:min-h-[10rem] lg:justify-center lg:gap-4 lg:text-[1.125rem]"
                   >
-                    <span className="relative block h-[3.75rem] w-full sm:h-[6.5rem]">
+                    <span className="ride relative block h-[3.75rem] w-full sm:h-[6.5rem] lg:h-[8.5rem]">
                       <Image
                         src={item.image}
                         alt=""
@@ -134,8 +141,8 @@ export function BatteryFinder() {
           )}
 
           {step === 1 && need && (
-            <form onSubmit={submitDetail} className="flex flex-1 flex-col gap-3">
-              <span className="relative mx-auto block h-28 w-full sm:h-40">
+            <form onSubmit={submitDetail} className="flex flex-1 flex-col gap-3 lg:grid lg:grid-cols-[2fr_3fr] lg:content-center lg:gap-x-12">
+              <span className="relative mx-auto block h-28 w-full sm:h-40 lg:row-span-3 lg:h-56">
                 <Image src={need.image} alt="" fill sizes="320px" className="object-contain" />
               </span>
               <label htmlFor="finder-detail" className="text-[1rem] text-ink/75">
@@ -158,35 +165,62 @@ export function BatteryFinder() {
 
           {step === 2 && (
             <form onSubmit={submitCity} className="flex flex-1 flex-col gap-3">
-              <label htmlFor="finder-city" className="text-[1rem] text-ink/75">
-                So we can point you to the nearest dealer
-              </label>
-              <input
-                id="finder-city"
-                value={city}
-                onChange={(event) => setCity(event.target.value)}
-                maxLength={60}
-                autoComplete="address-level2"
-                enterKeyHint="next"
-                className={inputClass}
-              />
-              <div className="flex flex-wrap gap-2">
-                {cities.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => {
-                      setCity(name);
-                      go(3);
+              <p className="text-[1rem] text-ink/75">So we can point you to the nearest dealer</p>
+              <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+                <div>
+                  <label htmlFor="finder-state" className="mb-1.5 block text-[1rem] font-semibold">
+                    State
+                  </label>
+                  <select
+                    id="finder-state"
+                    value={state}
+                    disabled={!places}
+                    onChange={(event) => {
+                      setState(event.target.value);
+                      setPicked("");
+                      setTyped("");
                     }}
-                    className="min-h-11 rounded-[8px] bg-mist px-4 text-[1rem] font-semibold hover:bg-[#d5e2ff] active:bg-[#bfd3ff]"
+                    className={inputClass}
                   >
-                    {name}
-                  </button>
-                ))}
+                    <option value="">Choose your state</option>
+                    {Object.keys(places ?? {}).map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="finder-city" className="mb-1.5 block text-[1rem] font-semibold">
+                    City
+                  </label>
+                  <select
+                    id="finder-city"
+                    value={picked}
+                    disabled={!state}
+                    onChange={(event) => setPicked(event.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="">{state ? "Choose your city" : "Choose your state first"}</option>
+                    {(places?.[state] ?? []).map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                    {state && <option value={OTHER}>My town isn&rsquo;t listed</option>}
+                  </select>
+                </div>
+                {picked === OTHER && (
+                  <input
+                    aria-label="Your town"
+                    placeholder="Type your town"
+                    value={typed}
+                    onChange={(event) => setTyped(event.target.value)}
+                    maxLength={60}
+                    autoComplete="address-level2"
+                    enterKeyHint="next"
+                    className={`${inputClass} lg:col-span-2`}
+                  />
+                )}
               </div>
               <button type="submit" className={`${goldButton} mt-auto`}>
-                {city.trim() ? "Next" : "Skip this"}
+                {place ? "Next" : "Skip this"}
               </button>
             </form>
           )}

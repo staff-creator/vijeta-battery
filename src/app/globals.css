@@ -934,3 +934,44 @@ html.vj-lock .hero-swoosh path {
 .metal-silver {
   background: linear-gradient(155deg, #f2f4f6 0%, #cdd2d8 30%, #a9b0ba 58%, #c3c9d0 78%, #e6e9ec 100%);
 }
+
+/* ---------- Motion (scroll choreography lives in SiteMotion.tsx) ---------- */
+/* Things slide in from the side; never let that widen the page on phones. */
+main { overflow-x: clip; }
+
+/* Colour sweeps across a button instead of a flat swap. */
+.sweep {
+  background-image: linear-gradient(var(--sweep, #0c1229), var(--sweep, #0c1229));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1), color 0.25s ease 0.08s;
+}
+@media (hover: hover) {
+  .sweep:hover { background-size: 100% 100%; color: var(--sweep-text, #fff); }
+}
+.sweep:active { background-size: 100% 100%; color: var(--sweep-text, #fff); }
+
+/* Client logos: one strip, two copies, moves by exactly one copy. */
+.logo-strip { display: flex; width: max-content; animation: logo-strip 40s linear infinite; }
+.logo-strip:hover, .logo-strip:active { animation-play-state: paused; }
+@keyframes logo-strip { to { transform: translateX(-50%); } }
+
+/* Finder: the vehicles drive in, and pull forward when picked. */
+.ride img { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { button:hover > .ride img { transform: translateX(7%); } }
+button:active > .ride img { transform: translateX(7%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-push > img { animation: hero-push 14s ease-out both; }
+  .hero-words > * { animation: hero-words 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-words > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-words > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-words > :nth-child(4) { animation-delay: 0.24s; }
+}
+@keyframes hero-push { from { transform: scale(1.14); } to { transform: none; } }
+@keyframes hero-words { from { transform: translateX(-2.5rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip { width: auto; flex-wrap: wrap; animation: none; }
+  .logo-strip > [aria-hidden="true"] { display: none; }
+  .sweep, .ride img { transition: none; }
+}

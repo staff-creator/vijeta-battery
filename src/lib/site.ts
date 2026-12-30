@@ -24,7 +24,7 @@ export const site = {
     country: "India",
   },
   whatsapp:
-    "https://wa.me/919981718000?text=Hi%20VIJETA%2C%20I%20found%20you%20on%20vijetabatteries.com%20and%20I%27d%20like%20to%20enquire%20about%20a%20battery.",
+    "https://wa.me/919425074551?text=Hi%20VIJETA%2C%20I%20found%20you%20on%20vijetabatteries.com%20and%20I%27d%20like%20to%20enquire%20about%20a%20battery.",
 } as const;
 
 export const navLinks = [

@@ -64,7 +64,7 @@ export default function DealershipPage() {
       </section>
 
       <section className="bg-royal text-white lg:grid lg:grid-cols-2">
-        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
+        <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
           <Image src="/inverter-battery.jpg" alt="A finished Vijeta inverter battery outside the factory" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[50%_60%]" />
         </div>
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">

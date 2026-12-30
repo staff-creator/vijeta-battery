@@ -29,7 +29,7 @@ export default function TechnologyPage() {
       </PageHero>
       <Technology />
       <section className="bg-mist lg:grid lg:grid-cols-2">
-        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[38rem]">
+        <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[38rem]">
           <Image src="/our-work/machinery-conveyor.jpg" alt="Control panel and conveyor on a Vijeta production machine" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
         </div>
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">

@@ -10,9 +10,9 @@ export const h3 = "font-display text-[1.5rem] font-bold leading-[1.05] sm:text-[
 export const body = "text-[1.0625rem] leading-relaxed text-ink/75";
 export const textLink = "inline-flex min-h-11 items-center font-semibold underline underline-offset-4";
 export const button =
-  "flex min-h-14 items-center justify-center rounded-[8px] px-7 text-center text-[1.125rem] font-semibold transition-colors";
-export const gold = `${button} bg-sun text-ink hover:bg-[#d6b05c]`;
-export const blue = `${button} bg-royal text-white hover:bg-royal-deep`;
+  "flex min-h-14 items-center justify-center rounded-[8px] px-7 text-center text-[1.125rem] font-semibold sweep";
+export const gold = `${button} bg-sun text-ink`;
+export const blue = `${button} bg-royal text-white`;
 
 type HeroProps = {
   title: string;
@@ -49,7 +49,7 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
       {clip && image ? (
         <Clip src={clip} poster={image} label={alt} focus={focus} priority sizes="(max-width: 1024px) 130vw, 80vw" className={media} />
       ) : image ? (
-        <div className={media}>
+        <div className={`${media} hero-push overflow-hidden`}>
           <Image
             src={image}
             alt={alt}
@@ -63,7 +63,7 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
       ) : (
         aside && <div className="grid items-center bg-mist px-5 py-7 text-ink sm:px-10 lg:order-2 lg:px-14">{aside}</div>
       )}
-      <div className="flex flex-col justify-end px-5 pb-9 pt-7 sm:px-10 lg:py-14 lg:pl-[max(3.5rem,calc((100vw-1360px)/2+3.5rem))] lg:pr-14">
+      <div className="hero-words flex flex-col justify-end px-5 pb-9 pt-7 sm:px-10 lg:py-14 lg:pl-[max(3.5rem,calc((100vw-1360px)/2+3.5rem))] lg:pr-14">
         {parent && (
           <Link href={parent.href} className={`${textLink} mb-2 self-start text-white/90`}>
             {parent.label}
@@ -82,9 +82,9 @@ type BandProps = { title: string; copy: string; label: string; href: string; ton
 
 export function Band({ title, copy, label, href, tone = "gold" }: BandProps) {
   const external = href.startsWith("http");
-  const action = `${button} shrink-0 ${tone === "gold" ? "bg-ink text-white hover:bg-royal" : "bg-sun text-ink hover:bg-[#d6b05c]"}`;
+  const action = `${button} shrink-0 ${tone === "gold" ? "bg-ink text-white [--sweep:#0448c0]" : "bg-sun text-ink"}`;
   return (
-    <section className={tone === "gold" ? "bg-sun text-ink" : "bg-royal text-white"}>
+    <section data-band className={tone === "gold" ? "bg-sun text-ink" : "bg-royal text-white"}>
       <div className="container-x flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
         <div>
           <h2 className={h2}>{title}</h2>

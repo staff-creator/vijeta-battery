@@ -93,7 +93,7 @@ export default function OurWorkPage() {
       </section>
 
       <section className="bg-royal text-white lg:grid lg:grid-cols-2">
-        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]">
+        <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]">
           <Image src="/our-work/charger-bench.jpg" alt="A Vijeta worker preparing charger wiring by hand at the bench" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[40%_30%]" />
         </div>
         <div className="flex flex-col items-start justify-center px-5 py-12 sm:px-10 lg:px-16">
