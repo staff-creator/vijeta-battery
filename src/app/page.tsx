@@ -4,7 +4,9 @@ import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
 import { FactoryReel } from "@/components/home/FactoryReel";
 import { HeroFootage } from "@/components/home/HeroFootage";
+import { Cutout } from "@/components/page/kit";
 import { PhoneIcon } from "@/components/ui/Icons";
+import { homeFamilies } from "@/lib/homeProducts";
 import { site } from "@/lib/site";
 import sanCell from "../../public/finder/san-cell.webp";
 
@@ -55,6 +57,39 @@ const jsonLd = {
     },
   ],
 };
+
+const [batteries, inverters] = homeFamilies.map((family) =>
+  family.models.map((model) => ({
+    name: family.slug === "inverter-batteries" ? `${model.name} battery` : `${model.name} inverter`,
+    line: model.summary,
+    // The 880 VA reads better from the front at this size.
+    photo: model.id === "880va" ? family.hero : model.photo,
+    href: `/products/${family.slug}#${model.id}`,
+  })),
+);
+
+const products = [
+  ...batteries,
+  {
+    name: "Vehicle batteries",
+    line: "Cars, tractors, rickshaws and trucks",
+    photo: { src: "/finder/car-suv.webp", alt: "A car, one of the vehicles Vijeta makes batteries for" },
+    href: "/products#vehicles",
+  },
+  ...inverters,
+  {
+    name: "SAN 100 cell",
+    line: "2 V, for industry and solar",
+    photo: { src: "/products/san-100-front.webp", alt: "Vijeta SAN 100 cell in its clear container" },
+    href: "/products/tbs-san-cell",
+  },
+  {
+    name: "Battery charger",
+    line: "30 V, 10 A, for 15-cell banks",
+    photo: { src: "/products/charger-front.webp", alt: "Front panel of the Vijeta 30 V, 10 A charger" },
+    href: "/chargers",
+  },
+];
 
 const buyers = [
   { name: "NTPC", file: "ntpc", width: 480, height: 251, size: "h-14 sm:h-[4.5rem]" },
@@ -114,7 +149,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section-y overflow-hidden bg-mist">
+        <section id="products" className="section-y bg-mist">
+          <div className="container-x">
+            <h2 className={h2}>Our products</h2>
+            <ul className="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-6 lg:mt-10 lg:grid-cols-4 lg:gap-y-10">
+              {products.map((product) => (
+                <li key={product.name}>
+                  <Link href={product.href} className="block hover:text-royal">
+                    <span className="block rounded-[12px] bg-white p-4 sm:p-6">
+                      <Cutout src={product.photo.src} alt={product.photo.alt} sizes="(max-width: 1024px) 45vw, 300px" className="h-32 sm:h-48" />
+                    </span>
+                    <span className="mt-3 block font-display text-[1.25rem] font-bold leading-tight sm:text-[1.5rem]">{product.name}</span>
+                    <span className="mt-1 block text-[1rem] leading-snug text-ink/75 sm:text-[1.0625rem]">{product.line}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/products" className={`${textLink} mt-6 text-royal`}>
+              See all products
+            </Link>
+          </div>
+        </section>
+
+        <section className="section-y overflow-hidden bg-white">
           <div className="container-x">
             <h2 className={`${h2} max-w-[14ch]`}>See it being made</h2>
             <p className="mt-4 max-w-[36rem] text-[1.0625rem] leading-relaxed text-ink/75">
