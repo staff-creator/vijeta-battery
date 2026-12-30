@@ -6,18 +6,28 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { homePowerGroups } from "@/lib/homePower";
+import { homeFamilies } from "@/lib/homeProducts";
 import { site } from "@/lib/site";
 
-const powerMenus = homePowerGroups.map((group) => ({
-  label: group.name,
-  href: `/products/${group.slug}`,
-  items: group.series.map((series) => ({
-    label: series.navLabel,
-    href: `/products/${series.slug}`,
-    meta: series.range,
+const powerMenus = [
+  ...homeFamilies.map((family) => ({
+    label: family.name,
+    href: `/products/${family.slug}`,
+    items: family.models.map((model) => ({
+      label: model.name,
+      href: `/products/${family.slug}#${model.id}`,
+      meta: model.summary,
+    })),
   })),
-}));
+  {
+    label: "Industrial cells",
+    href: "/products#industry",
+    items: [
+      { label: "SAN 100", href: "/products/tbs-san-cell", meta: "100 Ah and up" },
+      { label: "SAN 200", href: "/products/san-200", meta: "200 Ah" },
+    ],
+  },
+];
 
 const mobileLinks = [
   { label: "Home", href: "/" },
@@ -352,7 +362,7 @@ export function Nav() {
                           type="button"
                           onClick={() => setExpanded(isOpen ? null : menu.href)}
                           aria-expanded={isOpen}
-                          aria-label={`${isOpen ? "Collapse" : "Expand"} ${menu.label} series`}
+                          aria-label={`${isOpen ? "Collapse" : "Expand"} ${menu.label}`}
                           className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-white transition-colors hover:border-white/60"
                         >
                           <Chevron className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />

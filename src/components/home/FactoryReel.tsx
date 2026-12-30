@@ -74,37 +74,82 @@ function ClipCard({ clip }: { clip: Item & { src: string } }) {
 export function FactoryReel() {
   const reel = useRef<HTMLUListElement>(null);
 
-  // Moves on by itself while it's on screen, until someone takes over.
+  // Already gliding before the section scrolls into view; it turns round at each
+  // end and hands over for good once someone touches or drags it.
   useEffect(() => {
     const el = reel.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let visible = false;
-    let hovered = false;
-    const next = () => {
-      if (!visible || hovered) return;
-      const card = el.children[1] as HTMLElement;
-      const step = card.offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    const speed = 55; // px per second
+    let frame = 0;
+    let last = 0;
+    let position = 0;
+    let direction = 1;
+    let paused = false;
+
+    const glide = (now: number) => {
+      const elapsed = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (!paused) {
+        const end = el.scrollWidth - el.clientWidth;
+        position += direction * speed * elapsed;
+        if (position >= end) direction = -1;
+        if (position <= 0) direction = 1;
+        position = Math.max(0, Math.min(end, position));
+        el.scrollLeft = position;
+      }
+      frame = requestAnimationFrame(glide);
     };
-    const timer = window.setInterval(next, 3200);
-    const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.5 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(frame);
+        if (!entry.isIntersecting) return;
+        position = el.scrollLeft;
+        last = performance.now();
+        frame = requestAnimationFrame(glide);
+      },
+      { rootMargin: "400px 0px" },
+    );
+
+    // Only a mouse that really moves pauses it, not one the page scrolls under.
+    const hover = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && (event.movementX || event.movementY)) paused = true;
+    };
+    const leave = () => {
+      position = el.scrollLeft;
+      paused = false;
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      el.style.removeProperty("scroll-snap-type");
+    };
+    const sideways = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stop();
+    };
+    // A tap or a sideways swipe takes over; swiping past it down the page doesn't.
+    let startX = 0;
+    const touch = (event: TouchEvent) => (startX = event.touches[0].clientX);
+    const swipe = (event: TouchEvent) => {
+      if (Math.abs(event.touches[0].clientX - startX) > 12) stop();
+    };
+    const takeover = ["click", "mousedown", "focusin", "keydown"];
+
+    el.style.scrollSnapType = "none";
     observer.observe(el);
-    const over = () => (hovered = true);
-    const out = () => (hovered = false);
-    const stop = () => window.clearInterval(timer);
-    const sideways = (event: WheelEvent) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && stop();
-    el.addEventListener("mouseenter", over);
-    el.addEventListener("mouseleave", out);
+    el.addEventListener("pointermove", hover);
+    el.addEventListener("pointerleave", leave);
     el.addEventListener("wheel", sideways, { passive: true });
-    for (const type of ["touchstart", "mousedown", "focusin", "keydown"]) el.addEventListener(type, stop, { passive: true });
+    el.addEventListener("touchstart", touch, { passive: true });
+    el.addEventListener("touchmove", swipe, { passive: true });
+    takeover.forEach((type) => el.addEventListener(type, stop));
     return () => {
       stop();
-      observer.disconnect();
-      el.removeEventListener("mouseenter", over);
-      el.removeEventListener("mouseleave", out);
+      el.removeEventListener("pointermove", hover);
+      el.removeEventListener("pointerleave", leave);
       el.removeEventListener("wheel", sideways);
-      for (const type of ["touchstart", "mousedown", "focusin", "keydown"]) el.removeEventListener(type, stop);
+      el.removeEventListener("touchstart", touch);
+      el.removeEventListener("touchmove", swipe);
+      takeover.forEach((type) => el.removeEventListener(type, stop));
     };
   }, []);
 

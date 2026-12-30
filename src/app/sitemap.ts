@@ -1,24 +1,15 @@
 import type { MetadataRoute } from "next";
-import { homePowerGroups, homePowerSeries } from "@/lib/homePower";
+import { homeFamilies } from "@/lib/homeProducts";
+import { industrialProducts } from "@/lib/industrialProducts";
 
 const base = "https://vijetabatteries.com";
 const lastModified = new Date("2026-11-18");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const homePowerPages: MetadataRoute.Sitemap = [
-    ...homePowerGroups.map((group) => ({
-      url: `${base}/products/${group.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    })),
-    ...homePowerSeries.map((series) => ({
-      url: `${base}/products/${series.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    })),
-  ];
+  const productPages: MetadataRoute.Sitemap = [
+    ...[...homeFamilies, ...industrialProducts].map((item) => `${base}/products/${item.slug}`),
+    `${base}/chargers`,
+  ].map((url) => ({ url, lastModified, changeFrequency: "monthly" as const, priority: 0.8 }));
 
   return [
     { url: base, lastModified, changeFrequency: "monthly", priority: 1 },
@@ -29,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...homePowerPages,
+    ...productPages,
     { url: `${base}/technology`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${base}/warranty`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${base}/dealership`, lastModified, changeFrequency: "monthly", priority: 0.8 },

@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The old inverter and battery series were never Vijeta's own range.
+  async redirects() {
+    const to = (slugs: string[], destination: string) =>
+      slugs.map((slug) => ({ source: `/products/${slug}`, destination, permanent: false }));
+    return [
+      ...to(["sino", "electro", "omega", "sigma", "sinospark", "wattrix", "sine-wave-home-ups", "square-wave-home-ups"], "/products/home-inverters"),
+      ...to(["regular", "smart", "citimax"], "/products/inverter-batteries"),
+      ...to(["lithtec-combo", "lithtec-combo-series", "lithium-battery"], "/products"),
+    ];
+  },
   // Ensure proper MIME types and caching for video files on Vercel
   async headers() {
     return [

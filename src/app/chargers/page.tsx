@@ -1,34 +1,24 @@
 import Image from "next/image";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
+import { Band, PageHero, SpecTable, body, gold, h2, h3 } from "@/components/page/kit";
 import { chargerProducts } from "@/lib/our-work-media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Charging solutions — for business",
+  title: "Battery chargers",
   description:
-    "Vijeta battery chargers, built on our factory floor. Explore the control electronics, power stage, cabinets and bench assembly behind every unit — and talk to us about bulk supply.",
+    "Vijeta 30 V, 10 A float cum boost battery chargers for 15-cell lead acid banks, built on our own factory floor in Indore.",
   path: "/chargers",
 });
 
-/** Application types drawn from the battery ranges Vijeta already builds for. */
-const chargingTypes = [
-  {
-    label: "Workshop & counter",
-    detail: "Day-to-day top-ups for batteries on the bench or at the dealer counter.",
-  },
-  {
-    label: "Two-wheelers & rickshaws",
-    detail: "Compact cabinets for the small battery sets that run the daily route.",
-  },
-  {
-    label: "Cars & SUVs",
-    detail: "Chargers matched to the automotive battery range we build in-house.",
-  },
-  {
-    label: "Trucks & industry",
-    detail: "Larger transformer-based units for commercial and industrial battery banks.",
-  },
+const specs = [
+  ["Battery bank", "Lead acid, 15 cells (about 30 V)"],
+  ["Boost charging", "10 A"],
+  ["DC load while charging", "Up to 6 A, continuous"],
+  ["Modes", "Float cum boost, switches by itself"],
+  ["Mains input", "230 V AC, 50 Hz (works from 170 to 270 V)"],
+  ["Cabinet sizes", "410 x 450 x 310 mm or 400 x 555 x 310 mm"],
+  ["Weight", "22 kg"],
 ];
 
 const askHref = whatsappLink("Hi VIJETA, I need a battery charger for ");
@@ -41,7 +31,7 @@ export default function ChargersPage() {
         path="/chargers"
         parent={{ label: "All products", href: "/products" }}
         title="Chargers, wired by hand"
-        intro="Built on the same floor as our batteries, for dealers, fleets and industrial sites."
+        intro="30 V, 10 A float cum boost chargers for 15-cell lead acid banks, built on the same floor as our batteries."
         image="/our-work/charger-bench.jpg"
         alt="A Vijeta worker preparing charger wiring by hand at the bench"
         focus="40% 30%"
@@ -52,16 +42,17 @@ export default function ChargersPage() {
       </PageHero>
 
       <section className="section-y bg-white">
-        <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <h2 className={`${h2} max-w-[11ch]`}>What do you need to charge?</h2>
-          <dl>
-            {chargingTypes.map((type) => (
-              <div key={type.label} className="border-t border-ink/20 py-5 first:border-0 first:pt-0 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-8">
-                <dt className={h3}>{type.label}</dt>
-                <dd className={`mt-1.5 sm:mt-0 ${body}`}>{type.detail}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="container-x grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <h2 className={`${h2} max-w-[11ch]`}>30&nbsp;V, 10&nbsp;A charger</h2>
+            <p className={`mt-5 max-w-[30rem] ${body}`}>
+              It moves between boost and float on its own, and can run a DC load while the bank charges.
+            </p>
+            <p className="mt-5 max-w-[30rem] rounded-[12px] bg-mist p-5 text-[1.0625rem] leading-relaxed">
+              Only for 15-cell lead acid banks. Don&rsquo;t use it on 12 V, 24 V or lithium batteries. Need another voltage? Ask us.
+            </p>
+          </div>
+          <SpecTable headers={["", "30 V, 10 A"]} rows={specs} caption="30 V, 10 A charger specifications" />
         </div>
       </section>
 
@@ -84,7 +75,7 @@ export default function ChargersPage() {
         </div>
       </section>
 
-      <Band title="Buying in bulk?" copy="We'll match the charger to your battery range and talk through supply." label="Talk to our team" href="/contact" />
+      <Band title="Buying in bulk?" copy="Tell us the bank you need to charge and how many units. We'll come back with a price." label="Talk to our team" href="/contact" />
     </main>
   );
 }

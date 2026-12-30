@@ -52,7 +52,6 @@ const SYNONYMS: Record<string, string> = {
   gaadi: "gaadi",
   vahan: "gaadi",
   invertor: "inverter",
-  litec: "lithtec",
   platnum: "plante",
 };
 
@@ -115,7 +114,7 @@ function directRoute(tokenSet: Set<string>, padded: string): KnowledgeEntry | un
   }
 
   const fitment = /\b(swift|dzire|baleno|alto|i10|vento|kaunsi|kaunsa|which battery|my car|meri car|meri gaadi|car me|gaadi me)\b/.test(padded);
-  if (fitment && !tokenSet.has("inverter") && !tokenSet.has("lithtec") && !tokenSet.has("bike")) {
+  if (fitment && !tokenSet.has("inverter") && !tokenSet.has("bike")) {
     return byId("car-fitment");
   }
 

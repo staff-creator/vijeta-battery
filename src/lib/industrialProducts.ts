@@ -23,11 +23,6 @@ export type IndustrialProduct = {
   atAGlance?: { label: string; value: string }[];
   materials?: { title: string; copy: string }[];
   quality?: string[];
-  compare?: {
-    title: string;
-    columns: [string, string];
-    rows: [string, string, string][];
-  };
 };
 
 export const industrialProducts: IndustrialProduct[] = [
@@ -47,7 +42,8 @@ export const industrialProducts: IndustrialProduct[] = [
       { label: "Container", value: "Transparent SAN" },
       { label: "Capacity", value: "OPzS 100 – OPzS 1000 Ah" },
       { label: "Duty", value: "Standby float + cyclic" },
-      { label: "Standard", value: "IS 1651:2013" },
+      { label: "Standard", value: "IS 1651:2019" },
+      { label: "Warranty", value: "24 months" },
     ],
     materials: [
       {
@@ -75,12 +71,11 @@ export const industrialProducts: IndustrialProduct[] = [
       "Low self-discharge and rapid recharge",
       "High Ampere-hour and Watt-hour efficiencies",
       "Withstands high ambient temperatures",
-      "Conforms to IS 1651:2013",
+      "Conforms to IS 1651:2019",
     ],
     details: [
-      "The cells use tubular positive plates cast on high-pressure HADI machines to resist corrosion and deliver long service life. Transparent SAN containers make electrolyte level, plate condition and separators easy to inspect visually.",
       "Low self-discharge, rapid recharge and high Ampere-hour and Watt-hour efficiencies make these cells suitable for both standby float and frequent charge/discharge duties.",
-      "The design withstands high ambient temperatures and conforms to IS 1651:2013.",
+      "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
     applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
     features: [
@@ -89,7 +84,7 @@ export const industrialProducts: IndustrialProduct[] = [
       "High tensile, acid-resistant polyester gauntlets",
       "High porosity envelope separators",
       "Electrolyte level indicator and micro porous ceramic vent plug",
-      "Low maintenance with conforming IS 1651:2013 performance",
+      "Low maintenance with conforming IS 1651:2019 performance",
     ],
     table: {
       headers: [
@@ -165,9 +160,8 @@ export const industrialProducts: IndustrialProduct[] = [
       "Conforms to IS 1651:2013",
     ],
     details: [
-      "SAN 200 uses tubular positive plates cast on high-pressure HADI machines to resist corrosion and deliver long service life. The transparent SAN container makes electrolyte level, plate condition and separators easy to inspect visually.",
       "Rated at 200 Ah on the 10-hour rate to 1.80 V per cell, it is built for standby float and frequent charge/discharge duty, with low self-discharge and rapid recharge.",
-      "The design withstands high ambient temperatures and conforms to IS 1651:2013.",
+      "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
     applications: ["Power Plants", "Substations", "UPS Systems", "Process Industries", "C & I", "Solar", "Railway Signalling", "Telecommunication"],
     features: [
@@ -178,20 +172,6 @@ export const industrialProducts: IndustrialProduct[] = [
       "Electrolyte level indicator and micro porous ceramic vent plug",
       "Low maintenance with conforming IS 1651:2013 performance",
     ],
-    compare: {
-      title: "SAN 100 or SAN 200?",
-      columns: ["SAN 100", "SAN 200"],
-      rows: [
-        ["Rated capacity (C10)", "100 Ah", "200 Ah"],
-        ["Cell designation", "2 TBS 100", "4 TBS 200"],
-        ["Starting charge current", "12 A", "24 A"],
-        ["Finishing charge current", "6 A", "12 A"],
-        ["Dry weight", "9 kg", "13.2 kg"],
-        ["Filled weight", "13.7 kg", "17 kg"],
-        ["Container", "Transparent SAN", "Transparent SAN"],
-        ["Duty", "Standby float + cyclic", "Standby float + cyclic"],
-      ],
-    },
     table: {
       headers: [
         "Type / Designation",

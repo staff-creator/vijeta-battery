@@ -321,7 +321,7 @@ export const aboutIntro = {
   titleAccent: "We have been building it since 1988.",
   paragraphs: [
     "VIJETA began in a small Madhya Pradesh workshop, making accumulators and torches for dealers who could return anything that failed. That return counter set the rule the company still runs on: a product must deliver exactly what its label says, for as long as it says.",
-    "The range has since grown into lead-acid batteries for homes, cars, tractors, trucks, telecom sites and industry, with lithium systems alongside and government tenders served direct from the plant. Casting, pasting, assembly, formation and testing still happen under one roof at Vijeta Accumulators and New Technologies — and every unit is load-tested before dispatch.",
+    "The range has since grown into lead-acid batteries for homes, cars, tractors, trucks, telecom sites and industry, with chargers alongside and government tenders served direct from the plant. Casting, pasting, assembly, formation and testing still happen under one roof at Vijeta Accumulators and New Technologies — and every unit is load-tested before dispatch.",
   ],
   closing: "Different products. Same rule since 1988.",
   facts: [

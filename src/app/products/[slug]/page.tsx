@@ -2,31 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { whatsappLink } from "@/components/home/whatsapp";
 import { Band, Facts, PageHero, Points, SpecTable, body, gold, h2, h3 } from "@/components/page/kit";
-import { HomePowerSeriesDetail } from "@/components/site/HomePowerSeriesDetail";
 import { industrialProducts } from "@/lib/industrialProducts";
-import { getGroupForSeries, getHomePowerSeries, homePowerSeries } from "@/lib/homePower";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [
-    ...industrialProducts.map((product) => ({ slug: product.slug })),
-    ...homePowerSeries.map((series) => ({ slug: series.slug })),
-  ];
+  return industrialProducts.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-
-  const series = getHomePowerSeries(slug);
-  if (series) {
-    const group = getGroupForSeries(slug);
-    return {
-      title: `${series.name} · ${group?.name ?? "Home Power"}`,
-      description: series.intro,
-      alternates: { canonical: `/products/${slug}` },
-    };
-  }
 
   const product = industrialProducts.find((item) => item.slug === slug);
   if (!product) return {};
@@ -35,13 +20,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-
-  const series = getHomePowerSeries(slug);
-  if (series) {
-    const group = getGroupForSeries(slug);
-    if (!group) notFound();
-    return <HomePowerSeriesDetail series={series} group={group} />;
-  }
 
   const product = industrialProducts.find((item) => item.slug === slug);
   if (!product) notFound();
@@ -103,18 +81,6 @@ export default async function ProductDetailPage({ params }: Props) {
                 caption={`${product.name} specifications`}
               />
             )}
-          </div>
-        </section>
-      )}
-
-      {product.compare && (
-        <section className="section-y bg-white">
-          <div className="container-x">
-            <h2 className={h2}>{product.compare.title}</h2>
-            <p className={`mt-4 max-w-[36rem] ${body}`}>
-              Same clear tubular cell. SAN 200 holds twice the charge, for longer backup or a heavier load.
-            </p>
-            <SpecTable headers={["", ...product.compare.columns]} rows={product.compare.rows} caption={product.compare.title} />
           </div>
         </section>
       )}

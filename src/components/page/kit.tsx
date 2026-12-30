@@ -206,7 +206,7 @@ export function SpecTable({ headers, rows, caption }: { headers: readonly string
               <th
                 key={header}
                 scope="col"
-                className={`px-4 py-3.5 align-bottom font-semibold leading-tight ${index === 0 ? "sticky left-0 z-10 min-w-[8.5rem] bg-royal" : headers.length > 4 ? "min-w-[9rem]" : ""}`}
+                className={`px-4 py-3.5 align-bottom font-semibold leading-tight ${index === 0 ? "sticky left-0 z-10 min-w-[8.5rem] bg-royal" : headers.length > 3 ? "min-w-[9rem]" : ""}`}
               >
                 {header}
               </th>

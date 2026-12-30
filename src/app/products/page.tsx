@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { whatsappLink } from "@/components/home/whatsapp";
 import { Band, PageHero, SeriesPlates, body, gold, h2, h3, textLink } from "@/components/page/kit";
-import { getGroupHref, homePowerGroups } from "@/lib/homePower";
+import { homeFamilies } from "@/lib/homeProducts";
 import { industrialProducts } from "@/lib/industrialProducts";
 import { pageMetadata } from "@/lib/seo";
 import { categories, site } from "@/lib/site";
@@ -21,10 +21,7 @@ const vehicles = [
   { title: "Commercial & HCV", image: "/finder/commercial.webp" },
 ].map((item) => ({ ...item, copy: categories.find((category) => category.title === item.title)?.copy ?? "" }));
 
-const homePhotos: Record<string, string> = {
-  "home-inverters": "/home-inverter.jpg",
-  "inverter-batteries": "/inverter-battery.jpg",
-};
+const homeBattery = homeFamilies[0].photos[0];
 
 // Kept off this page at the client's request; their own pages stay live.
 const hidden = new Set(["ndp-tubular", "plante-range"]);
@@ -37,7 +34,7 @@ export default function ProductsPage() {
       <PageHero
         crumb="Products"
         path="/products"
-        title="Everything we make"
+        title="Our products"
         intro="Batteries for vehicles, homes and industry, plus the inverters and chargers that go with them."
         image="/inverter-battery.jpg"
         alt="A finished Vijeta inverter battery outside the factory"
@@ -77,6 +74,22 @@ export default function ProductsPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 rounded-[12px] bg-mist p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-12">
+            <div>
+              <h3 className={h3}>Driving an e-rickshaw?</h3>
+              <p className={`mt-2 max-w-[42rem] ${body}`}>
+                We also supply 12 V, 100 Ah e-rickshaw batteries, 410 x 175 x 270 mm. Four in series make a 48 V set.
+              </p>
+            </div>
+            <a
+              href={whatsappLink("Hi VIJETA, I need 12 V 100 Ah e-rickshaw batteries. Which brands do you have, and what is the price for ")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${textLink} mt-2 shrink-0 text-royal`}
+            >
+              Ask for brand and price
+            </a>
+          </div>
         </div>
       </section>
 
@@ -93,28 +106,40 @@ export default function ProductsPage() {
       <section id="home" className="section-y bg-white">
         <div className="container-x">
           <h2 className={h2}>For homes</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-10 lg:mt-12 lg:grid-cols-2">
-            {homePowerGroups.map((group) => {
-              const photo = homePhotos[group.slug];
-              return (
-                <Link
-                  key={group.slug}
-                  href={getGroupHref(group)}
-                  className={photo ? "block" : "block rounded-[12px] bg-royal p-6 text-white sm:p-10 lg:col-span-2"}
-                >
-                  {photo && (
-                    <span className="relative mb-4 block aspect-[4/3] overflow-hidden rounded-[12px] bg-ink/10">
-                      <Image src={photo} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_60%]" />
-                    </span>
-                  )}
-                  <span className={`block ${h3}`}>{group.name}</span>
-                  <span className={`mt-1.5 block max-w-[36rem] text-[1.0625rem] leading-relaxed ${photo ? "text-ink/75" : "text-white/90"}`}>
-                    {group.intro}
-                  </span>
-                  <span className={`${textLink} mt-1 ${photo ? "text-royal" : ""}`}>See {group.series.length} models</span>
-                </Link>
-              );
-            })}
+          <div className="mt-8 grid gap-x-16 gap-y-8 lg:mt-12 lg:grid-cols-2 lg:items-center">
+            <Link href="/products/inverter-batteries" className="block rounded-[12px] bg-mist p-6 sm:p-10">
+              <Image
+                src={homeBattery.src}
+                alt={homeBattery.alt}
+                width={homeBattery.width}
+                height={homeBattery.height}
+                sizes="(max-width: 1024px) 90vw, 45vw"
+                className="mx-auto h-auto w-full max-w-[30rem] mix-blend-multiply"
+              />
+            </Link>
+            <div className="grid gap-10">
+              {homeFamilies.map((family) => (
+                <div key={family.slug}>
+                  <h3 className={h3}>{family.name}</h3>
+                  <ul className="mt-3">
+                    {family.models.map((model) => (
+                      <li key={model.id} className="border-t border-ink/15">
+                        <Link
+                          href={`/products/${family.slug}#${model.id}`}
+                          className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 py-3 text-[1.0625rem] hover:text-royal"
+                        >
+                          <span className="font-semibold">{model.name}</span>
+                          <span className="text-ink/75">{model.summary}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={`/products/${family.slug}`} className={`${textLink} text-royal`}>
+                    Compare {family.name.toLowerCase()}
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -149,7 +174,7 @@ export default function ProductsPage() {
             <li className="border-t border-ink/20">
               <Link href="/chargers" className="grid gap-1 py-6 hover:text-royal lg:grid-cols-[22rem_1fr] lg:gap-10">
                 <span className={h3}>Chargers</span>
-                <span className={body}>Wired by hand on our floor for dealers, fleets and industrial sites.</span>
+                <span className={body}>30 V, 10 A float cum boost chargers for 15-cell lead acid banks, wired by hand on our floor.</span>
               </Link>
             </li>
           </ul>
