@@ -47,7 +47,7 @@ type Kind = keyof typeof moves;
 const targets: [Kind, string][] = [
   ["band", "main [data-band]"],
   ["title", "main h2"],
-  ["item", "main ol > li, main ul:not([data-own-motion]) > li, main dl > div, main article"],
+  ["item", "main ol:not([data-own-motion]) > li, main ul:not([data-own-motion]) > li, main dl > div, main article"],
 ];
 
 /**

@@ -10,14 +10,14 @@ type Props = {
 /** The VIJETA brand mark (winged horse over the battery wordmark). `light` = white version for dark backgrounds. */
 export function Logo({ light = false, compact = false, className = "" }: Props) {
   return (
-    <Link href="/" aria-label="VIJETA Batteries — home" className={`inline-flex items-center ${className}`}>
+    <Link href="/" aria-label="VIJETA Batteries, home" className={`inline-flex items-center ${className}`}>
       <Image
         src={light ? "/brand/vijeta-logo-white.png" : "/brand/vijeta-logo.png"}
         alt="VIJETA"
         width={640}
         height={316}
         priority
-        className={`w-auto ${compact ? "h-11" : "h-14"}`}
+        className={`w-auto ${compact ? "h-[3.25rem] xl:h-[4.5rem]" : "h-16"}`}
       />
     </Link>
   );

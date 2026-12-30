@@ -8,29 +8,29 @@ type Item = { src?: string; poster: string; caption: string; focus: string; alt?
 
 /** Nothing here appears elsewhere on the home page. */
 const items: Item[] = [
-  { src: "/home/factory.mp4", poster: "/home/factory.jpg", caption: "Cells put together by hand", focus: "68% 50%" },
-  { src: "/home/checking.mp4", poster: "/home/checking.jpg", caption: "Plates and separators going in", focus: "50% 50%" },
+  { src: "/home/factory.mp4", poster: "/home/factory.jpg", caption: "Every cell gets built on this floor", focus: "68% 50%" },
+  { src: "/home/checking.mp4", poster: "/home/checking.jpg", caption: "The plates go in", focus: "50% 50%" },
   {
     poster: "/our-work/machinery-sealmach.jpg",
-    caption: "The press that seals the case",
+    caption: "Our sealing press",
     focus: "50% 45%",
     alt: "Battery sealing press on the Vijeta factory floor",
   },
   {
     poster: "/our-work/charger-bench.jpg",
-    caption: "Charger wiring, done by hand",
+    caption: "Wiring a charger",
     focus: "50% 40%",
     alt: "A Vijeta worker preparing charger wiring at the bench",
   },
   {
     poster: "/our-work/charger-power.jpg",
-    caption: "Inside a finished charger",
+    caption: "A charger with the cover off",
     focus: "55% 50%",
     alt: "Transformer and wiring inside a Vijeta charger",
   },
   {
     poster: "/dispatch-packaging.jpg",
-    caption: "Packed and ready to go",
+    caption: "Boxed for the truck",
     focus: "50% 50%",
     alt: "Stacked cartons ready for dispatch",
   },
@@ -51,7 +51,7 @@ function PhotoCard({ item }: { item: Item }) {
           style={{ objectPosition: item.focus }}
         />
       </div>
-      <p className="mt-3 text-[1.0625rem] font-semibold">{item.caption}</p>
+      <p className="mt-3 text-center text-[1.125rem] font-semibold">{item.caption}</p>
     </li>
   );
 }
@@ -67,7 +67,7 @@ function ClipCard({ clip }: { clip: Item & { src: string } }) {
         sizes="(max-width: 640px) 140vw, 660px"
         className="relative aspect-[4/5] rounded-[12px]"
       />
-      <p className="mt-3 text-[1.0625rem] font-semibold">{clip.caption}</p>
+      <p className="mt-3 text-center text-[1.125rem] font-semibold">{clip.caption}</p>
     </li>
   );
 }

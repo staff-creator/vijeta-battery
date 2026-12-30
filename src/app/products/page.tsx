@@ -157,7 +157,7 @@ export default function ProductsPage() {
             ))}
             <Link href="/chargers" className="col-span-2 block lg:col-span-1">
               <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px] bg-white lg:aspect-[3/4]">
-                <Image src="/products/charger-front.webp" alt="Vijeta 30 V, 10 A battery charger" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-contain p-5" />
+                <Image src="/home/range/charger.webp" alt="Vijeta 30 V, 10 A battery charger" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-contain p-5" />
               </span>
               <span className={`mt-4 block ${h3}`}>Charger</span>
               <span className="mt-1 block text-[1.0625rem] leading-snug text-ink/75">30 V, 10 A manual, for 15-cell lead acid banks</span>

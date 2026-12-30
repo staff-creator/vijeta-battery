@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
-import { ArrowUpRight } from "@/components/ui/Icons";
+import { Announcement } from "@/components/site/Announcement";
+import { ChargeCable } from "@/components/site/ChargeScroll";
+import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/Icons";
 import { homeFamilies } from "@/lib/homeProducts";
 import { site } from "@/lib/site";
 
@@ -122,7 +124,7 @@ function ProductsMenu() {
           clear();
           setOpen(false);
         }}
-        className={`relative flex h-full items-center gap-1.5 text-[0.86rem] font-medium transition-colors ${
+        className={`relative flex h-full items-center gap-1.5 text-[1.0625rem] font-semibold transition-colors ${
           active ? "text-royal" : "text-ink/75 hover:text-ink"
         }`}
       >
@@ -130,7 +132,7 @@ function ProductsMenu() {
         <Chevron className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         <span
           aria-hidden="true"
-          className={`absolute inset-x-0 bottom-0 h-[2px] bg-royal transition-opacity ${active || open ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-x-0 bottom-0 h-[3px] bg-royal transition-opacity ${active || open ? "opacity-100" : "opacity-0"}`}
         />
       </Link>
 
@@ -244,62 +246,64 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
-        <div className="hidden h-7 brand-gradient-deep text-white/80 xl:block">
-          <div className="container-x flex h-full items-center justify-between font-grotesk text-[0.7rem] font-medium uppercase tracking-[0.08em]">
-            <span className="normal-case tracking-normal">Factory in Indore. We deliver across India.</span>
-            <span className="flex items-center gap-6">
-              <a href={`mailto:${site.email}`} className="normal-case tracking-normal hover:text-white">
-                {site.email}
-              </a>
-              <a href={`tel:${site.phonePrimary}`} className="hover:text-white">
-                {site.phonePrimaryLabel}
-              </a>
-            </span>
-          </div>
-        </div>
+        <Announcement />
 
         <div className="relative border-b border-line">
-          <div className="container-x flex h-[76px] items-center justify-between gap-6 xl:h-[48px]">
-            <Logo compact className="xl:scale-[0.86] xl:origin-left" />
+          <div className="container-x flex h-[4.5rem] items-center justify-between gap-4 xl:h-[6rem]">
+            <Logo compact />
 
-            <nav aria-label="Primary" className="hidden h-full items-center gap-7 xl:flex">
+            <nav aria-label="Primary" className="hidden h-full items-center gap-[clamp(1rem,1.5vw,1.6rem)] xl:flex">
               <ProductsMenu />
               {primaryLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`relative flex h-full items-center text-[0.86rem] font-medium transition-colors ${
+                  className={`relative flex h-full items-center text-[1.0625rem] font-semibold transition-colors ${
                     isActive(link.href) ? "text-royal" : "text-ink/75 hover:text-ink"
                   }`}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-[2px] bg-royal ${isActive(link.href) ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute inset-x-0 bottom-0 h-[3px] bg-royal ${isActive(link.href) ? "opacity-100" : "opacity-0"}`}
                   />
                 </Link>
               ))}
             </nav>
 
             <div className="flex items-center gap-2.5">
-              <Link href="/contact" className="btn btn-primary hidden h-[36px] px-4 py-0 text-[0.82rem] sm:inline-flex">
+              <div className="hidden text-right leading-tight xl:block">
+                <a href={`tel:${site.phonePrimary}`} className="block font-display text-[1.375rem] font-bold tabular-nums text-ink hover:text-royal">
+                  {site.phonePrimaryLabel.replace("+91 ", "")}
+                </a>
+                <a href={`mailto:${site.email}`} className="block text-[0.875rem] text-ink/75 hover:text-royal">
+                  {site.email}
+                </a>
+              </div>
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 hidden min-h-12 items-center gap-2 rounded-[8px] bg-sun px-5 text-[1.0625rem] font-semibold text-ink sweep sm:inline-flex"
+              >
+                <WhatsAppIcon className="h-6 w-6" />
                 Enquire
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
               <button
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label="Open menu"
-                className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-line transition-colors hover:border-navy xl:hidden"
+                className="flex h-12 w-12 flex-col items-center justify-center gap-[6px] rounded-[8px] border border-line transition-colors hover:border-navy xl:hidden"
               >
-                <span className="h-px w-5 bg-navy" />
-                <span className="h-px w-5 bg-navy" />
+                <span className="h-0.5 w-6 bg-ink" />
+                <span className="h-0.5 w-6 bg-ink" />
               </button>
             </div>
           </div>
+          <ChargeCable />
         </div>
       </header>
 
@@ -316,7 +320,7 @@ export function Nav() {
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
             className="fixed inset-0 z-[70] overflow-y-auto bg-navy text-white"
           >
-            <div className="container-x flex h-[76px] items-center justify-between">
+            <div className="container-x flex h-[5.5rem] items-center justify-between">
               <Logo light />
               <button
                 ref={closeRef}
@@ -449,8 +453,7 @@ export function Nav() {
                       >
                         {link.label}
                       </span>
-                      <span className="eyebrow text-white/35">
-                        0{index + 1}
+                      <span className="sr-only">
                       </span>
                     </Link>
                   </motion.div>
@@ -488,10 +491,10 @@ export function Nav() {
                 transition={{ delay: 0.7, duration: 0.5 }}
                 className="mt-8 flex flex-wrap gap-3"
               >
-                <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-light">
-                  Send an enquiry
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Enquire on WhatsApp
+                </a>
                 <Link href="/dealership" onClick={() => setOpen(false)} className="btn btn-ghost border-white/25 text-white hover:border-white hover:bg-white/5">
                   Become a dealer
                   <ArrowUpRight className="h-4 w-4" />

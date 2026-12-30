@@ -1,0 +1,16 @@
+.strip { display: flex; width: max-content; animation: run 60s linear infinite; }
+.strip[data-reverse="true"] { animation-direction: reverse; }
+.strip:hover { animation-play-state: paused; }
+.set { display: flex; flex: none; }
+.card { display: grid; flex: none; width: 10.5rem; height: 6rem; place-items: center; margin-right: 0.75rem; border-radius: 16px; background: #fff; }
+.logo { width: auto; max-width: 72%; height: auto; max-height: 3.75rem; object-fit: contain; }
+@media (min-width: 1024px) {
+  .card { width: 17rem; height: 9rem; margin-right: 1.25rem; border-radius: 20px; }
+  .logo { max-height: 5.75rem; }
+}
+@keyframes run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .strip { width: auto; animation: none; }
+  .set { flex-wrap: wrap; justify-content: center; gap: 0.75rem 0; }
+  .set[aria-hidden="true"] { display: none; }
+}

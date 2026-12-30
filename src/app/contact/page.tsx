@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <main id="main" className="pt-[76px]">
+    <main id="main" className="pt-[var(--nav-h)]">
       <Contact
         heading="h1"
         title="Talk to the factory"

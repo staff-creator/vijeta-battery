@@ -46,7 +46,7 @@ export default function ChargersPage() {
         intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built on the same floor as our batteries."
         aside={
           <Cutout
-            src="/products/charger-front.webp"
+            src="/home/range/charger.webp"
             alt="Front panel of the Vijeta 30 V, 10 A charger with three meters, two voltage knobs, breakers and indicator lights"
             priority
             sizes="(max-width: 1024px) 90vw, 45vw"

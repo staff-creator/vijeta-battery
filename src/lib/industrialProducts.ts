@@ -35,7 +35,7 @@ export const industrialProducts: IndustrialProduct[] = [
     image: "/products/tbs-san-cell-real.jpg",
     hoverImage: "/products/tbs-san-cell-detail.jpg",
     cutouts: [
-      { src: "/products/san-100-front.webp", alt: "Vijeta SAN 100 cell from the front, with MAX and MIN level marks on its label", caption: "Front" },
+      { src: "/home/range/san-100.webp", alt: "Vijeta SAN 100 cell from the front, with MAX and MIN level marks on its label", caption: "Front" },
       { src: "/products/san-100-angle.webp", alt: "Vijeta SAN 100 cell at an angle, its plates visible through the clear container", caption: "See the plates and the level from outside. MAX and MIN are marked on the label" },
       { src: "/products/san-100-terminals.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
     ],
@@ -126,9 +126,9 @@ export const industrialProducts: IndustrialProduct[] = [
     slug: "san-200",
     name: "SAN 200",
     category: "TBS / OPzS, transparent SAN",
-    image: "/products/san-200.jpg",
+    image: "/products/san-200-detail.jpg",
     hoverImage: "/products/san-200-hover.jpg",
-    detailImage: "/products/san-200-detail.jpg",
+    detailImage: "/products/san-200-hover.jpg",
     intro:
       "A 200 Ah, 2 V tubular cell in a clear SAN container, for standby and cyclic use where the backup has to last longer.",
     note:

@@ -95,7 +95,7 @@ export const products = {
   "880va": homeCard("880va", "inverter-880"),
   "950q": homeCard("950q", "inverter-950q"),
   san100: { name: "SAN 100", line: "2 V, 100 Ah, clear case", href: "/products/tbs-san-cell", photo: range("san-100"), cutout: true },
-  san200: { name: "SAN 200", line: "2 V, 200 Ah, clear case", href: "/products/san-200", photo: "/products/san-200.jpg", cutout: false },
+  san200: { name: "SAN 200", line: "2 V, 200 Ah, clear case", href: "/products/san-200", photo: range("san-200"), cutout: true },
   charger: { name: "Battery charger", line: "30 V, 10 A, manual", href: "/chargers", photo: range("charger"), cutout: true },
 } satisfies Record<string, ChatProduct>;
 

@@ -53,7 +53,7 @@ export default function OurWorkPage() {
         </a>
       </PageHero>
 
-      <div id="floor" className="scroll-mt-[76px] bg-white">
+      <div id="floor" className="scroll-mt-[var(--nav-h)] bg-white">
         {stops.map((stop, index) => (
           <section key={stop.title} className="lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center">
             <Clip

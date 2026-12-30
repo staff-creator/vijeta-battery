@@ -11,27 +11,27 @@
   --color-paper-deep: #f3f4f6;
   --color-ink: #0c1229;
   --color-ink-soft: #16204a;
-  --color-navy: #0b2a6f;
-  --color-navy-deep: #071d4f;
-  --color-sun: #c9a14a;
-  --color-sun-deep: #a8843a;
-  --color-royal: #0b2a6f;
-  --color-royal-deep: #071d4f;
-  --color-volt: #c9a14a;
-  --color-volt-light: #c9a14a;
-  --color-mist: #e8eef9;
+  --color-navy: #0448c0;
+  --color-navy-deep: #03348c;
+  --color-sun: #6cc71c;
+  --color-sun-deep: #3f8f0a;
+  --color-royal: #0448c0;
+  --color-royal-deep: #03348c;
+  --color-volt: #6cc71c;
+  --color-volt-light: #8fdc48;
+  --color-mist: #eef4ff;
   --color-silver: #8a91a1;
-  --color-gold: #0b2a6f;
+  --color-gold: #0448c0;
   /* Logo green (the battery cells in the VIJETA mark) and a deeper tone for surfaces that carry white text. */
   --color-leaf: #56b80a;
   --color-leaf-deep: #3a8a0c;
   /* Section surfaces. Use these instead of raw hex. */
-  --color-tile: #cad7f2;
-  --color-band: #04123a;
-  --color-foot: #030b26;
+  --color-tile: #dce8ff;
+  --color-band: #0a1530;
+  --color-foot: #080d1c;
   --color-line: #dfe4ee;
-  --color-card: #f3f6fc;
-  --color-card-deep: #e8eef9;
+  --color-card: #f4f8ff;
+  --color-card-deep: #eef4ff;
 
   --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
@@ -64,6 +64,10 @@
   --drop-shadow-xl: none;
   --drop-shadow-2xl: none;
 }
+
+/* Height of the fixed header: message bar plus navbar. */
+:root { --nav-h: 6.5rem; }
+@media (min-width: 1280px) { :root { --nav-h: 8.25rem; } }
 
 @layer base {
   * {
@@ -159,11 +163,11 @@
   }
 
   .section-y {
-    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    padding-block: clamp(2.75rem, 5vw, 4.75rem);
   }
 
   section[id] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: var(--nav-h);
   }
 
   /* ---------- Type ---------- */
@@ -525,7 +529,7 @@
     color: var(--color-ink) !important;
   }
 
-  /* On blue surfaces the main action is gold, with dark ink text. */
+  /* On blue surfaces the main action is green, with dark ink text. */
   .btn-light,
   .btn-sun {
     background-color: var(--color-sun);
@@ -737,94 +741,6 @@
   .reveal-scroll.is-visible {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* Home hero: the products stand on plain blue with a soft shadow. Widths are shares of the group. */
-.home-hero {
-  position: relative;
-  overflow: hidden;
-}
-.home-hero__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-}
-.hero-range {
-  position: relative;
-  width: min(100%, 27rem);
-  aspect-ratio: 1.87;
-  margin: 1rem auto 2.5rem;
-}
-.hero-range::before {
-  content: "";
-  position: absolute;
-  inset: auto 3% -2.5% 2%;
-  height: 9%;
-  border-radius: 50%;
-  background: rgb(3 14 48 / 0.55);
-  filter: blur(14px);
-}
-.hero-range img {
-  position: absolute;
-  bottom: 0;
-  height: auto;
-}
-.hero-range__battery {
-  left: 27%;
-  width: 60%;
-}
-.hero-range__charger {
-  left: 0;
-  width: 44%;
-  margin-bottom: 4%;
-}
-.hero-range__san {
-  right: 0;
-  width: 14.5%;
-  margin-bottom: 2%;
-}
-@media (min-width: 1024px) {
-  .home-hero__grid {
-    min-height: min(calc(100svh - 76px), 52rem);
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: 2rem;
-  }
-  .hero-range {
-    justify-self: end;
-    width: min(107%, 104svh);
-    margin: 0 calc(-1 * clamp(0rem, (100vw - 64rem) * 0.1, 2.5rem)) 0 0;
-  }
-}
-.hero-set {
-  animation: hero-set 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
-}
-.hero-range__san {
-  animation-delay: 0.18s;
-}
-.hero-range__battery {
-  animation-delay: 0.38s;
-}
-html.vj-lock .hero-set {
-  animation-play-state: paused;
-}
-@keyframes hero-set {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -3.5rem, 0);
-  }
-  45% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-set {
-    animation: none;
   }
 }
 
@@ -1066,4 +982,18 @@ button:active > .ride img { transform: translateX(7%); }
   .logo-strip { width: auto; flex-wrap: wrap; animation: none; }
   .logo-strip > [aria-hidden="true"] { display: none; }
   .sweep, .ride img { transition: none; }
+}
+
+/* ---------- Message strip above the navbar: three lines take turns ---------- */
+.announce li { opacity: 0; animation: announce 12s infinite; }
+.announce li:nth-child(2) { animation-delay: 4s; }
+.announce li:nth-child(3) { animation-delay: 8s; }
+@keyframes announce {
+  0% { opacity: 0; transform: translateY(70%); }
+  4%, 30% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-70%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce li { animation: none !important; }
+  .announce li:first-child { opacity: 1; }
 }

@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteMotion } from "@/components/site/SiteMotion";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { FloatingActions } from "@/components/site/FloatingActions";
+import { ChargeBattery } from "@/components/site/ChargeScroll";
 import { ChatWidget } from "@/components/site/ChatWidget";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -109,7 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: var(--color-navy, #0b2a6f); color: #fff;
+    background: var(--color-navy, #0448c0); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-barlow), "Arial Narrow", sans-serif;
     transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
@@ -138,7 +139,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1);
   }
   .vj-full .vj-bolt { opacity: 1; transform: scale(1); }
-  .vj-bolt path { fill: var(--color-navy, #0b2a6f); stroke: var(--color-navy, #0b2a6f); }
+  .vj-bolt path { fill: var(--color-navy, #0448c0); stroke: var(--color-navy, #0448c0); }
 
   .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
   .vj-sub {
@@ -167,7 +168,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Rendered as raw HTML so React hydration never re-mounts it mid-animation. */}
         <div
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#0b2a6f" stroke="#0b2a6f" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries made in Indore</p></div>` }}
+          dangerouslySetInnerHTML={{ __html: `<div id="vj-loader" role="status" aria-label="Loading VIJETA Batteries"><div class="vj-batt" aria-hidden="true"><div class="vj-shell"><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-cell"></span><span class="vj-bolt"><svg width="34" height="44" viewBox="0 0 34 44" fill="none"><path d="M20.5 1 3 25.5h11.5L11 43l20-26.5H19L20.5 1Z" fill="#0448c0" stroke="#0448c0" stroke-width="2" stroke-linejoin="round"/></svg></span></div><span class="vj-nub"></span></div><p class="vj-word">VIJETA</p><p class="vj-sub">Batteries made in Indore</p></div>` }}
         />
         <InlineScript html={`
   (function () {
@@ -213,6 +214,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <PhoneBar />
+        <ChargeBattery />
         <FloatingActions />
         <ChatWidget />
         <noscript>

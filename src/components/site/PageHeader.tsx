@@ -29,7 +29,7 @@ export function PageHeader({ eyebrow, index, title, intro, crumb, path, meta = [
   };
 
   return (
-    <section className="relative border-b border-line bg-white pt-[76px]">
+    <section className="relative border-b border-line bg-white pt-[var(--nav-h)]">
       <div className={`container-x ${compact ? "pb-10 pt-8" : "pb-12 pt-10 lg:pb-16 lg:pt-12"}`}>
         <nav
           aria-label="Breadcrumb"

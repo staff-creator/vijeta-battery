@@ -1,0 +1,14 @@
+.list { display: grid; max-width: 58rem; gap: 0.625rem; margin-top: 2rem; }
+.item { border-radius: 14px; background: var(--color-mist); interpolate-size: allow-keywords; transition: background-color 0.25s ease; }
+.item[open] { background: var(--color-tile); }
+.item summary { display: flex; min-height: 4rem; cursor: pointer; list-style: none; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.2; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary span { position: relative; flex: none; width: 1.25rem; height: 1.25rem; }
+.item summary span::before, .item summary span::after { content: ""; position: absolute; top: calc(50% - 1.5px); left: 0; width: 100%; height: 3px; border-radius: 3px; background: var(--color-royal); transition: transform 0.25s ease; }
+.item summary span::after { transform: rotate(90deg); }
+.item[open] summary span::after { transform: none; }
+.item::details-content { height: 0; overflow: clip; transition: height 0.3s ease, content-visibility 0.3s allow-discrete; }
+.item[open]::details-content { height: auto; }
+.item p { padding: 0 3.5rem 1.25rem 1.25rem; font-size: 1.125rem; line-height: 1.45; }
+@media (hover: hover) { .item:hover { background: var(--color-tile); } }
+@media (min-width: 1024px) { .list { margin-top: 2.75rem; } .item summary { padding-inline: 1.75rem; font-size: 1.375rem; } .item p { padding-inline: 1.75rem 5rem; font-size: 1.1875rem; } }

@@ -30,6 +30,8 @@ export type HomeFamily = {
 };
 
 const cutout = (name: string, alt: string, caption?: string): HomePhoto => ({ src: `/products/${name}.webp`, alt, caption, cutout: true });
+/** Straight, front-on cut-outs with a clear background, shared with the home page. */
+const front = (name: string, alt: string): HomePhoto => ({ src: `/home/range/${name}.webp`, alt, cutout: true });
 const full = (name: string, alt: string, caption?: string): HomePhoto => ({ ...cutout(name, alt, caption), cutout: false });
 
 export const homeFamilies: HomeFamily[] = [
@@ -45,9 +47,9 @@ export const homeFamilies: HomeFamily[] = [
     ],
     chooseTitle: "Which one do you need?",
     models: [
-      { id: "150ah", name: "150 Ah tall", summary: "About 3 hours at 300 W", pick: "For a 700 to 1100 VA inverter. It works best with an 880 or 900 VA one.", photo: cutout("battery-150-tall-front", "Vijeta 150 Ah tall tubular battery, front") },
-      { id: "150ah-short", name: "150 Ah short", summary: "Same backup, less height", pick: "The same backup in a lower case, for places where height is limited.", photo: cutout("battery-150-short-main", "Vijeta 150 Ah short tubular battery") },
-      { id: "225ah", name: "225 Ah tall", summary: "About 5 hours at 300 W", pick: "For a 900 to 1500 VA inverter, or longer power cuts. It comes in the same case as the 150 Ah tall.", photo: cutout("battery-150-tall-angle", "Vijeta tall tubular battery at an angle, the case the 225 Ah comes in") },
+      { id: "150ah", name: "150 Ah tall", summary: "About 3 hours at 300 W", pick: "For a 700 to 1100 VA inverter. It works best with an 880 or 900 VA one.", photo: front("tall-150", "Vijeta 150 Ah tall tubular battery, front") },
+      { id: "150ah-short", name: "150 Ah short", summary: "Same backup, less height", pick: "The same backup in a lower case, for places where height is limited.", photo: front("short-150", "Vijeta 150 Ah short tubular battery, front") },
+      { id: "225ah", name: "225 Ah tall", summary: "About 5 hours at 300 W", pick: "For a 900 to 1500 VA inverter, or longer power cuts. It comes in the same case as the 150 Ah tall.", photo: front("tall-225", "Front of the Vijeta tall tubular battery, the case the 225 Ah comes in") },
     ],
     specs: [
       ["Backup at 300 W", "About 3 hours", "About 3 hours", "About 5 hours"],
@@ -75,12 +77,12 @@ export const homeFamilies: HomeFamily[] = [
     slug: "home-inverters",
     name: "Home inverters",
     intro: "Two home UPS inverters that keep lights, fans and small appliances on when the power goes. One can also charge from solar panels.",
-    hero: cutout("inverter-880-front", "Front of the Vijeta 880 VA digital home UPS with its five status lights and on/off switch"),
+    hero: front("inverter-880", "Front of the Vijeta 880 VA digital home UPS with its five status lights and on/off switch"),
     closeUps: [],
     chooseTitle: "Mains only, or solar too?",
     models: [
-      { id: "880va", name: "Vijeta 880 VA", summary: "680 W, one battery", pick: "Runs on one 12 V, 150 Ah tubular battery. That gives about 3 hours at a 300 W load.", photo: cutout("inverter-880-top", "Vijeta 880 VA home UPS seen from above") },
-      { id: "950q", name: "Micromax 950Q", summary: "760 W, solar or mains", pick: "A Microlyte solar home UPS by Micromax Energy, which we also supply. Panels and battery are not included.", photo: cutout("inverter-micromax-950q", "Micromax Microlyte 950Q solar home UPS, grey with an orange border") },
+      { id: "880va", name: "Vijeta 880 VA", summary: "680 W, one battery", pick: "Runs on one 12 V, 150 Ah tubular battery. That gives about 3 hours at a 300 W load.", photo: front("inverter-880", "Front of the Vijeta 880 VA home UPS") },
+      { id: "950q", name: "Micromax 950Q", summary: "760 W, solar or mains", pick: "A Microlyte solar home UPS by Micromax Energy, which we also supply. Panels and battery are not included.", photo: front("inverter-950q", "Micromax Microlyte 950Q solar home UPS, grey with an orange border") },
     ],
     specs: [
       ["Power", "880 VA / 680 W", "950 VA / 760 W"],

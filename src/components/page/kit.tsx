@@ -45,7 +45,7 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
   const media = "relative h-[clamp(13rem,36svh,22rem)] lg:order-2 lg:h-auto";
 
   return (
-    <section className="bg-royal pt-[76px] text-white lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
+    <section className="bg-royal pt-[var(--nav-h)] text-white lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
       {clip && image ? (
         <Clip src={clip} poster={image} label={alt} focus={focus} priority sizes="(max-width: 1024px) 130vw, 80vw" className={media} />
       ) : image ? (
