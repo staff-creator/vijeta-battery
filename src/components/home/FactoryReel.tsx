@@ -6,8 +6,9 @@ import { Clip } from "@/components/page/Clip";
 
 type Item = { src?: string; poster: string; caption: string; focus: string; alt?: string };
 
-/** Different footage from the hero, so nothing on the page plays twice. */
+/** Nothing here appears elsewhere on the home page. */
 const items: Item[] = [
+  { src: "/home/factory.mp4", poster: "/home/factory.jpg", caption: "Cells put together by hand", focus: "68% 50%" },
   { src: "/home/checking.mp4", poster: "/home/checking.jpg", caption: "Plates and separators going in", focus: "50% 50%" },
   {
     poster: "/our-work/machinery-sealmach.jpg",

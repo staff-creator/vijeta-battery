@@ -736,6 +736,94 @@
   }
 }
 
+/* Home hero: the products stand on plain blue with a soft shadow. Widths are shares of the group. */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+}
+.home-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+.hero-range {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1.87;
+  margin: 1rem auto 2.5rem;
+}
+.hero-range::before {
+  content: "";
+  position: absolute;
+  inset: auto 3% -2.5% 2%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgb(3 14 48 / 0.55);
+  filter: blur(14px);
+}
+.hero-range img {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+}
+.hero-range__battery {
+  left: 27%;
+  width: 60%;
+}
+.hero-range__charger {
+  left: 0;
+  width: 44%;
+  margin-bottom: 4%;
+}
+.hero-range__san {
+  right: 0;
+  width: 14.5%;
+  margin-bottom: 2%;
+}
+@media (min-width: 1024px) {
+  .home-hero__grid {
+    min-height: min(calc(100svh - 76px), 52rem);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2rem;
+  }
+  .hero-range {
+    justify-self: end;
+    width: min(107%, 104svh);
+    margin: 0 calc(-1 * clamp(0rem, (100vw - 64rem) * 0.1, 2.5rem)) 0 0;
+  }
+}
+.hero-set {
+  animation: hero-set 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.hero-range__san {
+  animation-delay: 0.18s;
+}
+.hero-range__battery {
+  animation-delay: 0.38s;
+}
+html.vj-lock .hero-set {
+  animation-play-state: paused;
+}
+@keyframes hero-set {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -3.5rem, 0);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-set {
+    animation: none;
+  }
+}
+
 /* Home hero entrance: held while the loader is up, then a short staggered rise. */
 .hero-in {
   animation: hero-in 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
 import { FactoryReel } from "@/components/home/FactoryReel";
-import { HeroFootage } from "@/components/home/HeroFootage";
+import { HeroRange } from "@/components/home/HeroRange";
 import { Cutout } from "@/components/page/kit";
 import { PhoneIcon } from "@/components/ui/Icons";
 import { homeFamilies } from "@/lib/homeProducts";
@@ -114,28 +114,28 @@ export default function Home() {
   return (
     <>
       <main id="main">
-        <section className="flex flex-col bg-royal pt-[76px] text-white sm:relative sm:min-h-[min(100svh,56rem)] sm:justify-end">
-          <div className="relative h-[clamp(15rem,40svh,24rem)] max-sm:[@media(max-height:700px)]:h-[9rem] sm:absolute sm:inset-0 sm:top-[76px] sm:h-auto">
-            <HeroFootage />
-          </div>
-          <div className="relative bg-royal px-5 pb-8 pt-6 sm:w-[min(88vw,42rem)] sm:rounded-tr-[1.5rem] sm:px-[clamp(1.25rem,4vw,3.5rem)] sm:pb-12 sm:pt-10">
-            <h1 className="text-[clamp(2.875rem,6vw,5.25rem)] normal-case leading-[0.92]">
-              Batteries made in Indore since 1988
-            </h1>
-            <p className="mt-4 max-w-[32rem] text-[1.125rem] leading-snug text-white/90 sm:text-[1.25rem]">
-              For cars, tractors, trucks, homes and industry. Every one is load-tested before it leaves this floor.
-            </p>
-            <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-7">
-              <a
-                href="#finder"
-                className="flex min-h-14 items-center justify-center rounded-[8px] bg-sun px-7 text-[1.1875rem] font-semibold text-ink sweep"
-              >
-                Find my battery
-              </a>
-              <Link href="/products" className={`${textLink} min-h-12 justify-center text-[1.0625rem]`}>
-                Browse all batteries
-              </Link>
+        <section className="home-hero bg-royal pt-[76px] text-white">
+          <div className="container-x home-hero__grid">
+            <div className="pt-7 lg:py-12">
+              <h1 className="text-[clamp(2.875rem,5.9vw,5.5rem)] normal-case leading-[0.92]">
+                Batteries <br className="hidden lg:block" />made in Indore since 1988
+              </h1>
+              <p className="mt-4 max-w-[31rem] lg:text-balance text-[1.125rem] leading-snug text-white/90 lg:mt-6 lg:text-[1.375rem]">
+                For cars, tractors, trucks, homes and industry. Every one is <span className="whitespace-nowrap">load-tested</span> before it leaves the factory.
+              </p>
+              <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-7 lg:mt-8">
+                <a
+                  href="#finder"
+                  className="flex min-h-14 items-center justify-center rounded-[8px] bg-sun px-7 text-[1.1875rem] font-semibold text-ink sweep"
+                >
+                  Find my battery
+                </a>
+                <Link href="/products" className={`${textLink} min-h-12 justify-center text-[1.0625rem]`}>
+                  See all products
+                </Link>
+              </div>
             </div>
+            <HeroRange />
           </div>
         </section>
 
