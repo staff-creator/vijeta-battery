@@ -68,7 +68,7 @@ export function LogoWall() {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
             {group.logos.map((logo) => (
               <li key={logo.name}>
-                <span className="grid h-28 place-items-center rounded-[14px] bg-white p-4 lg:h-36 lg:p-6">
+                <span className="grid h-28 place-items-center rounded-[14px] border border-line bg-white p-4 lg:h-36 lg:p-6">
                   <Image src={logo.src} alt="" sizes="200px" className="max-h-16 w-auto max-w-[82%] object-contain lg:max-h-[5.25rem]" />
                 </span>
                 <span className="mt-2 block text-center text-[1rem] leading-tight text-ink/80">{logo.name}</span>

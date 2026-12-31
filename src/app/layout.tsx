@@ -1,4 +1,5 @@
 import { PhoneBar } from "@/components/home/PhoneBar";
+import { theme } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
+      data-theme={theme}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${barlow.variable} ${barlowBody.variable}`}
@@ -110,7 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {
     position: fixed; inset: 0; z-index: 2147483647;
-    background: var(--color-paper, #081a44); color: #fff;
+    background: var(--color-paper, #081a44); color: var(--color-ink, #fff);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-barlow), "Arial Narrow", sans-serif;
     transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .65s;
@@ -121,11 +123,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   .vj-shell {
     position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
     width: 168px; height: 80px; padding: 8px;
-    border: 4px solid #fff; border-radius: 10px;
+    border: 4px solid currentColor; border-radius: 10px;
   }
-  .vj-nub { width: 9px; height: 30px; margin-left: 4px; background: #fff; border-radius: 0 4px 4px 0; }
+  .vj-nub { width: 9px; height: 30px; margin-left: 4px; background: currentColor; border-radius: 0 4px 4px 0; }
   .vj-cell {
-    border-radius: 3px; background: rgba(255,255,255,.14);
+    border-radius: 3px; background: color-mix(in srgb, currentColor 14%, transparent);
     animation: vj-cell .28s ease forwards;
   }
   .vj-cell:nth-child(1) { animation-delay: .25s; }
@@ -133,7 +135,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   .vj-cell:nth-child(3) { animation-delay: .75s; }
   .vj-cell:nth-child(4) { animation-delay: 1s; }
   .vj-cell:nth-child(5) { animation-delay: 1.25s; }
-  .vj-full .vj-cell { animation: none; background: #fff; }
+  .vj-full .vj-cell { animation: none; background: currentColor; }
   .vj-bolt {
     position: absolute; inset: 0; display: grid; place-items: center;
     opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.4, .4, 1);
@@ -144,7 +146,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
   .vj-sub {
     margin-top: 8px; font-size: 16px; font-weight: 600;
-    color: rgba(255,255,255,.7);
+    opacity: .75;
   }
   @media (max-width: 639px) {
     .vj-cell { animation-duration: .16s; }
@@ -154,7 +156,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     .vj-cell:nth-child(4) { animation-delay: .44s; }
     .vj-cell:nth-child(5) { animation-delay: .56s; }
   }
-  @keyframes vj-cell { to { background: #5d9bff; } }
+  @keyframes vj-cell { to { background: var(--color-leaf, #5d9bff); } }
   @media (prefers-reduced-motion: reduce) {
     .vj-cell { animation-duration: .01s; animation-delay: 0s !important; }
     #vj-loader { transition: opacity .2s ease, visibility 0s linear .2s; }

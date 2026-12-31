@@ -39,6 +39,12 @@
   --color-leaf-deep: #5d9bff;
   --color-volt: #5d9bff;
   --color-alert: #ffb0a5;
+  /* Panels and pressable tiles that are blue on dark and pale on light. */
+  --color-hero: #1b4197;
+  --color-soft: #1b4197;
+  --color-charge: #2450b5;
+  --color-field: #3c5ca3;
+  --color-year: #2f58a8;
 
   --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-barlow-body), ui-sans-serif, system-ui, sans-serif;
@@ -82,9 +88,86 @@
   }
 
   html {
-    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+  }
+
+  /* Two sets of colours. The whole site wears one (see lib/theme.ts), and any
+     part can wear the other: the header is always light so the black logo shows,
+     photo strips are always dark so white type reads. */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    color: var(--color-ink);
+    --color-foot: #050f29;
+    --color-paper: #081a44;
+    --color-band: #0b2154;
+    --color-mist: #102a63;
+    --color-tile: #102a63;
+    --color-card: #102a63;
+    --color-card-deep: #102a63;
+    --color-paper-deep: #102a63;
+    --color-lift: #17377d;
+    --color-fill: #1b4197;
+    --color-fill-deep: #2450b5;
+    --color-line: #23407f;
+    --color-ink: #ffffff;
+    --color-ink-soft: #dbe6ff;
+    --color-silver: #b4c4e6;
+    --color-sun: #ffffff;
+    --color-sun-deep: #b9d2ff;
+    --color-night: #081a44;
+    --color-royal: #a9c8ff;
+    --color-royal-deep: #cfe0ff;
+    --color-navy: #a9c8ff;
+    --color-navy-deep: #cfe0ff;
+    --color-gold: #a9c8ff;
+    --color-volt-light: #b9d2ff;
+    --color-leaf: #5d9bff;
+    --color-leaf-deep: #5d9bff;
+    --color-volt: #5d9bff;
+    --color-alert: #ffb0a5;
+    --color-hero: #1b4197;
+    --color-soft: #1b4197;
+    --color-charge: #2450b5;
+    --color-field: #3c5ca3;
+    --color-year: #2f58a8;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    color: var(--color-ink);
+    --color-foot: #081a44;
+    --color-paper: #ffffff;
+    --color-band: #eaf0fb;
+    --color-mist: #f1f5fc;
+    --color-tile: #e4ecfa;
+    --color-card: #f1f5fc;
+    --color-card-deep: #e4ecfa;
+    --color-paper-deep: #f1f5fc;
+    --color-lift: #d9e5fa;
+    --color-fill: #1b4197;
+    --color-fill-deep: #16367f;
+    --color-line: #cfdaf0;
+    --color-ink: #081a44;
+    --color-ink-soft: #33466f;
+    --color-silver: #4a5d8a;
+    --color-sun: #12327c;
+    --color-sun-deep: #2450b5;
+    --color-night: #ffffff;
+    --color-royal: #1b4197;
+    --color-royal-deep: #12327c;
+    --color-navy: #1b4197;
+    --color-navy-deep: #12327c;
+    --color-gold: #1b4197;
+    --color-volt-light: #2450b5;
+    --color-leaf: #2f6fe0;
+    --color-leaf-deep: #2f6fe0;
+    --color-volt: #2f6fe0;
+    --color-alert: #b3261e;
+    --color-hero: #e4ecfa;
+    --color-soft: #cfdefa;
+    --color-charge: #a9c8ff;
+    --color-field: #8096c4;
+    --color-year: #bccdf0;
   }
 
   body {
@@ -581,7 +664,7 @@
   .field {
     width: 100%;
     background: var(--color-mist);
-    border: 1px solid #3c5ca3;
+    border: 1px solid var(--color-field);
     border-radius: 8px;
     padding: 0.85rem 0.95rem;
     font-size: 1rem;
@@ -594,7 +677,7 @@
   }
 
   .field:hover {
-    border-color: #6d8cd0;
+    border-color: var(--color-royal);
   }
 
   .field:focus {

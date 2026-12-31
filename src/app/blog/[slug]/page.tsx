@@ -61,7 +61,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </ul>
         </div>
       </section>
-      <Band title="Need a battery?" copy="Tell us the vehicle and we'll confirm the right one." label="Ask on WhatsApp" href={site.whatsapp} />
+      <Band image="/home/factory.jpg" title="Need a battery?" copy="Tell us the vehicle and we'll confirm the right one." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

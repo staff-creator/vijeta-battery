@@ -120,7 +120,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <Band title="Need these for a tender?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
+      <Band image="/dispatch-packaging.jpg" title="Need these for a tender?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 /* What you get: photo cards */
 .cards { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
-.card { position: relative; display: flex; min-height: 17rem; align-items: flex-end; overflow: hidden; border-radius: 16px; background: var(--color-fill); }
+.card { position: relative; display: flex; min-height: 17rem; align-items: flex-end; overflow: hidden; border-radius: 16px; background: var(--color-fill); color: #fff; }
 .card img { object-fit: cover; transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .card::after { content: ""; position: absolute; inset: 15% 0 0; background: linear-gradient(transparent, rgb(5 15 41 / 0.95) 75%); }
 .card div { position: relative; z-index: 1; padding: 1.25rem; }
@@ -15,23 +15,23 @@
 .item { display: flex; height: 8rem; align-items: flex-end; justify-content: center; padding: 0 0.6rem; }
 .item img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .shelf button[aria-pressed="true"] img { translate: 0 -0.5rem; }
-.tag { display: flex; min-height: 3.25rem; align-items: center; justify-content: space-between; gap: 0.4rem; background: var(--color-fill); padding: 0.4rem 0.7rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.15; text-align: left; transition: background-color 0.3s ease, color 0.3s ease; }
+.tag { display: flex; min-height: 3.25rem; align-items: center; justify-content: space-between; gap: 0.4rem; background: var(--color-soft); padding: 0.4rem 0.7rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.15; text-align: left; transition: background-color 0.3s ease, color 0.3s ease; }
 .shelf li:nth-child(odd) .tag { border-radius: 6px 0 0 6px; }
 .shelf li:nth-child(even) .tag { border-radius: 0 6px 6px 0; }
-.shelf button[aria-pressed="true"] .tag { background: #fff; color: var(--color-night); }
+.shelf button[aria-pressed="true"] .tag { background: var(--color-sun); color: var(--color-night); }
 .tag svg { flex: none; width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .tag path:last-child, .shelf button[aria-pressed="true"] .tag path:first-child { display: none; }
 .shelf button[aria-pressed="true"] .tag path:last-child { display: inline; }
-.shelf button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.shelf button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
 .send { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .send p { font-size: 1.125rem; line-height: 1.35; }
 
 /* Three steps, a battery filling up */
 .steps { display: grid; gap: 2.25rem; margin-top: 2rem; }
 .steps li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; }
-.cell { position: relative; display: grid; height: 6.5rem; place-items: center; overflow: visible; border: 4px solid #fff; border-radius: 12px; }
-.cell::before { content: ""; position: absolute; top: -0.85rem; left: 50%; width: 40%; height: 0.6rem; border-radius: 4px 4px 0 0; background: #fff; translate: -50% 0; }
-.cell i { position: absolute; inset: auto 4px 4px; height: calc(var(--full) * (100% - 8px)); border-radius: 5px; background: var(--color-fill-deep); }
+.cell { position: relative; display: grid; height: 6.5rem; place-items: center; overflow: visible; border: 4px solid var(--color-ink); border-radius: 12px; }
+.cell::before { content: ""; position: absolute; top: -0.85rem; left: 50%; width: 40%; height: 0.6rem; border-radius: 4px 4px 0 0; background: var(--color-ink); translate: -50% 0; }
+.cell i { position: absolute; inset: auto 4px 4px; height: calc(var(--full) * (100% - 8px)); border-radius: 5px; background: var(--color-charge); }
 .cell b { position: relative; font-family: var(--font-display); font-size: 2.25rem; line-height: 1; }
 .steps h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.05; }
 .steps p { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.45; color: var(--color-ink-soft); }
@@ -39,7 +39,7 @@
 @media (hover: hover) {
   .card:hover img { scale: 1.04; }
   .shelf button:hover img { translate: 0 -0.5rem; }
-  .shelf button[aria-pressed="false"]:hover .tag { background: var(--color-fill-deep); }
+  .shelf button[aria-pressed="false"]:hover .tag { background: var(--color-charge); }
 }
 @media (min-width: 1024px) {
   .cards { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 19rem 19rem; gap: 1rem; margin-top: 3rem; }

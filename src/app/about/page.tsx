@@ -108,7 +108,7 @@ export default function AboutPage() {
         <Journey chapters={chapters} />
       </section>
 
-      <Band title="Come and meet us" copy="Call first and we'll fix a time to show you around the factory." label={`Call ${site.phonePrimaryLabel}`} href={`tel:${site.phonePrimary}`} />
+      <Band image="/home/factory.jpg" title="Come and meet us" copy="Call first and we'll fix a time to show you around the factory." label={`Call ${site.phonePrimaryLabel}`} href={`tel:${site.phonePrimary}`} />
     </main>
   );
 }

@@ -52,7 +52,7 @@ export default function WarrantyPage() {
         </div>
       </section>
 
-      <Band title="Not sure where to go?" copy="Tell us the battery and your city. We'll point you to the right dealer." label="Ask on WhatsApp" href={site.whatsapp} />
+      <Band image="/dispatch-packaging-detail.jpg" title="Not sure where to go?" copy="Tell us the battery and your city. We'll point you to the right dealer." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

@@ -229,7 +229,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-paper text-ink">
+      <header data-theme="light" className="fixed inset-x-0 top-0 z-50 bg-paper text-ink">
         <Announcement />
 
         <div className="relative border-b border-line">
@@ -296,13 +296,14 @@ export function Nav() {
           <motion.div
             id="mobile-menu"
             role="dialog"
+            data-theme="light"
             aria-modal="true"
             aria-label="Menu"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-0 z-[70] overflow-y-auto bg-fill text-white"
+            className="fixed inset-0 z-[70] overflow-y-auto bg-paper text-ink"
           >
             <div className="container-x flex h-[5.5rem] items-center justify-between">
               <Logo />
@@ -311,7 +312,7 @@ export function Nav() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="flex h-12 w-12 items-center justify-center rounded-[8px] border border-white/40 text-white transition-colors hover:border-white/60"
+                className="flex h-12 w-12 items-center justify-center rounded-[8px] border border-line transition-colors hover:border-navy"
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" aria-hidden="true">
                   <path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="1.4" />
@@ -323,7 +324,7 @@ export function Nav() {
               <nav aria-label="Mobile">
                 <ul>
                   {mobileLinks.map((link) => (
-                    <li key={link.href} className="border-b border-white/20">
+                    <li key={link.href} className="border-b border-line">
                       <div className="flex items-center justify-between gap-3">
                         <Link
                           href={link.href}
@@ -339,7 +340,7 @@ export function Nav() {
                             onClick={() => setExpanded(!expanded)}
                             aria-expanded={expanded}
                             aria-label={expanded ? "Hide product types" : "Show product types"}
-                            className="grid h-12 w-12 place-items-center rounded-[8px] bg-white/10"
+                            className="grid h-12 w-12 place-items-center rounded-[8px] bg-tile"
                           >
                             <Chevron className={`h-5 w-5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
                           </button>
@@ -349,7 +350,7 @@ export function Nav() {
                         <ul className="grid grid-cols-3 gap-2 pb-4">
                           {productTiles.map((tile) => (
                             <li key={tile.label}>
-                              <Link href={tile.href} onClick={() => setOpen(false)} className="flex h-full flex-col rounded-[10px] bg-paper p-2 text-center">
+                              <Link href={tile.href} onClick={() => setOpen(false)} className="flex h-full flex-col rounded-[10px] bg-tile p-2 text-center">
                                 <span className="relative block h-14">
                                   <Image src={tile.photo} alt="" fill sizes="110px" className="object-contain" />
                                 </span>

@@ -86,7 +86,7 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <Band title="Have a tender or bulk order?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
+      <Band image="/dispatch-packaging.jpg" title="Have a tender or bulk order?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }

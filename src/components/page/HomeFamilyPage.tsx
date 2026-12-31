@@ -88,7 +88,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
         </div>
       </section>
 
-      <Band title="Not sure what you need?" copy="Tell us what must stay on and for how long. We'll size it for you." label="Get it sized" href="/contact" />
+      <Band image="/our-work/machinery-video-poster-v2.jpg" title="Not sure what you need?" copy="Tell us what must stay on and for how long. We'll size it for you." label="Get it sized" href="/contact" />
     </main>
   );
 }

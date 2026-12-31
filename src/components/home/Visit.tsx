@@ -9,7 +9,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 /** Edge to edge: the real factory behind, the invitation in the middle. */
 export function Visit() {
   return (
-    <section className={styles.visit}>
+    <section data-theme="dark" className={styles.visit}>
       <VisitClip />
       <div className={`container-x ${styles.words}`}>
         <h2 className="text-[clamp(2.375rem,5vw,4.25rem)] leading-[0.98]">Come and see it for yourself</h2>

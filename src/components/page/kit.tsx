@@ -45,7 +45,7 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
   const media = "relative h-[clamp(13rem,36svh,22rem)] lg:order-2 lg:h-auto";
 
   return (
-    <section className="bg-fill pt-[var(--nav-h)] text-white lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
+    <section className="bg-hero pt-[var(--nav-h)] text-ink lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
       {clip && image ? (
         <Clip src={clip} poster={image} label={alt} focus={focus} priority sizes="(max-width: 1024px) 130vw, 80vw" className={media} />
       ) : image ? (
@@ -65,12 +65,12 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
       )}
       <div className="hero-words flex flex-col justify-end px-5 pb-9 pt-7 sm:px-10 lg:py-14 lg:pl-[max(3.5rem,calc((100vw-1360px)/2+3.5rem))] lg:pr-14">
         {parent && (
-          <Link href={parent.href} className={`${textLink} mb-2 self-start text-white/90`}>
+          <Link href={parent.href} className={`${textLink} mb-2 self-start text-ink/90`}>
             {parent.label}
           </Link>
         )}
         <h1 className="max-w-[13ch] text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.94]">{title}</h1>
-        <p className="mt-4 max-w-[34rem] text-[1.125rem] leading-snug text-white/90 lg:text-[1.25rem]">{intro}</p>
+        <p className="mt-4 max-w-[34rem] text-[1.125rem] leading-snug text-ink/90 lg:text-[1.25rem]">{intro}</p>
         {children && <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">{children}</div>}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
@@ -78,14 +78,17 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
   );
 }
 
-type BandProps = { title: string; copy: string; label: string; href: string };
+type BandProps = { title: string; copy: string; label: string; href: string; image: string; focus?: string };
 
-export function Band({ title, copy, label, href }: BandProps) {
+/** The way out of a page: one of our own photos edge to edge, with the invitation over it. */
+export function Band({ title, copy, label, href, image, focus = "50% 50%" }: BandProps) {
   const external = href.startsWith("http");
-  const action = `${button} shrink-0 bg-sun text-night`;
+  const action = `${button} mt-7 w-full bg-sun text-night sm:w-fit`;
   return (
-    <section data-band className="bg-band text-white">
-      <div className="container-x flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
+    <section data-band data-theme="dark" className="relative grid min-h-[26rem] items-end overflow-hidden bg-foot lg:min-h-[32rem]">
+      <Image src={image} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: focus }} />
+      <div aria-hidden="true" className="absolute inset-0 bg-band/75" />
+      <div className="container-x relative py-12 lg:py-16">
         <div>
           <h2 className={h2}>{title}</h2>
           <p className="mt-3 max-w-[36rem] text-[1.125rem] leading-snug">{copy}</p>
@@ -119,7 +122,7 @@ export function SeriesPlates({ bare = false }: { bare?: boolean }) {
             <span aria-hidden="true" className={`${item.metal} absolute left-[14%] top-0 h-5 w-[18%] rounded-t-[5px] sm:h-8 sm:rounded-t-[8px]`} />
             <span aria-hidden="true" className={`${item.metal} absolute right-[14%] top-0 h-5 w-[18%] rounded-t-[5px] sm:h-8 sm:rounded-t-[8px]`} />
             <div
-              className={`${item.metal} relative flex aspect-[4/5] flex-col justify-between rounded-[12px] p-4 text-night sm:rounded-[18px] sm:p-7 ${bare ? "" : "sm:aspect-[16/10] lg:p-9"}`}
+              className={`${item.metal} relative flex aspect-[4/5] flex-col justify-between rounded-[12px] p-4 text-[#081a44] sm:rounded-[18px] sm:p-7 ${bare ? "" : "sm:aspect-[16/10] lg:p-9"}`}
             >
               <h3 className="font-display text-[1.75rem] font-bold leading-none sm:text-[2.5rem]">{item.name}</h3>
               <p className="font-display font-bold leading-none">

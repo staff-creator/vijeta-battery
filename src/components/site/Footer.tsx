@@ -24,9 +24,10 @@ const links = [
 export function Footer() {
   return (
     <footer className={`${styles.footer} relative overflow-hidden bg-foot text-white`}>
+      <div data-theme="light" className="border-t border-line bg-paper">
       <div className={`container-x ${styles.line}`}>
         <Link href="/" aria-label="VIJETA Batteries, home" className={styles.logo}>
-          <Image src="/brand/vijeta-logo-2026-white.png" alt="VIJETA" width={960} height={473} />
+          <Image src="/brand/vijeta-logo-2026.png" alt="VIJETA" width={960} height={473} />
         </Link>
         <nav aria-label="Footer" className={styles.links}>
           {links.map((link) => (
@@ -49,6 +50,7 @@ export function Footer() {
             <WhatsAppIcon className="h-7 w-7" />
           </a>
         </div>
+      </div>
       </div>
       <div className="mx-auto max-w-[1500px]">
         <FooterWordmark />

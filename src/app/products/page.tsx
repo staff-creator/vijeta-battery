@@ -58,7 +58,7 @@ export default function ProductsPage() {
           <ul data-own-motion="" className="grid grid-cols-3 gap-3 lg:gap-5">
             {places.map((place) => (
               <li key={place.label}>
-                <a href={place.href} className="flex h-full flex-col rounded-[16px] bg-fill p-3 text-center transition-colors hover:bg-fill-deep lg:p-5">
+                <a href={place.href} className="flex h-full flex-col rounded-[16px] bg-soft p-3 text-center transition-colors hover:bg-lift lg:p-5">
                   <Cutout src={place.src} alt="" priority sizes="(max-width: 1024px) 30vw, 15vw" className="h-28 sm:h-40 lg:h-64" />
                   <span className={`mt-3 ${h3}`}>{place.label}</span>
                 </a>
@@ -112,7 +112,7 @@ export default function ProductsPage() {
           <p className={`mt-4 max-w-[34rem] ${body}`}>Vehicle batteries come in two series. Both are tested the same way.</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-5">
             {series.map((item) => (
-              <li key={item.name} className={`${item.metal} flex items-center justify-between gap-4 rounded-[16px] p-5 text-night sm:p-7`}>
+              <li key={item.name} className={`${item.metal} flex items-center justify-between gap-4 rounded-[16px] p-5 text-[#081a44] sm:p-7`}>
                 <span>
                   <span className="block font-display text-[2rem] font-bold leading-none lg:text-[2.5rem]">{item.name}</span>
                   <span className="mt-2 block text-[1.0625rem] font-medium leading-snug">{item.copy}</span>
@@ -177,7 +177,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <Band title="Can't decide?" copy="Tell us your vehicle, or what you need to run at home or on site. We'll tell you which battery fits." label="Ask on WhatsApp" href={site.whatsapp} />
+      <Band image="/quality-checking-wide.jpg" title="Can't decide?" copy="Tell us your vehicle, or what you need to run at home or on site. We'll tell you which battery fits." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

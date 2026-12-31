@@ -42,7 +42,7 @@ export default function FAQPage() {
         </a>
       </PageHero>
       <FAQ />
-      <Band title="Didn't find it?" copy="Tell us the vehicle, the city and what you need. We'll answer you directly." label="Ask our team" href="/contact" />
+      <Band image="/our-work/hero-poster-v2.jpg" title="Didn't find it?" copy="Tell us the vehicle, the city and what you need. We'll answer you directly." label="Ask our team" href="/contact" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>
   );

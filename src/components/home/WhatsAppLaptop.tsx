@@ -63,7 +63,7 @@ const Blank = ({ tint, group }: { tint: string; group?: boolean }) => (
 
 const Vijeta = () => (
   <span className={`${styles.avatar} ${styles.brand}`}>
-    <Image src="/brand/vijeta-logo-2026-white.png" alt="" fill sizes="60px" loading="eager" />
+    <Image src="/brand/vijeta-logo-2026.png" alt="" fill sizes="60px" loading="eager" />
   </span>
 );
 

@@ -111,7 +111,7 @@ export default function ChargersPage() {
         </div>
       </section>
 
-      <Band title="Buying in bulk?" copy="Tell us the bank you need to charge and how many units. We'll come back with a price." label="Talk to our team" href="/contact" />
+      <Band image="/our-work/charger-enclosures.jpg" title="Buying in bulk?" copy="Tell us the bank you need to charge and how many units. We'll come back with a price." label="Talk to our team" href="/contact" />
     </main>
   );
 }

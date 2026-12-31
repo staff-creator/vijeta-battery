@@ -1,16 +1,16 @@
 .split { display: grid; gap: 1rem; margin-top: 1.75rem; }
 .map { width: 100%; height: auto; }
-.state { cursor: pointer; fill: var(--color-fill); stroke: var(--color-band); stroke-width: 3; stroke-linejoin: round; transition: fill 0.45s ease; }
-.state[data-on="true"] { fill: #fff; }
+.state { cursor: pointer; fill: var(--color-soft); stroke: var(--color-band); stroke-width: 3; stroke-linejoin: round; transition: fill 0.45s ease; }
+.state[data-on="true"] { fill: var(--color-sun); }
 .route { fill: none; stroke: var(--color-volt); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: travel 0.9s cubic-bezier(0.5, 0, 0.2, 1) both; pointer-events: none; }
 .end { fill: var(--color-volt); animation: land 0.3s ease-out 0.75s both; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 .home { fill: #fff; stroke: var(--color-volt); stroke-width: 5; pointer-events: none; }
 .pulse { fill: var(--color-volt); transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; pointer-events: none; }
-.label { fill: #fff; font-family: var(--font-display); font-size: 24px; font-weight: 700; transition: fill 0.45s ease; pointer-events: none; }
+.label { fill: var(--color-ink); font-family: var(--font-display); font-size: 24px; font-weight: 700; transition: fill 0.45s ease; pointer-events: none; }
 .label[data-on="true"] { fill: var(--color-night); }
 
 .names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; order: 1; }
-.names button { width: 100%; min-height: 2.9rem; border-radius: 8px; background: var(--color-fill); padding: 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
+.names button { width: 100%; min-height: 2.9rem; border-radius: 8px; background: var(--color-soft); padding: 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
 .names li[data-on="true"] button { background: var(--color-sun); color: var(--color-night); }
 .more { display: none; }
 .phone { min-height: 6.5rem; text-align: center; font-size: 1.0625rem; line-height: 1.35; color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
@@ -21,8 +21,8 @@
   .names { display: block; order: 0; }
   .names li { border-top: 1px solid var(--color-line); padding: 0.7rem 0; }
   .names li:first-child { border-top: 0; }
-  .names button { min-height: 0; border-radius: 0; background: none; padding: 0; font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; line-height: 1.1; text-align: left; color: #7f9ad0; transition: color 0.3s ease; }
-  .names li[data-on="true"] button { background: none; color: #fff; }
+  .names button { min-height: 0; border-radius: 0; background: none; padding: 0; font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; line-height: 1.1; text-align: left; color: color-mix(in srgb, var(--color-ink) 58%, transparent); transition: color 0.3s ease; }
+  .names li[data-on="true"] button { background: none; color: var(--color-ink); }
   .more { display: block; margin-top: 0.15rem; font-size: 1.0625rem; line-height: 1.35; color: var(--color-ink-soft); }
   .phone { display: none; }
 }

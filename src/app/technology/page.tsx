@@ -82,7 +82,7 @@ export default function TechnologyPage() {
           <ol className="mt-6 lg:mt-8">
             {qualityChecks.map((item, index) => (
               <li key={item.title} className="flex gap-5 border-t border-line py-4 first:border-0 lg:py-5">
-                <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-white font-display text-[1.5rem] font-bold text-night">
+                <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-sun font-display text-[1.5rem] font-bold text-night">
                   {index + 1}
                 </span>
                 <div>
@@ -113,7 +113,7 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      <Band title="Which one suits you?" copy="Tell us what it's for and we'll confirm the fit." label="Find my battery" href="/#finder" />
+      <Band image="/our-work/machinery-conveyor.jpg" title="Which one suits you?" copy="Tell us what it's for and we'll confirm the fit." label="Find my battery" href="/#finder" />
     </main>
   );
 }
