@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LogoStrip, buyers } from "@/components/home/PowerBuyers";
-import { Band, PageHero, Points, Steps, body, gold, h2, h3 } from "@/components/page/kit";
+import { Band, PageHero, Points, Steps, gold, h2, h3 } from "@/components/page/kit";
+import { LogoWall } from "@/components/work/LogoWall";
 import { StateMap } from "@/components/work/StateMap";
-import { SupplyTabs } from "@/components/work/SupplyTabs";
 import { documentKit, tenderSteps } from "@/lib/heritage";
 import { pageMetadata } from "@/lib/seo";
 
@@ -38,32 +37,24 @@ export default function OurWorkPage() {
         </Link>
       </PageHero>
 
-      <section aria-label="Some of our buyers" className="overflow-hidden bg-band py-6 lg:py-9">
-        <LogoStrip row={buyers} />
-      </section>
-
       <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>Who we supply</h2>
-          <SupplyTabs />
+          <LogoWall />
         </div>
+      </section>
+
+      <section className="bg-mist">
+        <StateMap />
       </section>
 
       <section className="section-y bg-paper">
-        <div className="container-x">
-          <h2 className={h2}>State boards in six states</h2>
-          <p className={`mt-4 max-w-[34rem] ${body}`}>Tap a state to see who buys from us there.</p>
-          <StateMap />
-        </div>
-      </section>
-
-      <section className="section-y bg-mist">
         <div className="container-x">
           <h2 className={h2}>What we make</h2>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-12 lg:grid-cols-4">
             {range.map((item) => (
               <li key={item.title}>
-                <Link href={item.href} className="flex h-full flex-col rounded-[16px] bg-paper p-4 transition-colors hover:bg-lift sm:p-7">
+                <Link href={item.href} className="flex h-full flex-col rounded-[16px] bg-mist p-4 transition-colors hover:bg-lift sm:p-7">
                   <span className="relative block h-32 sm:h-52">
                     <Image src={item.src} alt="" fill sizes="(max-width: 1024px) 45vw, 22vw" className="object-contain" />
                   </span>
@@ -76,7 +67,7 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section id="tenders" className="section-y scroll-mt-[var(--nav-h)] bg-paper">
+      <section id="tenders" className="section-y scroll-mt-[var(--nav-h)] bg-band">
         <div className="container-x">
           <h2 className={h2}>How a big order works</h2>
           <Steps items={tenderSteps} />

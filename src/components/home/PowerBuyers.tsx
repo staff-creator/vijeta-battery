@@ -2,7 +2,7 @@ import Image from "next/image";
 import { SectionHead } from "./SectionHead";
 import styles from "./PowerBuyers.module.css";
 
-export const buyers = [
+const buyers = [
   { name: "NTPC", file: "ntpc", width: 480, height: 251 },
   { name: "POWERGRID", file: "powergrid", width: 480, height: 143 },
   { name: "MP Poorv Kshetra Vidyut Vitaran", file: "mpez", width: 337, height: 337 },
@@ -16,7 +16,7 @@ export const buyers = [
 const rows = [buyers.slice(0, 5), [...buyers.slice(5), buyers[0]]];
 
 /** Logos running sideways. Each strip is repeated so it never shows a gap on wide screens. */
-export function LogoStrip({ row, reverse = false }: { row: typeof buyers; reverse?: boolean }) {
+function LogoStrip({ row, reverse = false }: { row: typeof buyers; reverse?: boolean }) {
   return (
     <div className={styles.strip} data-reverse={reverse}>
       {[0, 1, 2, 3].map((copy) => (

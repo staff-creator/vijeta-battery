@@ -11,6 +11,7 @@ import { ProductStage } from "@/components/home/ProductStage";
 import { Questions } from "@/components/home/Questions";
 import { SectionHead } from "@/components/home/SectionHead";
 import { Symptoms } from "@/components/home/Symptoms";
+import { StateMap } from "@/components/work/StateMap";
 import { Visit } from "@/components/home/Visit";
 import { site } from "@/lib/site";
 
@@ -102,6 +103,10 @@ export default function Home() {
 
         <section className="section-y bg-tile">
           <PowerBuyers />
+        </section>
+
+        <section className="bg-paper">
+          <StateMap centred />
         </section>
 
         <DealerStrip />
