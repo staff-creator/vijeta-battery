@@ -12,14 +12,14 @@ const groups = [
     label: "Power",
     use: "Backup for power plants and substations",
     names: ["NTPC", "POWERGRID", "Tata Power", "Torrent Power", "Adani Power", "Reliance Power", "L&T Power"],
-    product: { name: "SAN 200", href: "/products/san-200", src: "/home/range/san-200.webp", alt: "Vijeta SAN 200 cell from the front" },
+    product: { name: "SAN 100", href: "/products/tbs-san-cell", src: "/home/range/san-100.webp", alt: "Vijeta SAN 100 cell from the front" },
   },
   {
     id: "industry",
     label: "Industry",
     use: "Backup for UPS systems and process plants",
     names: ["Reliance Industries", "Crompton Greaves", "Punj Lloyd", "Offshore Infrastructure", "Nilshikkha Infrastructure"],
-    product: { name: "SAN 100", href: "/products/tbs-san-cell", src: "/home/range/san-100.webp", alt: "Vijeta SAN 100 cell from the front" },
+    product: { name: "SAN 100", href: "/products/tbs-san-cell", src: "/home/range/san-100-terminals.webp", alt: "Vijeta SAN 100 cell showing its red and blue terminals" },
   },
   {
     id: "telecom",

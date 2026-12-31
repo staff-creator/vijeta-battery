@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 const range = [
   { title: "Cars, tractors and trucks", copy: "Gold and Silver batteries for anything with an engine.", href: "/products#vehicles", src: "/home/range/commercial.webp" },
   { title: "Homes", copy: "Tubular batteries and inverters for power cuts.", href: "/products#home", src: "/home/range/tall-150.webp" },
-  { title: "Industry", copy: "2 V cells in clear cases, built into big banks.", href: "/products/san-200", src: "/home/range/san-200.webp" },
+  { title: "Industry", copy: "2 V cells in clear cases, built into big banks.", href: "/products/tbs-san-cell", src: "/home/range/san-100.webp" },
   { title: "Chargers", copy: "Wired by hand for 15-cell banks.", href: "/chargers", src: "/home/range/charger.webp" },
 ];
 

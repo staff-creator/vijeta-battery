@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
+import { DealerStrip } from "@/components/home/DealerStrip";
 import { FactoryReel } from "@/components/home/FactoryReel";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { OrderChat } from "@/components/home/OrderChat";
@@ -9,6 +10,7 @@ import { PowerBuyers } from "@/components/home/PowerBuyers";
 import { ProductStage } from "@/components/home/ProductStage";
 import { Questions } from "@/components/home/Questions";
 import { SectionHead } from "@/components/home/SectionHead";
+import { Symptoms } from "@/components/home/Symptoms";
 import { Visit } from "@/components/home/Visit";
 import { site } from "@/lib/site";
 
@@ -73,6 +75,10 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section-y bg-band">
+          <Symptoms />
+        </section>
+
         <section id="products" className="section-y bg-paper">
           <SectionHead title="Our products" />
           <div className="mt-7 lg:mt-10">
@@ -97,6 +103,8 @@ export default function Home() {
         <section className="section-y bg-tile">
           <PowerBuyers />
         </section>
+
+        <DealerStrip />
 
         <section className="section-y bg-mist">
           <OrderChat />
