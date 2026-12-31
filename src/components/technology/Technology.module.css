@@ -1,0 +1,76 @@
+/* The real cell */
+.tour { display: grid; gap: 1.25rem; }
+.photo { position: relative; width: 10.5rem; margin-inline: auto; }
+.photo img { width: 100%; height: auto; }
+.dot { position: absolute; width: 2.75rem; height: 2.75rem; translate: -50% -50%; }
+.dot::before { content: ""; position: absolute; inset: 0.8rem; border: 3px solid var(--color-night); border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #fff; transition: scale 0.35s ease, background-color 0.35s ease; }
+.dot[aria-pressed="true"]::before { scale: 1.45; background: var(--color-volt); }
+.dot[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0.5rem; border-radius: 50%; border: 3px solid var(--color-volt); animation: ring 2s ease-out infinite; }
+.parts li { border-top: 1px solid var(--color-line); }
+.parts li:first-child { border-top: 0; }
+.parts button { width: 100%; min-height: 2.75rem; padding: 0.4rem 0; font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; line-height: 1.1; text-align: left; color: #7f9ad0; transition: color 0.3s ease; }
+.parts button:hover { color: var(--color-royal); }
+.parts li[data-on="true"] button { color: #fff; }
+.parts div { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.parts li[data-on="true"] div { grid-template-rows: 1fr; }
+.parts p { max-width: 32rem; overflow: hidden; visibility: hidden; font-size: 1.0625rem; line-height: 1.4; color: var(--color-ink-soft); transition: visibility 0.45s; }
+.parts li[data-on="true"] p { visibility: visible; }
+.parts p::after { content: ""; display: block; height: 0.9rem; }
+
+/* Eight steps, one battery */
+.battery { position: relative; display: flex; height: 9rem; gap: 0.3rem; margin-top: 2.75rem; border: 4px solid #fff; border-radius: 14px; padding: 0.35rem; }
+.battery::before, .battery::after { content: ""; position: absolute; top: -1.15rem; width: 13%; height: 0.95rem; border-radius: 5px 5px 0 0; background: #fff; }
+.battery::before { left: 9%; }
+.battery::after { right: 9%; }
+.battery li { position: relative; flex: 1 1 0; overflow: hidden; border-radius: 6px; background: var(--color-paper); }
+.battery li::before { content: ""; position: absolute; inset: 0; background: var(--color-fill-deep); transform: scaleY(0); transform-origin: bottom; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1), background-color 0.4s ease; }
+.battery li[data-full="true"]::before { transform: none; }
+.battery li[data-on="true"]::before { background: #fff; }
+.battery button { position: absolute; inset: 0; font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; color: #fff; transition: color 0.4s ease; }
+.battery button:focus-visible { outline: 3px solid var(--color-volt); outline-offset: -4px; }
+.battery li[data-on="true"] button { color: var(--color-night); }
+.words { display: grid; margin-top: 1.5rem; }
+.words div { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
+.words div[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.1s; }
+.words h3 { font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); line-height: 1; }
+.words p { max-width: 36rem; margin-top: 0.6rem; font-size: 1.125rem; line-height: 1.45; color: var(--color-ink-soft); }
+
+/* Battery bank */
+.bank { display: grid; gap: 2rem; margin-top: 1.75rem; }
+.controls label, .controls legend { font-size: 1.0625rem; color: var(--color-ink-soft); }
+.controls b { display: block; font-family: var(--font-display); font-size: 3.25rem; line-height: 1; color: #fff; }
+.controls input { width: 100%; height: 2.75rem; margin-top: 0.4rem; accent-color: #fff; cursor: pointer; }
+.controls fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1rem; }
+.controls legend { margin-bottom: 0.5rem; }
+.controls button { min-height: 3.25rem; border-radius: 8px; background: var(--color-fill); font-size: 1.25rem; font-weight: 700; transition: background-color 0.3s ease; }
+.controls button:hover { background: var(--color-fill-deep); }
+.controls button[aria-pressed="true"] { background: #fff; color: var(--color-night); }
+.controls p { margin-top: 1rem; font-size: 1.0625rem; color: var(--color-ink-soft); }
+.rack { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.6rem 0.2rem; border-radius: 16px; background: var(--color-paper); padding: 1rem; }
+.rack span { display: flex; height: 6.25rem; align-items: flex-end; justify-content: center; border-bottom: 3px solid var(--color-line); opacity: 0.1; transition: opacity 0.35s ease; }
+.rack span[data-on="true"] { opacity: 1; }
+.rack img { width: auto; max-width: 100%; object-fit: contain; object-position: bottom; transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin-top: 1.75rem; }
+.results dt { font-size: 1.0625rem; line-height: 1.25; color: var(--color-ink-soft); }
+.results dd { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; line-height: 1.05; }
+.results div { display: flex; flex-direction: column; justify-content: space-between; }
+
+@media (min-width: 1024px) {
+  .tour { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 5rem; }
+  .photo { grid-row: 1 / 3; grid-column: 1; width: 21rem; align-self: center; }
+  .parts { min-height: 27rem; }
+  .parts button { padding: 0.8rem 0; font-size: 2.125rem; }
+  .parts p { font-size: 1.1875rem; }
+  .battery { height: 17rem; gap: 0.6rem; margin-top: 4.5rem; border-width: 6px; border-radius: 24px; padding: 0.7rem; }
+  .battery::before, .battery::after { top: -1.9rem; height: 1.6rem; border-radius: 8px 8px 0 0; }
+  .battery li { border-radius: 12px; }
+  .battery button { font-size: 3.5rem; }
+  .words { margin-top: 2.25rem; }
+  .words p { font-size: 1.25rem; }
+  .bank { grid-template-columns: 1fr 1.7fr; align-items: center; gap: 4rem; margin-top: 2.5rem; }
+  .rack { gap: 1rem 0.5rem; padding: 1.75rem; }
+  .rack span { height: 11rem; }
+  .results { grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; }
+}
+@keyframes ring { from { scale: 1; opacity: 0.9; } 80%, to { scale: 2; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dot::after { animation: none !important; } .battery li::before, .rack img, .rack span, .parts div { transition: none; } }

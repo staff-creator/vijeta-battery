@@ -1,15 +1,42 @@
-import Image from "next/image";
-import { Technology } from "@/components/site/Technology";
-import { Band, Facts, PageHero, Steps, body, gold, h2 } from "@/components/page/kit";
-import { plantSteps } from "@/lib/heritage";
+import { Clip } from "@/components/page/Clip";
+import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
+import { BankBuilder } from "@/components/technology/BankBuilder";
+import { BatterySteps } from "@/components/technology/BatterySteps";
+import { CellTour } from "@/components/technology/CellTour";
+import { qualityChecks } from "@/lib/heritage";
+import { industrialProducts } from "@/lib/industrialProducts";
 import { pageMetadata } from "@/lib/seo";
+import { technology } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Inside a lead-acid battery",
   description:
-    "What each part of a Vijeta battery does: the plates that start the engine, the lead-calcium grids, the sealed case and the load test before it leaves our Indore plant.",
+    "Look inside a Vijeta cell, follow the eight steps from lead to battery, work out a battery bank and see what we check before it leaves our Indore plant.",
   path: "/technology",
 });
+
+const floor = [
+  { src: "/our-work/assembly-v2.mp4", poster: "/our-work/assembly-poster-v2.jpg", title: "Cells put together by hand" },
+  { src: "/our-work/machinery-v2.mp4", poster: "/our-work/machinery-video-poster-v2.jpg", title: "One of our production machines" },
+  { src: "/our-work/production-v2.mp4", poster: "/our-work/production-poster-v2.jpg", title: "A long row nearly done" },
+];
+
+const vehicle = [
+  { value: "12 V", note: "Six cells in one case", copy: technology[0].copy },
+  { value: "Lead-calcium", note: "The metal in the grids", copy: technology[1].copy },
+  { value: "Tough PP case", note: "Sealed and impact-resistant", copy: technology[2].copy },
+];
+
+const rows = industrialProducts.find((item) => item.slug === "tbs-san-cell")?.table?.rows ?? [];
+const sizes = rows.map((row) => ({
+  ah: Number(row[1]),
+  charge: row[2],
+  weight: Number(row[6]),
+  acid: Number(row[7]),
+  length: row[8],
+  width: row[9],
+  height: row[10],
+}));
 
 export default function TechnologyPage() {
   return (
@@ -18,7 +45,7 @@ export default function TechnologyPage() {
         crumb="Technology"
         path="/technology"
         title="What's inside the case"
-        intro="Four things decide whether a battery starts on the morning you need it. Here's how we build for each one."
+        intro="See the parts, how we put them together and what we check before a battery leaves Indore."
         clip="/home/plates.mp4"
         image="/home/plates.jpg"
         alt="A worker joining battery plates by hand beside finished stacks"
@@ -28,30 +55,63 @@ export default function TechnologyPage() {
           Look inside
         </a>
       </PageHero>
-      <Technology />
-      <section className="bg-mist lg:grid lg:grid-cols-2">
-        <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[38rem]">
-          <Image src="/our-work/machinery-conveyor.jpg" alt="Control panel and conveyor on a Vijeta production machine" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
-        </div>
-        <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
-          <h2 className={h2}>The basics</h2>
-          <p className={`mb-4 mt-4 max-w-[32rem] ${body}`}>For our vehicle batteries.</p>
-          <Facts
-            items={[
-              { label: "Voltage", value: "12 V, from 6 cells" },
-              { label: "Grid alloy", value: "Lead-calcium" },
-              { label: "Case", value: "Impact-resistant PP" },
-              { label: "Warranty", value: "36 months Gold, 24 Silver" },
-            ]}
-          />
-        </div>
-      </section>
-      <section id="steps" className="section-y bg-paper">
+
+      <CellTour />
+      <BatterySteps />
+
+      <section className="section-y bg-paper">
         <div className="container-x">
-          <h2 className={`${h2} max-w-[16ch]`}>Eight steps from lead to battery</h2>
-          <Steps items={plantSteps} columns="lg:grid-cols-4" />
+          <h2 className={h2}>On our floor</h2>
+          <div className="mt-7 grid gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+            {floor.map((item) => (
+              <figure key={item.src}>
+                <div className="relative overflow-hidden rounded-[16px]">
+                  <Clip src={item.src} poster={item.poster} label={item.title} sizes="(max-width: 1023px) 100vw, 34vw" className="relative aspect-[4/3] lg:aspect-[4/5]" />
+                </div>
+                <figcaption className={`mt-3 ${h3}`}>{item.title}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
+
+      <BankBuilder sizes={sizes} />
+
+      <section className="bg-paper lg:grid lg:grid-cols-2">
+        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Checking plates on the Vijeta floor" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
+        <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
+          <h2 className={h2}>Checked four times</h2>
+          <ol className="mt-6 lg:mt-8">
+            {qualityChecks.map((item, index) => (
+              <li key={item.title} className="flex gap-5 border-t border-line py-4 first:border-0 lg:py-5">
+                <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-white font-display text-[1.5rem] font-bold text-night">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className={h3}>{item.title}</h3>
+                  <p className={`mt-1 ${body}`}>{item.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-y bg-mist">
+        <div className="container-x">
+          <h2 className={h2}>In our vehicle batteries</h2>
+          <dl className="mt-8 grid gap-9 lg:mt-12 lg:grid-cols-3 lg:gap-12">
+            {vehicle.map((item) => (
+              <div key={item.value}>
+                <dt className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-bold leading-none">{item.value}</dt>
+                <dd className="mt-3 text-[1.1875rem] font-semibold">{item.note}</dd>
+                <dd className={`mt-2 max-w-[30rem] ${body}`}>{item.copy}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <Band title="Which one suits you?" copy="Tell us what it's for and we'll confirm the fit." label="Find my battery" href="/#finder" />
     </main>
   );

@@ -719,7 +719,7 @@ export const qualityChecks = [
     copy: "Alignment, welding and terminal fit.",
   },
   {
-    title: "Seal & fill",
+    title: "Seal and fill",
     copy: "Lid, vent and electrolyte level.",
   },
   {
