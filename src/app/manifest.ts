@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Batteries for cars, tractors, trucks, rickshaws, home inverters and industry, made in Indore.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f5f2",
-    theme_color: "#0448c0",
+    background_color: "#081a44",
+    theme_color: "#081a44",
     icons: [
       {
         src: "/icon.svg",

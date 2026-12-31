@@ -17,7 +17,7 @@ export function PhoneBar() {
     <div
       data-phone-bar
       inert={hidden}
-      className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[4fr_6fr_4fr] gap-2 border-t border-line bg-white px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden ${styles.bar} ${hidden ? styles.barAway : ""}`}
+      className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[4fr_6fr_4fr] gap-2 border-t border-line bg-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden ${styles.bar} ${hidden ? styles.barAway : ""}`}
     >
       <a href={`tel:${site.phonePrimary}`} className={`${action} border-2 border-royal text-royal active:bg-mist`}>
         <PhoneIcon className="h-5 w-5" />
@@ -27,7 +27,7 @@ export function PhoneBar() {
         <WhatsAppIcon className="h-7 w-7" />
         WhatsApp
       </a>
-      <button type="button" aria-haspopup="dialog" onClick={(event) => openChat(event.currentTarget)} className={`${action} bg-royal text-white active:bg-royal-deep`}>
+      <button type="button" aria-haspopup="dialog" onClick={(event) => openChat(event.currentTarget)} className={`${action} bg-fill text-white active:bg-fill-deep`}>
         <ChatMark className="h-6 w-6" />
         Chat
       </button>

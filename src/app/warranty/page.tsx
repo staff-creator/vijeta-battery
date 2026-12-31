@@ -24,7 +24,7 @@ export default function WarrantyPage() {
         </a>
       </PageHero>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>How to claim</h2>
           <Steps items={claimSteps} />

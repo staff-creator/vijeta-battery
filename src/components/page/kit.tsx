@@ -11,8 +11,8 @@ export const body = "text-[1.0625rem] leading-relaxed text-ink/75";
 export const textLink = "inline-flex min-h-11 items-center font-semibold underline underline-offset-4";
 export const button =
   "flex min-h-14 items-center justify-center rounded-[8px] px-7 text-center text-[1.125rem] font-semibold sweep";
-export const gold = `${button} bg-sun text-ink`;
-export const blue = `${button} bg-royal text-white`;
+export const gold = `${button} bg-sun text-night`;
+export const blue = `${button} bg-sun text-night`;
 
 type HeroProps = {
   title: string;
@@ -45,7 +45,7 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
   const media = "relative h-[clamp(13rem,36svh,22rem)] lg:order-2 lg:h-auto";
 
   return (
-    <section className="bg-royal pt-[var(--nav-h)] text-white lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
+    <section className="bg-fill pt-[var(--nav-h)] text-white lg:grid lg:min-h-[min(88svh,46rem)] lg:grid-cols-2">
       {clip && image ? (
         <Clip src={clip} poster={image} label={alt} focus={focus} priority sizes="(max-width: 1024px) 130vw, 80vw" className={media} />
       ) : image ? (
@@ -78,13 +78,13 @@ export function PageHero({ title, intro, crumb, path, parent, image, alt = "", f
   );
 }
 
-type BandProps = { title: string; copy: string; label: string; href: string; tone?: "gold" | "blue" };
+type BandProps = { title: string; copy: string; label: string; href: string };
 
-export function Band({ title, copy, label, href, tone = "gold" }: BandProps) {
+export function Band({ title, copy, label, href }: BandProps) {
   const external = href.startsWith("http");
-  const action = `${button} shrink-0 ${tone === "gold" ? "bg-ink text-white [--sweep:var(--color-royal)]" : "bg-sun text-ink"}`;
+  const action = `${button} shrink-0 bg-sun text-night`;
   return (
-    <section data-band className={tone === "gold" ? "bg-sun text-ink" : "bg-royal text-white"}>
+    <section data-band className="bg-band text-white">
       <div className="container-x flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
         <div>
           <h2 className={h2}>{title}</h2>
@@ -194,11 +194,11 @@ export function Facts({ items }: { items: readonly { label: string; value: strin
   );
 }
 
-/** A product photo cut out on white, blended into whatever tint sits behind it. */
+/** A product photo with a transparent background, so it sits on any tint. */
 export function Cutout({ src, alt, sizes, className = "", priority = false }: { src: string; alt: string; sizes: string; className?: string; priority?: boolean }) {
   return (
     <span className={`relative block w-full ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain mix-blend-multiply" />
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain" />
     </span>
   );
 }
@@ -209,16 +209,16 @@ export const heroShot = "h-[30svh] lg:h-[min(62svh,34rem)]";
 /** First column stays put while the rest scrolls sideways on phones. */
 export function SpecTable({ headers, rows, caption }: { headers: readonly string[]; rows: readonly (readonly string[])[]; caption: string }) {
   return (
-    <div data-lenis-prevent-touch tabIndex={0} role="region" aria-label={caption} className="mt-8 overflow-x-auto rounded-[12px] border border-ink/15 bg-white">
+    <div data-lenis-prevent-touch tabIndex={0} role="region" aria-label={caption} className="mt-8 overflow-x-auto rounded-[12px] border border-ink/15 bg-paper">
       <table className="w-full border-collapse text-left text-[1rem]">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="bg-royal text-white">
+          <tr className="bg-fill text-white">
             {headers.map((header, index) => (
               <th
                 key={header}
                 scope="col"
-                className={`px-4 py-3.5 align-bottom font-semibold leading-tight ${index === 0 ? "sticky left-0 z-10 min-w-[8.5rem] bg-royal" : headers.length > 3 ? "min-w-[9rem]" : ""}`}
+                className={`px-4 py-3.5 align-bottom font-semibold leading-tight ${index === 0 ? "sticky left-0 z-10 min-w-[8.5rem] bg-fill" : headers.length > 3 ? "min-w-[9rem]" : ""}`}
               >
                 {header}
               </th>
@@ -227,7 +227,7 @@ export function SpecTable({ headers, rows, caption }: { headers: readonly string
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => {
-            const tone = rowIndex % 2 ? "bg-mist" : "bg-white";
+            const tone = rowIndex % 2 ? "bg-mist" : "bg-paper";
             return (
               <tr key={`${row[0]}-${rowIndex}`} className={tone}>
                 {row.map((cell, index) =>

@@ -32,7 +32,7 @@ export default function AboutPage() {
         </a>
       </PageHero>
 
-      <section id="story" className="section-y bg-white">
+      <section id="story" className="section-y bg-paper">
         <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
           <div>
             <h2 className={`${h2} max-w-[15ch]`}>It started with a return counter</h2>
@@ -54,7 +54,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="timeline" className="section-y overflow-hidden bg-royal text-white">
+      <section id="timeline" className="section-y overflow-hidden bg-fill text-white">
         <div className="container-x">
           <h2 className={`${h2} max-w-[14ch]`}>From a workshop to a battery plant</h2>
         </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section id="plant" className="bg-white">
+      <section id="plant" className="bg-paper">
         <Clip
           src="/our-work/production-v2.mp4"
           poster="/our-work/production-poster-v2.jpg"
@@ -96,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>How a tender works with us</h2>
           <Steps items={tenderSteps} />

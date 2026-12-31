@@ -36,8 +36,8 @@ export const industrialProducts: IndustrialProduct[] = [
     hoverImage: "/products/tbs-san-cell-detail.jpg",
     cutouts: [
       { src: "/home/range/san-100.webp", alt: "Vijeta SAN 100 cell from the front, with MAX and MIN level marks on its label", caption: "Front" },
-      { src: "/products/san-100-angle.webp", alt: "Vijeta SAN 100 cell at an angle, its plates visible through the clear container", caption: "See the plates and the level from outside. MAX and MIN are marked on the label" },
-      { src: "/products/san-100-terminals.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
+      { src: "/products/san-100-angle-cut.webp", alt: "Vijeta SAN 100 cell at an angle, its plates visible through the clear container", caption: "See the plates and the level from outside. MAX and MIN are marked on the label" },
+      { src: "/products/san-100-terminals-cut.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
     ],
     intro:
       "2 V tubular cells in clear SAN containers, for standby and cyclic use in industry. You can see the plates and acid level from outside.",

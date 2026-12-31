@@ -86,7 +86,7 @@ export function OrderChat() {
         </div>
       </div>
       <div className="container-x mt-6 text-center">
-        <a href={whatsappLink("Hi VIJETA, I need a battery for: ")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#25d366] px-8 text-[1.1875rem] font-semibold text-ink sweep sm:w-auto">
+        <a href={whatsappLink("Hi VIJETA, I need a battery for: ")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-sun px-8 text-[1.1875rem] font-semibold text-night sweep sm:w-auto">
           <WhatsAppIcon className="h-7 w-7" />
           Start a chat
         </a>

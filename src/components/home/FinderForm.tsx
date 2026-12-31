@@ -70,7 +70,7 @@ const imageSizes = "(max-width: 640px) 40vw, 320px";
 const inputClass =
   "h-14 w-full rounded-[8px] border-2 border-tile bg-mist px-3 text-[1.125rem] text-ink placeholder:text-ink/65 focus:border-royal focus:outline-none";
 const sendButton =
-  "flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#25d366] px-5 text-[1.1875rem] font-semibold text-ink sweep";
+  "flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[8px] bg-sun px-5 text-[1.1875rem] font-semibold text-night sweep";
 
 const OTHER = "other";
 
@@ -147,8 +147,8 @@ export function FinderForm({ picks, states }: { picks: HomePick[]; states: strin
 
   return (
     <div className="relative w-full pt-4 lg:pt-5">
-      <span aria-hidden="true" className="absolute left-1/2 top-0 h-6 w-[34%] -translate-x-1/2 rounded-t-[10px] bg-royal lg:w-[22%]" />
-      <div className="relative flex flex-col rounded-[1.5rem] border-[6px] border-royal bg-white p-3.5 text-ink sm:p-6">
+      <span aria-hidden="true" className="absolute left-1/2 top-0 h-6 w-[34%] -translate-x-1/2 rounded-t-[10px] bg-fill lg:w-[22%]" />
+      <div className="relative flex flex-col rounded-[1.5rem] border-[6px] border-royal bg-paper p-3.5 text-ink sm:p-6">
         <div className="relative flex min-h-11 items-center justify-center px-14 text-center">
           <h3
             ref={heading}
@@ -186,7 +186,7 @@ export function FinderForm({ picks, states }: { picks: HomePick[]; states: strin
                         setNeed(item);
                         go(1);
                       }}
-                      className="flex h-full min-h-[6.25rem] w-full flex-col items-center justify-end gap-1.5 overflow-hidden rounded-[8px] bg-mist px-2 pb-2 pt-2.5 text-[1rem] font-semibold transition-colors hover:bg-tile active:bg-royal/25 sm:min-h-[10rem] lg:min-h-[17rem] lg:justify-center lg:gap-4 lg:text-[1.125rem]"
+                      className="flex h-full min-h-[6.25rem] w-full flex-col items-center justify-end gap-1.5 overflow-hidden rounded-[8px] bg-mist px-2 pb-2 pt-2.5 text-[1rem] font-semibold transition-colors hover:bg-lift active:bg-royal/25 sm:min-h-[10rem] lg:min-h-[17rem] lg:justify-center lg:gap-4 lg:text-[1.125rem]"
                     >
                       <span className="ride relative block h-[3.75rem] w-full sm:h-[6.5rem] lg:h-[8.5rem]">
                         <Image
@@ -330,7 +330,7 @@ function Choice<T extends string>({
         {options.map(([id, label]) => (
           <label
             key={id}
-            className="relative flex min-h-12 cursor-pointer items-center justify-center rounded-[8px] border-2 border-tile bg-mist px-1.5 py-1 text-center text-[1rem] font-semibold leading-tight transition-colors hover:border-royal has-checked:border-royal has-checked:bg-royal has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-royal"
+            className="relative flex min-h-12 cursor-pointer items-center justify-center rounded-[8px] border-2 border-tile bg-mist px-1.5 py-1 text-center text-[1rem] font-semibold leading-tight transition-colors hover:border-royal has-checked:border-royal has-checked:bg-fill has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-royal"
           >
             <input type="radio" name={name} checked={value === id} onChange={() => onPick(id)} className="absolute inset-0 cursor-pointer opacity-0" />
             {label}
@@ -345,7 +345,7 @@ function Choice<T extends string>({
 function Suggested({ item }: { item: Suggestion | null }) {
   return (
     <div role="status" className="text-[1rem] leading-snug">
-      {item && <div className="flex min-h-[5.5rem] items-center gap-3 rounded-[12px] bg-[#e6f7d3] px-4 py-2">
+      {item && <div className="flex min-h-[5.5rem] items-center gap-3 rounded-[12px] bg-mist px-4 py-2">
       {item.photo && (
         <span className="relative block h-16 w-12 shrink-0 lg:hidden">
           <Image key={item.photo} src={item.photo} alt="" fill sizes="48px" className="object-contain" />

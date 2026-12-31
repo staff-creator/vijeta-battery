@@ -1,4 +1,4 @@
-.track { position: relative; height: 260vh; background: var(--color-royal); color: #fff; }
+.track { position: relative; height: 260vh; background: var(--color-band); color: #fff; }
 .pin {
   position: sticky;
   top: var(--nav-h);
@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0 -45%;
   border-radius: 32px;
-  background: repeating-linear-gradient(to top, transparent 0 calc(20% - 6px), var(--color-royal) calc(20% - 6px) 20%), var(--color-sun);
+  background: repeating-linear-gradient(to top, transparent 0 calc(20% - 6px), var(--color-band) calc(20% - 6px) 20%), var(--color-leaf);
   clip-path: inset(calc((1 - var(--level, 0)) * 100%) 0 0 0);
 }
 .ring {
@@ -42,7 +42,7 @@
   .cell { height: min(56svh, 34rem); }
   .parts { gap: 1rem; width: 28rem; text-align: left; }
   .parts li { grid-area: auto; border-radius: 14px; padding: 1.1rem 1.4rem; opacity: 0.6; transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease; }
-  .parts li[data-on="true"] { background: #fff; color: var(--color-ink); }
+  .parts li[data-on="true"] { background: #fff; color: var(--color-night); }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; }

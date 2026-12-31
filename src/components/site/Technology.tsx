@@ -10,7 +10,7 @@ export function Technology() {
   const current = technology[active];
 
   return (
-    <section id="technology" className="section-y bg-white">
+    <section id="technology" className="section-y bg-paper">
       <div className="container-x grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <h2 className="max-w-[13ch] text-[clamp(2.375rem,5vw,4.25rem)] leading-[0.98]">Tap a part to see what it does</h2>
@@ -22,7 +22,7 @@ export function Technology() {
                 aria-pressed={index === active}
                 onClick={() => setActive(index)}
                 className={`min-h-16 rounded-[8px] border-2 border-royal px-4 py-2 text-left text-[1.0625rem] font-semibold leading-tight transition-colors sm:text-[1.1875rem] ${
-                  index === active ? "bg-royal text-white" : "bg-white text-royal hover:bg-mist"
+                  index === active ? "bg-fill text-white" : "bg-paper text-royal hover:bg-mist"
                 }`}
               >
                 {item.title}

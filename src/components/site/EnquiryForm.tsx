@@ -114,7 +114,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
   if (status === "success") {
     return (
-      <div className="relative rounded-[12px] border border-ink/15 bg-white p-5 text-ink sm:p-8">
+      <div className="relative rounded-[12px] border border-ink/15 bg-paper p-5 text-ink sm:p-8">
         <div className="flex h-12 w-12 items-center justify-center rounded-sm border border-royal/25 bg-royal/5 text-royal">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
             <path
@@ -181,7 +181,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
   }
 
   return (
-    <div className="relative rounded-[12px] border border-ink/15 bg-white p-5 text-ink sm:p-8">
+    <div className="relative rounded-[12px] border border-ink/15 bg-paper p-5 text-ink sm:p-8">
 
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -194,7 +194,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
       {status === "error" && serverError && (
         <p
           role="alert"
-          className="mt-5 border border-[#b42318]/25 bg-[#b42318]/[0.04] px-3.5 py-3 text-[1rem] leading-relaxed text-[#8f1d14]"
+          className="mt-5 border border-alert/25 bg-alert/10 px-3.5 py-3 text-[1rem] leading-relaxed text-alert"
         >
           {serverError}
         </p>
@@ -218,7 +218,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="Your full name"
             />
             {errors.name && (
-              <p id="name-error" className="mt-1.5 text-[1rem] text-[#b42318]">
+              <p id="name-error" className="mt-1.5 text-[1rem] text-alert">
                 {errors.name}
               </p>
             )}
@@ -242,7 +242,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="+91 00000 00000"
             />
             {errors.phone && (
-              <p id="phone-error" className="mt-1.5 text-[1rem] text-[#b42318]">
+              <p id="phone-error" className="mt-1.5 text-[1rem] text-alert">
                 {errors.phone}
               </p>
             )}
@@ -280,7 +280,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               placeholder="you@example.com"
             />
             {errors.email && (
-              <p id="email-error" className="mt-1.5 text-[1rem] text-[#b42318]">
+              <p id="email-error" className="mt-1.5 text-[1rem] text-alert">
                 {errors.email}
               </p>
             )}
@@ -299,7 +299,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
               onChange={(e) => set("type", e.target.value)}
               aria-invalid={Boolean(errors.type)}
               aria-describedby={errors.type ? "type-error" : undefined}
-              className={`field appearance-none pr-10 ${values.type ? "text-ink" : "text-[#8d95a8]"}`}
+              className={`field appearance-none pr-10 ${values.type ? "text-ink" : "text-ink/60"}`}
             >
               <option value="" disabled>
                 Choose a battery or enquiry type
@@ -320,7 +320,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             </svg>
           </div>
           {errors.type && (
-            <p id="type-error" className="mt-1.5 text-[1rem] text-[#b42318]">
+            <p id="type-error" className="mt-1.5 text-[1rem] text-alert">
               {errors.type}
             </p>
           )}

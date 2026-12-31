@@ -50,7 +50,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </a>
       </PageHero>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className={`${h2} max-w-[12ch]`}>{product.badge ? "Our best seller" : "What it does well"}</h2>
@@ -74,7 +74,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {closeUps.map((view) => (
                 <figure key={view.src}>
-                  <span className="block rounded-[12px] bg-white p-6">
+                  <span className="block rounded-[12px] bg-paper p-6">
                     <Cutout src={view.src} alt={view.alt} sizes="(max-width: 640px) 90vw, 45vw" className="h-80 lg:h-[30rem]" />
                   </span>
                   <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{view.caption}</figcaption>
@@ -86,7 +86,7 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {product.table && (
-        <section className={`section-y ${closeUps.length > 0 ? "bg-white" : "bg-mist"}`}>
+        <section className={`section-y ${closeUps.length > 0 ? "bg-paper" : "bg-mist"}`}>
           <div className="container-x">
             <h2 className={h2}>Full specifications</h2>
             {product.table.rows.length > 1 ? (
@@ -106,7 +106,7 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {product.materials && (
-        <section className="section-y bg-white">
+        <section className="section-y bg-paper">
           <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <h2 className={`${h2} max-w-[10ch]`}>What it&rsquo;s made of</h2>
             <dl>

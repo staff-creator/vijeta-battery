@@ -38,7 +38,7 @@ export default async function BlogArticlePage({ params }: Props) {
   return (
     <main id="main">
       <PageHero crumb={article.title} path={`/blog/${slug}`} title={article.title} intro={article.excerpt} image={photo.src} focus={photo.focus} />
-      <article className="section-y bg-white">
+      <article className="section-y bg-paper">
         <div className="container-x">
           <div className="max-w-[42rem] space-y-6 text-[1.1875rem] leading-relaxed text-ink/85">
             {article.body.map((paragraph) => (

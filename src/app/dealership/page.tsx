@@ -49,7 +49,7 @@ export default function DealershipPage() {
         </a>
       </PageHero>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <h2 className={`${h2} max-w-[11ch]`}>What you get from us</h2>
           <dl>
@@ -63,7 +63,7 @@ export default function DealershipPage() {
         </div>
       </section>
 
-      <section className="bg-royal text-white lg:grid lg:grid-cols-2">
+      <section className="bg-fill text-white lg:grid lg:grid-cols-2">
         <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
           <Image src="/inverter-battery.jpg" alt="A finished Vijeta inverter battery outside the factory" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[50%_60%]" />
         </div>

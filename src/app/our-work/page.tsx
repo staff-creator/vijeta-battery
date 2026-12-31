@@ -53,7 +53,7 @@ export default function OurWorkPage() {
         </a>
       </PageHero>
 
-      <div id="floor" className="scroll-mt-[var(--nav-h)] bg-white">
+      <div id="floor" className="scroll-mt-[var(--nav-h)] bg-paper">
         {stops.map((stop, index) => (
           <section key={stop.title} className="lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center">
             <Clip
@@ -92,7 +92,7 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section className="bg-royal text-white lg:grid lg:grid-cols-2">
+      <section className="bg-fill text-white lg:grid lg:grid-cols-2">
         <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]">
           <Image src="/our-work/charger-bench.jpg" alt="A Vijeta worker preparing charger wiring by hand at the bench" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[40%_30%]" />
         </div>

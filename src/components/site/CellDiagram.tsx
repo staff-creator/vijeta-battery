@@ -3,14 +3,14 @@ type Highlight = "terminals" | "plates" | "case" | "all";
 const BLUE = "var(--color-royal)";
 const PALE = "#b9cbf3";
 const GOLD = "var(--color-sun)";
-const GREEN = "#56b80a";
+const GREEN = "var(--color-leaf)";
 
 /** Exploded battery: the chosen part takes full colour, the rest stay pale. */
 export function CellDiagram({ highlight }: { highlight: Highlight }) {
   const on = (key: Highlight) => highlight === "all" || highlight === key;
   const tint = (key: Highlight, colour: string) => ({ fill: on(key) ? colour : PALE, transition: "fill 250ms ease" });
   const label = (key: Highlight) => ({
-    fill: on(key) ? "#0c1229" : "#5b6785",
+    fill: on(key) ? "#ffffff" : "#a9bbe2",
     fontWeight: on(key) ? 700 : 500,
     fontSize: 21,
   });

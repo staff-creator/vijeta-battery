@@ -59,7 +59,7 @@ export default function ChargersPage() {
         </a>
       </PageHero>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <h2 className={`${h2} max-w-[11ch]`}>30&nbsp;V, 10&nbsp;A charger</h2>
@@ -71,7 +71,7 @@ export default function ChargersPage() {
             </p>
             <figure className="mt-6 max-w-[30rem]">
               <span className="block rounded-[12px] bg-mist p-6">
-                <Cutout src="/products/charger-back.webp" alt="Back of the charger cabinet with its air vents" sizes="(max-width: 1024px) 90vw, 30rem" className="h-56" />
+                <Cutout src="/products/charger-back-cut.webp" alt="Back of the charger cabinet with its air vents" sizes="(max-width: 1024px) 90vw, 30rem" className="h-56" />
               </span>
               <figcaption className="mt-3 text-[1.0625rem]">Vented back panel</figcaption>
             </figure>
@@ -87,7 +87,7 @@ export default function ChargersPage() {
         </div>
       </section>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={`${h2} max-w-[14ch]`}>How one gets built</h2>
           <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12 ">

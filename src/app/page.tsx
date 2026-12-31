@@ -7,7 +7,6 @@ import { InsideCell } from "@/components/home/InsideCell";
 import { OrderChat } from "@/components/home/OrderChat";
 import { Papers } from "@/components/home/Papers";
 import { PowerBuyers } from "@/components/home/PowerBuyers";
-import { PowerCut } from "@/components/home/PowerCut";
 import { ProductStage } from "@/components/home/ProductStage";
 import { Questions } from "@/components/home/Questions";
 import { SectionHead } from "@/components/home/SectionHead";
@@ -75,7 +74,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="products" className="section-y bg-white">
+        <section id="products" className="section-y bg-paper">
           <SectionHead title="Our products" />
           <div className="mt-7 lg:mt-10">
             <ProductStage />
@@ -87,18 +86,14 @@ export default function Home() {
           </p>
         </section>
 
-        <section id="backup" className="section-y bg-tile">
-          <PowerCut />
-        </section>
-
-        <section className="section-y overflow-hidden bg-white">
+        <section className="section-y overflow-hidden bg-mist">
           <SectionHead title="See it being made">A look around our floor in Indore.</SectionHead>
           <FactoryReel />
         </section>
 
         <InsideCell />
 
-        <section className="section-y bg-white">
+        <section className="section-y bg-paper">
           <Papers />
         </section>
 
@@ -110,7 +105,7 @@ export default function Home() {
           <OrderChat />
         </section>
 
-        <section className="section-y bg-white">
+        <section className="section-y bg-paper">
           <Questions />
         </section>
 

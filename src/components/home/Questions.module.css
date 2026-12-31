@@ -10,5 +10,5 @@
 .item::details-content { height: 0; overflow: clip; transition: height 0.3s ease, content-visibility 0.3s allow-discrete; }
 .item[open]::details-content { height: auto; }
 .item p { padding: 0 3.5rem 1.25rem 1.25rem; font-size: 1.125rem; line-height: 1.45; }
-@media (hover: hover) { .item:hover { background: var(--color-tile); } }
+@media (hover: hover) { .item:hover { background: var(--color-lift); } }
 @media (min-width: 1024px) { .list { margin-top: 2.75rem; } .item summary { padding-inline: 1.75rem; font-size: 1.375rem; } .item p { padding-inline: 1.75rem 5rem; font-size: 1.1875rem; } }

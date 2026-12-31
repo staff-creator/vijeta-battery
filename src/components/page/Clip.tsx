@@ -65,7 +65,7 @@ export function Clip({ src, poster, label, focus = "50% 50%", className = "", si
           style={{ objectPosition: focus }}
         />
       )}
-      <span aria-hidden="true" className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-white text-ink">
+      <span aria-hidden="true" className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-paper text-ink">
         <svg viewBox="0 0 20 20" className="h-5 w-5 fill-current">
           {playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M6 3l11 7-11 7z" />}
         </svg>

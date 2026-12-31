@@ -4,7 +4,7 @@ import { faqCategories, faqItems } from "@/lib/heritage";
 /** Native disclosure: works without JavaScript and is searchable with find-in-page. */
 export function FAQ() {
   return (
-    <div className="bg-white">
+    <div className="bg-paper">
       <nav aria-label="Topics" className="border-b border-ink/15 bg-mist">
         <ul className="container-x flex flex-wrap gap-x-6 py-4 sm:gap-x-9">
           {faqCategories.map((topic) => (

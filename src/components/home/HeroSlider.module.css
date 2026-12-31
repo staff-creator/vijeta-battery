@@ -19,9 +19,8 @@
 }
 .banner { display: block; width: 100%; height: auto; }
 
-.blue { background: radial-gradient(60% 75% at 50% 88%, #3c86ff 0%, #1160e6 45%, var(--color-royal) 100%); color: #fff; }
-.green { background: radial-gradient(60% 75% at 50% 88%, #e6ffc9 0%, #a9e767 48%, #7fd130 100%); color: var(--color-ink); }
-.sky { background: radial-gradient(60% 75% at 50% 88%, #ffffff 0%, #d5e6ff 50%, #aaccff 100%); color: var(--color-ink); }
+.blue { background: radial-gradient(60% 75% at 50% 88%, #2a5cc4 0%, var(--color-fill) 45%, var(--color-paper) 100%); color: #fff; }
+.green, .sky { background: radial-gradient(60% 75% at 50% 88%, #2a5cc4 0%, var(--color-fill) 45%, var(--color-paper) 100%); color: #fff; }
 
 .inner {
   display: flex;
@@ -41,16 +40,14 @@
   justify-content: center;
   border-radius: 8px;
   padding-inline: 2rem;
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--color-sun);
+  color: var(--color-night);
   font-size: 1.1875rem;
   font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.blue .action { background: var(--color-sun); color: var(--color-ink); }
 @media (hover: hover) {
-  .action:hover { background: var(--color-royal); }
-  .blue .action:hover { background: #fff; }
+  .action:hover { background: var(--color-volt-light); }
 }
 .group {
   display: flex;

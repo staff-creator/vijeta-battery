@@ -7,7 +7,7 @@
 .line { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding-block: 1.75rem 0.5rem; }
 .logo img { width: auto; height: 4rem; }
 .links, .reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 1.25rem; font-size: 1.0625rem; font-weight: 500; }
-.whatsapp { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 50%; background: #25d366; color: #fff; }
+.whatsapp { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 50%; background: var(--color-sun); color: var(--color-night); }
 @media (min-width: 1280px) {
   .line { flex-direction: row; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
   .links, .reach { flex-wrap: nowrap; white-space: nowrap; }

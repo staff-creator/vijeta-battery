@@ -53,7 +53,7 @@ export default function ProductsPage() {
         </nav>
       </PageHero>
 
-      <section id="vehicles" className="section-y bg-white">
+      <section id="vehicles" className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>For vehicles</h2>
           <ul className="mt-6 grid gap-x-12 lg:mt-10 lg:grid-cols-2">
@@ -106,7 +106,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section id="home" className="section-y bg-white">
+      <section id="home" className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>For homes</h2>
           <div className="mt-8 grid gap-x-6 gap-y-12 lg:mt-12 lg:grid-cols-2">
@@ -147,7 +147,7 @@ export default function ProductsPage() {
           <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:mt-12 lg:grid-cols-3">
             {cells.map((product) => (
               <Link key={product.slug} href={`/products/${product.slug}`} className="block">
-                <span className="relative block aspect-[3/4] overflow-hidden rounded-[12px] bg-white">
+                <span className="relative block aspect-[3/4] overflow-hidden rounded-[12px] bg-paper">
                   {product.cutouts ? <Image src={product.cutouts[0].src} alt={product.cutouts[0].alt} fill sizes="(max-width: 1024px) 50vw, 420px" className="object-contain p-5" /> : product.image && <Image src={product.image} alt={`${product.name} cell`} fill sizes="(max-width: 1024px) 50vw, 640px" className="object-cover object-[50%_55%]" />}
                 </span>
                 <span className={`mt-4 block ${h3}`}>{product.name}</span>
@@ -156,7 +156,7 @@ export default function ProductsPage() {
               </Link>
             ))}
             <Link href="/chargers" className="col-span-2 block lg:col-span-1">
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px] bg-white lg:aspect-[3/4]">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px] bg-paper lg:aspect-[3/4]">
                 <Image src="/home/range/charger.webp" alt="Vijeta 30 V, 10 A battery charger" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-contain p-5" />
               </span>
               <span className={`mt-4 block ${h3}`}>Charger</span>

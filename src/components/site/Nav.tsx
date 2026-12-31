@@ -132,7 +132,7 @@ function ProductsMenu() {
         <Chevron className={`h-3 w-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         <span
           aria-hidden="true"
-          className={`absolute inset-x-0 bottom-0 h-[3px] bg-royal transition-opacity ${active || open ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-x-0 bottom-0 h-[3px] bg-fill transition-opacity ${active || open ? "opacity-100" : "opacity-0"}`}
         />
       </Link>
 
@@ -143,7 +143,7 @@ function ProductsMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="absolute inset-x-0 top-full z-[60] border-y border-line bg-white shadow-[0_12px_40px_-16px_rgba(12,15,23,0.2)]"
+            className="absolute inset-x-0 top-full z-[60] border-y border-line bg-paper shadow-[0_12px_40px_-16px_rgba(12,15,23,0.2)]"
           >
             <div className="container-x grid grid-cols-[repeat(3,minmax(0,1fr))_17rem] divide-x divide-line">
               {powerMenus.map((menu) => (
@@ -178,7 +178,7 @@ function ProductsMenu() {
               <div className="flex flex-col gap-px bg-line py-0 pl-px">
                 <Link
                   href="/products/tbs-san-cell"
-                  className="group flex flex-1 flex-col justify-between bg-royal p-6 text-white transition-colors hover:bg-navy"
+                  className="group flex flex-1 flex-col justify-between bg-fill p-6 text-white transition-colors hover:bg-fill"
                 >
                   <span className="eyebrow text-white/70">Best seller</span>
                   <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
@@ -188,7 +188,7 @@ function ProductsMenu() {
                 </Link>
                 <Link
                   href="/chargers"
-                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-navy hover:text-white"
+                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-fill hover:text-white"
                 >
                   <span className="eyebrow text-ink/50 group-hover:text-white/60">New</span>
                   <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
@@ -198,7 +198,7 @@ function ProductsMenu() {
                 </Link>
                 <Link
                   href="/products"
-                  className="flex items-center justify-between bg-white px-6 py-4 text-[0.82rem] font-semibold text-ink hover:text-royal"
+                  className="flex items-center justify-between bg-paper px-6 py-4 text-[0.82rem] font-semibold text-ink hover:text-royal"
                 >
                   All products
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -245,7 +245,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-white text-ink">
+      <header className="fixed inset-x-0 top-0 z-50 bg-paper text-ink">
         <Announcement />
 
         <div className="relative border-b border-line">
@@ -266,7 +266,7 @@ export function Nav() {
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-[3px] bg-royal ${isActive(link.href) ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute inset-x-0 bottom-0 h-[3px] bg-fill ${isActive(link.href) ? "opacity-100" : "opacity-0"}`}
                   />
                 </Link>
               ))}
@@ -285,7 +285,7 @@ export function Nav() {
                 href={site.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 hidden min-h-12 items-center gap-2 rounded-[8px] bg-sun px-5 text-[1.0625rem] font-semibold text-ink sweep sm:inline-flex"
+                className="ml-2 hidden min-h-12 items-center gap-2 rounded-[8px] bg-sun px-5 text-[1.0625rem] font-semibold text-night sweep sm:inline-flex"
               >
                 <WhatsAppIcon className="h-6 w-6" />
                 Enquire
@@ -318,10 +318,10 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-0 z-[70] overflow-y-auto bg-navy text-white"
+            className="fixed inset-0 z-[70] overflow-y-auto bg-fill text-white"
           >
             <div className="container-x flex h-[5.5rem] items-center justify-between">
-              <Logo light />
+              <Logo />
               <button
                 ref={closeRef}
                 type="button"

@@ -46,18 +46,18 @@
     overflow: hidden;
     border: 3px solid var(--color-ink);
     border-radius: 8px;
-    background: #fff;
-    box-shadow: 0 0 0 2px #fff;
+    background: var(--color-paper);
+    box-shadow: 0 0 0 2px var(--color-paper);
   }
   .fill {
     position: absolute;
     inset: 2px;
     border-radius: 3px;
-    background: repeating-linear-gradient(to top, transparent 0 20%, #fff 20% calc(20% + 2px)), linear-gradient(to top, var(--color-royal), var(--color-leaf));
+    background: repeating-linear-gradient(to top, transparent 0 20%, var(--color-paper) 20% calc(20% + 2px)), var(--color-leaf);
     clip-path: inset(calc((1 - var(--charge, 0)) * 100%) 0 0 0);
   }
-  .bolt { position: absolute; top: 50%; left: 50%; width: 13px; fill: var(--color-ink); stroke: #fff; stroke-width: 1.6; paint-order: stroke; transform: translate(-50%, -50%); }
+  .bolt { position: absolute; top: 50%; left: 50%; width: 13px; fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 1.6; paint-order: stroke; transform: translate(-50%, -50%); }
   .battery[data-full="true"] .bolt { animation: full 0.9s ease-in-out infinite alternate; }
-  .percent { margin-top: 0.4rem; padding: 0 0.3rem; border-radius: 6px; background: #fff; color: var(--color-ink); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .percent { margin-top: 0.4rem; padding: 0 0.3rem; border-radius: 6px; background: var(--color-paper); color: var(--color-ink); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; }
 }
 @keyframes full { to { transform: translate(-50%, -50%) scale(1.35); } }

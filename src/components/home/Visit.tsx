@@ -17,7 +17,7 @@ export function Visit() {
           We&rsquo;re near Chandan Nagar Police Station in Indore. Call before you come and someone will show you around.
         </p>
         <div className="mt-7 flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-7">
-          <a href={`tel:${site.phonePrimary}`} className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-[8px] bg-sun px-8 text-[1.25rem] font-semibold text-ink sweep sm:w-auto">
+          <a href={`tel:${site.phonePrimary}`} className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-[8px] bg-sun px-8 text-[1.25rem] font-semibold text-night sweep sm:w-auto">
             <PhoneIcon className="h-5 w-5" />
             Call 94250 74551
           </a>

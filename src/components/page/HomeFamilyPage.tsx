@@ -23,7 +23,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
         </a>
       </PageHero>
 
-      <section className="section-y bg-white">
+      <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>{family.chooseTitle}</h2>
           <ul className={`mt-6 grid gap-x-12 lg:mt-10 ${family.models.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
@@ -56,7 +56,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
             <div className="mt-8 grid gap-6 sm:grid-cols-3">
               {closeUps.map((view) => (
                 <figure key={view.src}>
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-white">
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-paper">
                     <Image
                       src={view.src}
                       alt={view.alt}
@@ -73,7 +73,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
         </section>
       )}
 
-      <section className={`section-y ${closeUps.length > 0 ? "bg-white" : "bg-mist"}`}>
+      <section className={`section-y ${closeUps.length > 0 ? "bg-paper" : "bg-mist"}`}>
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-20">
           {family.shared.length > 0 && (
             <div>

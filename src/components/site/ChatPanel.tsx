@@ -11,7 +11,7 @@ import styles from "./chat.module.css";
 
 const bubble = "w-fit max-w-[88%] whitespace-pre-wrap break-words px-4 py-3 text-[1.0625rem] leading-[1.45]";
 const headerButton = "grid h-11 w-11 shrink-0 place-items-center rounded-[8px]";
-const quick = "min-h-11 rounded-[8px] border-2 border-royal bg-paper px-3.5 py-2 text-left text-[1rem] font-semibold leading-tight text-royal hover:bg-royal hover:text-white active:bg-royal active:text-white";
+const quick = "min-h-11 rounded-[8px] border-2 border-royal bg-paper px-3.5 py-2 text-left text-[1rem] font-semibold leading-tight text-royal hover:bg-fill hover:text-white active:bg-fill active:text-white";
 
 /** On phones the page is behind the panel, so step out of the way when a link opens it. */
 const leaveOnPhone = () => {
@@ -59,7 +59,7 @@ function Uses({ onPick }: { onPick: (text: string) => void }) {
     <ul className="grid grid-cols-3 gap-2">
       {uses.map((use) => (
         <li key={use.label}>
-          <button type="button" onClick={() => onPick(use.label)} className="flex h-full w-full flex-col overflow-hidden rounded-[12px] bg-tile text-center hover:bg-royal hover:text-white active:bg-royal active:text-white">
+          <button type="button" onClick={() => onPick(use.label)} className="flex h-full w-full flex-col overflow-hidden rounded-[12px] bg-tile text-center hover:bg-fill hover:text-white active:bg-fill active:text-white">
             <span className="relative m-2 mb-0 block h-16 sm:h-[4.5rem]">
               <Image src={use.photo} alt="" fill sizes="130px" className="object-contain" />
             </span>
@@ -160,7 +160,7 @@ export function ChatPanel() {
 
   return (
     <div ref={panel} role="dialog" aria-label="Ask Vijeta" tabIndex={-1} className={styles.panel}>
-      <header className="flex shrink-0 items-center gap-2 bg-royal py-3 pl-4 pr-3 text-white">
+      <header className="flex shrink-0 items-center gap-2 bg-fill py-3 pl-4 pr-3 text-white">
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.5rem] leading-none text-white">Ask Vijeta</h2>
           <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">Instant, automatic answers</p>
@@ -171,7 +171,7 @@ export function ChatPanel() {
         <a href={`tel:${site.phonePrimary}`} aria-label={`Call ${site.phonePrimaryLabel}`} className={`${headerButton} bg-paper text-royal`}>
           <PhoneIcon className="h-6 w-6" />
         </a>
-        <button type="button" onClick={() => closeChat()} aria-label="Close chat" className={`${headerButton} hover:bg-royal-deep`}>
+        <button type="button" onClick={() => closeChat()} aria-label="Close chat" className={`${headerButton} hover:bg-fill-deep`}>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-6 w-6">
             <path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -183,7 +183,7 @@ export function ChatPanel() {
           <p className={`${bubble} rounded-[12px] rounded-bl-[3px] bg-mist`}>{greeting}</p>
           {messages.map((message) =>
             message.role === "user" ? (
-              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-3 self-end rounded-[12px] rounded-br-[3px] bg-royal text-white`}>
+              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-3 self-end rounded-[12px] rounded-br-[3px] bg-fill text-white`}>
                 {message.content}
               </p>
             ) : (
@@ -276,7 +276,7 @@ export function ChatPanel() {
           }}
           className="min-h-12 flex-1 resize-none rounded-[8px] border-2 border-ink/25 bg-paper px-3.5 py-2.5 text-[1.0625rem] leading-snug outline-none placeholder:text-ink/65 focus:border-royal"
         />
-        <button type="submit" disabled={!draft.trim() || waiting} className="min-h-12 shrink-0 rounded-[8px] bg-royal px-5 text-[1.0625rem] font-semibold text-white hover:bg-royal-deep disabled:bg-mist disabled:text-ink/60">
+        <button type="submit" disabled={!draft.trim() || waiting} className="min-h-12 shrink-0 rounded-[8px] bg-fill px-5 text-[1.0625rem] font-semibold text-white hover:bg-fill-deep disabled:bg-mist disabled:text-ink/60">
           Send
         </button>
       </form>
