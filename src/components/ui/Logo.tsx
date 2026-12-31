@@ -7,15 +7,15 @@ type Props = {
   className?: string;
 };
 
-/** The VIJETA brand mark (winged horse over the battery wordmark). `light` = white version for dark backgrounds. */
+/** The VIJETA brand mark (winged horse over the slanted VIJETA wordmark). `light` = white version for dark backgrounds. */
 export function Logo({ light = false, compact = false, className = "" }: Props) {
   return (
     <Link href="/" aria-label="VIJETA Batteries, home" className={`inline-flex items-center ${className}`}>
       <Image
-        src={light ? "/brand/vijeta-logo-white.png" : "/brand/vijeta-logo.png"}
+        src={light ? "/brand/vijeta-logo-2026-white.png" : "/brand/vijeta-logo-2026.png"}
         alt="VIJETA"
-        width={640}
-        height={316}
+        width={960}
+        height={473}
         priority
         className={`w-auto ${compact ? "h-[3.25rem] xl:h-[4.5rem]" : "h-16"}`}
       />

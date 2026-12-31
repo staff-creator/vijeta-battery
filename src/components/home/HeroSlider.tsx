@@ -18,9 +18,22 @@ import styles from "./HeroSlider.module.css";
 /**
  * The designer's banners go here. Put the files in public/home/banners and add
  * one line each; while the list has anything in it, it replaces the slides below.
- *   { src: "/home/banners/home.webp", phone: "/home/banners/home-phone.webp", alt: "…", href: "/products" }
+ *   { src: "/home/banners/range.webp", phone: "/home/banners/range-phone.webp", alt: "…", href: "/products" }
  */
-const banners: { src: string; phone?: string; alt: string; href: string }[] = [];
+const banners: { src: string; phone?: string; alt: string; href: string }[] = [
+  {
+    src: "/home/banners/range.webp",
+    phone: "/home/banners/range-phone.webp",
+    alt: "Powering India since 1988. 35+ years of excellence.",
+    href: "/products",
+  },
+  {
+    src: "/home/banners/vehicles.webp",
+    phone: "/home/banners/vehicles-phone.webp",
+    alt: "Automotive battery. Power that keeps you moving. Longer battery life, reliable performance, fits multiple vehicles. Buy now.",
+    href: "/products#vehicles",
+  },
+];
 
 type Item = { image: StaticImageData; alt: string; /** Share of the group's width. */ width: number; /** The same on phones, where the group can wrap; 0 leaves it out. */ phone: number };
 type Slide = { tone: string; title: string; line: string; link: { label: string; href: string }; items: Item[]; /** Low, wide items get more room. */ wide?: boolean };
@@ -68,18 +81,17 @@ const HOLD = 6500;
 
 export function HeroSlider() {
   const [index, setIndex] = useState(0);
-  const [stopped, setStopped] = useState(false);
   const [resting, setResting] = useState(false);
   const start = useRef(0);
 
   useEffect(() => {
-    if (stopped || resting || count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (resting || count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(() => {
       if (!document.hidden && window.scrollY < window.innerHeight) setIndex((index + 1) % count);
       else setResting(false);
     }, HOLD);
     return () => window.clearTimeout(timer);
-  }, [index, stopped, resting]);
+  }, [index, resting]);
 
   // Paused off screen: pick up again once the hero is back.
   useEffect(() => {
@@ -147,20 +159,6 @@ export function HeroSlider() {
           );
         })}
 
-      {count > 1 && (
-        <div className={styles.controls}>
-          <button type="button" onClick={() => setStopped(!stopped)} aria-label={stopped ? "Play slides" : "Pause slides"} className={styles.pause}>
-            <svg viewBox="0 0 20 20" aria-hidden="true" className="h-4 w-4 fill-current">
-              {stopped ? <path d="M5 3l12 7-12 7z" /> : <path d="M4 3h4v14H4zM12 3h4v14h-4z" />}
-            </svg>
-          </button>
-          {Array.from({ length: count }, (_, at) => (
-            <button key={at} type="button" onClick={() => go(at)} aria-label={`Slide ${at + 1} of ${count}`} aria-current={at === index} className={styles.dot}>
-              <span key={`${index}-${stopped}`} data-run={at === index && !stopped} style={{ animationDuration: `${HOLD}ms` }} />
-            </button>
-          ))}
-        </div>
-      )}
     </section>
   );
 }

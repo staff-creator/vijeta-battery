@@ -25,7 +25,7 @@ export function Footer() {
     <footer className={`${styles.footer} relative overflow-hidden bg-foot text-white`}>
       <div className={`container-x ${styles.line}`}>
         <Link href="/" aria-label="VIJETA Batteries, home" className={styles.logo}>
-          <Image src="/brand/vijeta-logo-white.png" alt="VIJETA" width={640} height={316} />
+          <Image src="/brand/vijeta-logo-2026-white.png" alt="VIJETA" width={960} height={473} />
         </Link>
         <nav aria-label="Footer" className={styles.links}>
           {links.map((link) => (

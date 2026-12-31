@@ -947,17 +947,12 @@ html.vj-lock .hero-swoosh path {
 /* Things slide in from the side; never let that widen the page on phones. */
 main { overflow-x: clip; }
 
-/* Colour sweeps across a button instead of a flat swap. */
-.sweep {
-  background-image: linear-gradient(var(--sweep, #0c1229), var(--sweep, #0c1229));
-  background-repeat: no-repeat;
-  background-size: 0% 100%;
-  transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1), color 0.25s ease 0.08s;
-}
+/* Buttons simply change colour when pointed at or pressed. */
+.sweep { transition: background-color 0.15s ease, color 0.15s ease; }
 @media (hover: hover) {
-  .sweep:hover { background-size: 100% 100%; color: var(--sweep-text, #fff); }
+  .sweep:hover { background-color: var(--sweep, #0c1229); color: var(--sweep-text, #fff); }
 }
-.sweep:active { background-size: 100% 100%; color: var(--sweep-text, #fff); }
+.sweep:active { background-color: var(--sweep, #0c1229); color: var(--sweep-text, #fff); }
 
 /* Client logos: one strip, two copies, moves by exactly one copy. */
 .logo-strip { display: flex; width: max-content; animation: logo-strip 40s linear infinite; }
