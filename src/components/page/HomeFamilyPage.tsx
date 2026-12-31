@@ -28,9 +28,9 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
           <h2 className={h2}>{family.chooseTitle}</h2>
           <ul className={`mt-6 grid gap-x-12 lg:mt-10 ${family.models.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
             {family.models.map((model) => (
-              <li key={model.id} id={model.id} className="scroll-mt-28 py-5">
-                <span className="mb-5 block rounded-[12px] bg-mist p-6">
-                  <Cutout src={model.photo.src} alt={model.photo.alt} sizes="(max-width: 1024px) 90vw, 40vw" className="h-56 lg:h-64" />
+              <li key={model.id} id={model.id} className="scroll-mt-28 py-4 max-sm:grid max-sm:grid-cols-[8.5rem_1fr] max-sm:content-start max-sm:gap-x-4 sm:py-5">
+                <span className="block rounded-[12px] bg-mist p-3 max-sm:row-span-3 max-sm:self-start sm:mb-5 sm:p-6">
+                  <Cutout src={model.photo.src} alt={model.photo.alt} sizes="(max-width: 1024px) 90vw, 40vw" className="h-32 sm:h-56 lg:h-64" />
                 </span>
                 <h3 className={h3}>{model.name}</h3>
                 <p className={`mt-2 max-w-[34rem] ${body}`}>{model.pick}</p>
@@ -53,10 +53,10 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
         <section className="section-y bg-mist">
           <div className="container-x">
             <h2 className={h2}>Up close</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6">
               {closeUps.map((view) => (
-                <figure key={view.src}>
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-[12px] bg-paper">
+                <figure key={view.src} className={closeUps.length % 2 ? "group max-sm:first:col-span-2" : ""}>
+                  <span className="relative block aspect-[4/5] overflow-hidden max-sm:group-first:aspect-[4/3] rounded-[12px] bg-paper">
                     <Image
                       src={view.src}
                       alt={view.alt}

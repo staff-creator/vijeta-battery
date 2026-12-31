@@ -5,7 +5,7 @@
 .base { height: clamp(0.65rem, 1.6vw, 1.2rem); border-radius: 2px 2px 40% 40% / 2px 2px 100% 100%; background: linear-gradient(#dfe5ee 0 45%, #9ca8bb 45%); }
 .base::before { content: ""; display: block; width: 14%; height: 40%; margin-inline: auto; border-radius: 0 0 8px 8px; background: #aeb9ca; }
 .screen { container-type: inline-size; overflow: hidden; border-radius: 3px; }
-.app { display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 16 / 14; overflow: hidden; background: #fff; color: #0a0a0a; font-family: "Segoe UI", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif; font-size: 3.7cqw; line-height: 1.36; text-align: left; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr); aspect-ratio: 1 / 1.12; overflow: hidden; background: #fff; color: #0a0a0a; font-family: "Segoe UI", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif; font-size: max(3.7cqw, 0.9375rem); line-height: 1.36; text-align: left; }
 .app b { font-weight: 500; }
 .icon { flex: none; width: 1.7em; height: 1.7em; fill: none; stroke: #3b4a54; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .solid { fill: #3b4a54; stroke: none; }

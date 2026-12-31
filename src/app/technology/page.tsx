@@ -60,9 +60,9 @@ export default function TechnologyPage() {
       <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>Inside our factory</h2>
-          <div className="mt-7 grid gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+          <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 lg:mt-12 lg:grid-cols-3 lg:gap-5">
             {factory.map((item) => (
-              <figure key={item.src}>
+              <figure key={item.src} className="max-lg:first:col-span-2">
                 <div className="relative overflow-hidden rounded-[16px]">
                   <Clip src={item.src} poster={item.poster} label={item.title} sizes="(max-width: 1023px) 100vw, 34vw" className="relative aspect-[4/3] lg:aspect-[4/5]" />
                 </div>
@@ -100,12 +100,12 @@ export default function TechnologyPage() {
           <h2 className={h2}>In our vehicle batteries</h2>
           <dl className="mt-8 grid gap-9 lg:mt-12 lg:grid-cols-3 lg:gap-12">
             {vehicle.map((item) => (
-              <div key={item.value}>
-                <dd aria-hidden="true">
-                  <Cutout src={`/home/range/${item.image}.webp`} alt="" sizes="(max-width: 1023px) 90vw, 30vw" className="mb-6 h-44 lg:h-56" />
+              <div key={item.value} className="max-sm:grid max-sm:grid-cols-[7.5rem_1fr] max-sm:gap-x-4">
+                <dd aria-hidden="true" className="max-sm:row-span-3">
+                  <Cutout src={`/home/range/${item.image}.webp`} alt="" sizes="(max-width: 1023px) 90vw, 30vw" className="h-24 sm:mb-6 sm:h-44 lg:h-56" />
                 </dd>
-                <dt className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-bold leading-none">{item.value}</dt>
-                <dd className="mt-3 text-[1.1875rem] font-semibold">{item.note}</dd>
+                <dt className="font-display text-[clamp(1.75rem,3.6vw,3.5rem)] font-bold leading-none">{item.value}</dt>
+                <dd className="mt-1.5 text-[1.1875rem] font-semibold leading-snug sm:mt-3">{item.note}</dd>
                 <dd className={`mt-2 max-w-[30rem] ${body}`}>{item.copy}</dd>
               </div>
             ))}

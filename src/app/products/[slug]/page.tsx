@@ -66,11 +66,11 @@ export default async function ProductDetailPage({ params }: Props) {
         <section className="section-y bg-mist">
           <div className="container-x">
             <h2 className={h2}>Up close</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6">
               {closeUps.map((view) => (
-                <figure key={view.src}>
-                  <span className="block rounded-[12px] bg-paper p-6">
-                    <Cutout src={view.src} alt={view.alt} sizes="(max-width: 640px) 90vw, 45vw" className="h-80 lg:h-[30rem]" />
+                <figure key={view.src} className={closeUps.length % 2 ? "max-sm:first:col-span-2" : ""}>
+                  <span className="block rounded-[12px] bg-paper p-3 sm:p-6">
+                    <Cutout src={view.src} alt={view.alt} sizes="(max-width: 640px) 90vw, 45vw" className="h-56 sm:h-80 lg:h-[30rem]" />
                   </span>
                   <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{view.caption}</figcaption>
                 </figure>

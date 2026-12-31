@@ -23,8 +23,6 @@ const nextConfig: NextConfig = {
     const to = (slugs: string[], destination: string) =>
       slugs.map((slug) => ({ source: `/products/${slug}`, destination, permanent: false }));
     return [
-      // Typed as /colour=light instead of ?colour=light.
-      { source: "/:word(colour|color)=:pick(light|dark)", destination: "/?colour=:pick", permanent: false },
       ...to(["sino", "electro", "omega", "sigma", "sinospark", "wattrix", "sine-wave-home-ups", "square-wave-home-ups"], "/products/home-inverters"),
       ...to(["regular", "smart", "citimax"], "/products/inverter-batteries"),
       ...to(["lithtec-combo", "lithtec-combo-series", "lithium-battery"], "/products"),

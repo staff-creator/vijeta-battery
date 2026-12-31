@@ -39,7 +39,6 @@ const columns = [
   },
 ];
 
-/** Light in both colour versions, so the black logo shows. */
 export function Footer() {
   return (
     <footer data-theme="light" className={`${styles.footer} border-t border-line bg-band`}>
@@ -52,7 +51,7 @@ export function Footer() {
         </div>
 
         {columns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
+          <nav key={column.title} aria-label={column.title} className={column.title === "Help" ? styles.help : undefined}>
             <h2 className={styles.title}>{column.title}</h2>
             <ul>
               {column.links.map((link) => (
@@ -68,7 +67,7 @@ export function Footer() {
 
         <div className={styles.contact}>
           <h2 className={styles.title}>Talk to us</h2>
-          <ul>
+          <ul className={styles.ways}>
             <li>
               <a href={`tel:${site.phonePrimary}`} className={styles.link}>
                 {site.phonePrimaryLabel}

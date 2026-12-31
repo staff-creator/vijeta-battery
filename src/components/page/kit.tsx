@@ -85,7 +85,7 @@ export function Band({ title, copy, label, href, image, focus = "50% 50%" }: Ban
   const external = href.startsWith("http");
   const action = `${button} mt-7 w-full bg-sun text-night sm:w-fit`;
   return (
-    <section data-band data-theme="dark" className="relative grid min-h-[26rem] items-end overflow-hidden bg-foot lg:min-h-[32rem]">
+    <section data-band data-theme="dark" className="relative grid min-h-[20rem] items-end overflow-hidden bg-foot sm:min-h-[26rem] lg:min-h-[32rem]">
       <Image src={image} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: focus }} />
       <div aria-hidden="true" className="absolute inset-0 bg-band/75" />
       <div className="container-x relative py-12 lg:py-16">
