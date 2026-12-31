@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
 import { DealerStrip } from "@/components/home/DealerStrip";
-import { FactoryReel } from "@/components/home/FactoryReel";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { OrderChat } from "@/components/home/OrderChat";
 import { Papers } from "@/components/home/Papers";
@@ -96,11 +95,6 @@ export default function Home() {
           <OrderChat />
         </section>
 
-        <section className="section-y overflow-hidden bg-band">
-          <SectionHead title="See it being made">A look around our factory in Indore.</SectionHead>
-          <FactoryReel />
-        </section>
-
         <section className="section-y bg-paper">
           <Papers />
         </section>
@@ -110,7 +104,7 @@ export default function Home() {
         </section>
 
         <section className="section-y bg-paper">
-          <SectionHead title="State boards in six states">Made in Indore, running in substations from Gujarat to Bihar.</SectionHead>
+          <SectionHead title="State boards in five states">Made in Indore, running in substations from Gujarat to Bihar.</SectionHead>
           <StateMap />
         </section>
 

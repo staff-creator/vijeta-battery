@@ -8,7 +8,6 @@ import shapes from "./states.json";
 const states: { name: keyof typeof shapes.states; buyers: string }[] = [
   { name: "Madhya Pradesh", buyers: "State Electricity Board, Power Transmission, Power Generating and Poorv Kshetra Vidyut Vitaran" },
   { name: "Chhattisgarh", buyers: "State Power Distribution and State Power Transmission" },
-  { name: "Rajasthan", buyers: "State Electricity Board" },
   { name: "Gujarat", buyers: "Energy Transmission Corporation" },
   { name: "Maharashtra", buyers: "State Electricity Board" },
   { name: "Bihar", buyers: "State Electricity Board" },
@@ -69,7 +68,7 @@ export function StateMap() {
 
   return (
     <div ref={box} onPointerLeave={leave} className={`container-x ${styles.split}`}>
-        <svg viewBox={`-6 -6 ${shapes.width + 12} ${shapes.height + 12}`} aria-hidden="true" className={styles.map}>
+        <svg viewBox={`-6 54 ${shapes.width + 12} ${shapes.height - 48}`} aria-hidden="true" className={styles.map}>
           {states.map((item, at) => (
             <path key={item.name} d={shapes.states[item.name].path} data-on={at === active} onPointerEnter={hover(at)} onClick={() => tap(at)} className={styles.state} />
           ))}

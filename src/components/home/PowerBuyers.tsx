@@ -4,25 +4,24 @@ import styles from "./PowerBuyers.module.css";
 
 const buyers = [
   { name: "NTPC", file: "ntpc", width: 480, height: 251 },
-  { name: "POWERGRID", file: "powergrid", width: 480, height: 143 },
   { name: "MP Poorv Kshetra Vidyut Vitaran", file: "mpez", width: 337, height: 337 },
-  { name: "Tata Power", file: "tata-power", width: 480, height: 290 },
-  { name: "Torrent Power", file: "torrent-power", width: 480, height: 148 },
-  { name: "Adani", file: "adani", width: 480, height: 164 },
   { name: "Reliance Power", file: "reliance-power", width: 480, height: 147 },
+  { name: "L&T Power", file: "larsen-toubro", width: 480, height: 480 },
   { name: "Airtel", file: "airtel", width: 480, height: 484 },
   { name: "BSNL", file: "bsnl", width: 480, height: 171 },
+  { name: "Vodafone", file: "vodafone", width: 480, height: 119 },
+  { name: "Idea", file: "idea", width: 480, height: 287 },
 ];
-const rows = [buyers.slice(0, 5), [...buyers.slice(5), buyers[0]]];
+const rows = [buyers.slice(0, 4), buyers.slice(4)];
 
 /** Logos running sideways. Each strip is repeated so it never shows a gap on wide screens. */
 function LogoStrip({ row, reverse = false }: { row: typeof buyers; reverse?: boolean }) {
   return (
     <div className={styles.strip} data-reverse={reverse}>
-      {[0, 1, 2, 3].map((copy) => (
+      {[0, 1, 2, 3, 4, 5].map((copy) => (
         <ul key={copy} data-own-motion="" aria-hidden={copy > 0 || undefined} className={styles.set}>
           {row.map((buyer) => (
-            <li key={buyer.name} aria-hidden={(reverse && buyer.name === "NTPC") || undefined} className={styles.card}>
+            <li key={buyer.name} className={styles.card}>
               <Image src={`/clients/${buyer.file}.png`} alt={buyer.name} width={buyer.width} height={buyer.height} loading="eager" sizes="220px" className={styles.logo} />
             </li>
           ))}
