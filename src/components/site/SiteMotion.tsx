@@ -42,6 +42,14 @@ const moves = {
   ],
 };
 
+/** Phones scroll in fast flicks, so nothing is ever hidden there: things only slide the last bit into place. */
+const phoneMoves: typeof moves = {
+  band: () => [],
+  title: (el) => [{ on: el, frames: [{ transform: "translateY(0.6em)" }, { transform: "none" }], duration: 700, easing: settle }],
+  item: (el) => [{ on: el, frames: [{ transform: "translateY(1.5rem)" }, { transform: "none" }], duration: 600, easing: settle }],
+  photo: (el) => moves.photo(el).slice(1),
+};
+
 type Kind = keyof typeof moves;
 
 const targets: [Kind, string][] = [
@@ -60,6 +68,7 @@ export function SiteMotion() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const set = window.matchMedia("(max-width: 639px)").matches ? phoneMoves : moves;
     const waiting = new Map<HTMLElement, Animation[]>();
     const running = new Set<Animation>();
     const known = new WeakSet<Element>();
@@ -83,7 +92,7 @@ export function SiteMotion() {
       for (let up = el.parentElement; up; up = up.parentElement) if (waiting.has(up)) return;
       waiting.set(
         el,
-        moves[kind](el).map(({ on, frames, ...timing }) => {
+        set[kind](el).map(({ on, frames, ...timing }) => {
           const animation = on.animate(frames, { ...timing, fill: "backwards" });
           animation.pause();
           running.add(animation);

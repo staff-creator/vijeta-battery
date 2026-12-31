@@ -95,13 +95,13 @@ export default function ChargersPage() {
       <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>How one gets built</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12">
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:mt-12">
             {build.map((item) => (
               <figure key={item.code}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-ink/10">
                   <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
                 </div>
-                <figcaption className="mt-4">
+                <figcaption className="mt-3 sm:mt-4">
                   <span className={`block ${h3}`}>{item.title}</span>
                   <span className={`mt-1.5 block max-w-[34rem] ${body}`}>{item.detail}</span>
                 </figcaption>

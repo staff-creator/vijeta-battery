@@ -98,7 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${barlow.variable} ${barlowBody.variable}`}
@@ -107,17 +107,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* Charging-battery loader drawn in CSS: five cells fill in light blue,
           the battery tops out with a bolt, then the screen slides away. */}
       <head>
-      {/* Add ?colour=light to any address for the light version, ?colour=dark to go back. Remembered until the tab closes. */}
-      <InlineScript html={`
-  (function () {
-    var pick = /[?&]colou?r=(light|dark)\\b/.exec(location.search), colour = pick && pick[1];
-    try {
-      if (colour) sessionStorage.setItem('vj-colour', colour);
-      else colour = sessionStorage.getItem('vj-colour');
-    } catch (e) {}
-    if (colour === 'light' || colour === 'dark') document.documentElement.setAttribute('data-theme', colour);
-  })();
-`} />
       <style>{`
   html.vj-lock, html.vj-lock body { overflow: hidden; }
   #vj-loader {

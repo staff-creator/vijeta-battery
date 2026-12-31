@@ -24,9 +24,7 @@ const nextConfig: NextConfig = {
       slugs.map((slug) => ({ source: `/products/${slug}`, destination, permanent: false }));
     return [
       // This branch only forwards the old light link to the current site.
-      { source: "/:path*", destination: "https://dev.vijetabatteries.com/:path*?colour=light", permanent: false },
-      // Typed as /colour=light instead of ?colour=light.
-      { source: "/:word(colour|color)=:pick(light|dark)", destination: "/?colour=:pick", permanent: false },
+      { source: "/:path*", destination: "https://dev.vijetabatteries.com/:path*", permanent: false },
       ...to(["sino", "electro", "omega", "sigma", "sinospark", "wattrix", "sine-wave-home-ups", "square-wave-home-ups"], "/products/home-inverters"),
       ...to(["regular", "smart", "citimax"], "/products/inverter-batteries"),
       ...to(["lithtec-combo", "lithtec-combo-series", "lithium-battery"], "/products"),
@@ -35,8 +33,6 @@ const nextConfig: NextConfig = {
   // Ensure proper MIME types and caching for video files on Vercel
   async headers() {
     return [
-      // This branch only forwards the old light link to the current site.
-      { source: "/:path*", destination: "https://dev.vijetabatteries.com/:path*?colour=light", permanent: false },
       {
         source: "/:path*.mp4",
         headers: [
