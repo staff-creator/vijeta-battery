@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { DealerShelf } from "@/components/dealership/DealerShelf";
+import styles from "@/components/dealership/Dealership.module.css";
+import questions from "@/components/home/Questions.module.css";
 import { Contact } from "@/components/site/Contact";
-import { PageHero, body, gold, h2, h3, textLink } from "@/components/page/kit";
+import { PageHero, body, gold, h2, textLink } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -12,22 +15,24 @@ export const metadata = pageMetadata({
 });
 
 const benefits = [
-  {
-    title: "Your territory",
-    copy: "We talk through your area, the vehicles your customers run and the stock mix that suits your shop.",
-  },
-  {
-    title: "Stock planning",
-    copy: "Gold and Silver, six applications and the fast-moving sizes. We plan it with you, so your money isn't stuck in slow stock.",
-  },
-  {
-    title: "Warranty support",
-    copy: "Your customers bring the claim to you, and you deal directly with our team.",
-  },
-  {
-    title: "A direct line to the plant",
-    copy: "You deal with the factory itself. If a batch or a claim needs attention, call us.",
-  },
+  { image: "/origin-indore-unit-crop.jpg", focus: "50% 70%", title: "You deal with the factory", copy: "There's nobody in between. If a batch or a claim needs attention, you call us." },
+  { image: "/inverter-battery.jpg", focus: "50% 100%", title: "Your area", copy: "We talk through your territory before you start." },
+  { image: "/quality-checking.jpg", focus: "50% 40%", title: "Warranty help", copy: "Customers come to you, and our team handles the claim." },
+  { image: "/dispatch-packaging-detail.jpg", focus: "50% 50%", title: "Stock that sells", copy: "We plan it around what your customers drive and use, so your money isn't stuck in batteries that sit." },
+];
+
+/** From the dealer answers in heritage.ts. */
+const steps = [
+  { title: "Tell us about your shop", copy: "Your city, what you sell now and roughly how much you sell in a month." },
+  { title: "We talk it through", copy: "Territory, prices, margins and what to stock, directly with our sales team." },
+  { title: "You start selling", copy: "Your stock comes from our factory in Indore, and we help you match each battery to the vehicle." },
+];
+
+const answers = [
+  { q: "Are you taking new dealers?", a: "Yes, in areas where we have room. Send us your location and we'll tell you." },
+  { q: "Is there a minimum order?", a: "It depends on the products you want. Send us your list and we'll confirm." },
+  { q: "What margin will I get?", a: "Our sales team will talk prices and margins with you directly." },
+  { q: "What happens when a customer has a warranty claim?", a: "They bring you the battery, the invoice and the warranty card. You test it and start the claim, and our team takes it from there." },
 ];
 
 export default function DealershipPage() {
@@ -50,28 +55,64 @@ export default function DealershipPage() {
       </PageHero>
 
       <section className="section-y bg-paper">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <h2 className={`${h2} max-w-[11ch]`}>What you get from us</h2>
-          <dl>
+        <div className="container-x">
+          <h2 className={h2}>What you get from us</h2>
+          <ul data-own-motion="" className={styles.cards}>
             {benefits.map((item) => (
-              <div key={item.title} className="border-t border-ink/20 py-6 first:border-0 first:pt-0 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-8">
-                <dt className={h3}>{item.title}</dt>
-                <dd className={`mt-2 sm:mt-0 ${body}`}>{item.copy}</dd>
-              </div>
+              <li key={item.title} className={styles.card}>
+                <Image src={item.image} alt="" fill sizes="(max-width: 1023px) 100vw, 45vw" style={{ objectPosition: item.focus }} />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-fill text-white lg:grid lg:grid-cols-2">
-        <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
-          <Image src="/inverter-battery.jpg" alt="A finished Vijeta inverter battery outside the factory" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover object-[50%_60%]" />
+      <section className="section-y bg-mist">
+        <div className="container-x">
+          <h2 className={h2}>Fill your shelf</h2>
+          <p className={`mt-4 max-w-[36rem] ${body}`}>Tap what you&apos;d like to stock, then send us the list. We&apos;ll come back with prices.</p>
+          <DealerShelf />
         </div>
-        <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
-          <h2 className={`${h2} max-w-[14ch]`}>One maker, most of what your customers ask for</h2>
-          <p className="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-white/90">
-            Cars, tractors, rickshaws, trucks, home inverters and chargers, all from one supplier.
-          </p>
+      </section>
+
+      <section className="section-y bg-paper">
+        <div className="container-x">
+          <h2 className={h2}>How to become a dealer</h2>
+          <ol className={styles.steps}>
+            {steps.map((item, index) => (
+              <li key={item.title}>
+                <span aria-hidden="true" className={styles.cell} style={{ "--full": (index + 1) / 3 } as React.CSSProperties}>
+                  <i />
+                  <b>{index + 1}</b>
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-y bg-band">
+        <div className="container-x lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className={h2}>What dealers ask us</h2>
+          <div className={`${questions.list} lg:!mt-0`}>
+            {answers.map((item, at) => (
+              <details key={item.q} name="dealer-questions" open={at === 0} className={questions.item}>
+                <summary>
+                  {item.q}
+                  <span aria-hidden="true" />
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -79,7 +120,7 @@ export default function DealershipPage() {
         id="enquiry"
         defaultType="Dealership"
         title="Tell us about your shop"
-        intro="Send your city, the kind of shop you run and what you stock today. We'll reply about territory, series and stock."
+        intro="Send your city, the kind of shop you run and what you stock today. We'll reply about territory, prices and stock."
       />
     </main>
   );
