@@ -38,15 +38,16 @@ export default function WarrantyPage() {
             <p className={`mt-4 max-w-[34rem] ${body}`}>
               Manufacturing defects are covered for the full term. These are not:
             </p>
-            <Points items={["Normal wear", "Misuse", "Physical damage", "Charging by someone unauthorised"]} />
+            <Points items={["Normal wear or misuse", "Physical damage, tampering or broken seals", "Damage from a faulty charger or inverter", "Running the battery without water", "Charging by someone unauthorised"]} />
           </div>
           <div className="min-w-0">
-            <h2 className={h2}>Side by side</h2>
+            <h2 className={h2}>Gold and Silver</h2>
             <SpecTable
               caption="Gold and Silver compared"
               headers={["", "Gold", "Silver"]}
               rows={warrantyRows.map((row) => [row.label, row.gold, row.silver])}
             />
+            <p className={`mt-5 ${body}`}>These are for vehicle batteries. The SAN 100 cell and our charger have 24 months. For inverters and inverter batteries, ask us before you buy.</p>
           </div>
         </div>
       </section>

@@ -109,9 +109,9 @@ export const chargerProducts = [
   {
     code: "01",
     tag: "Finished unit",
-    title: "The finished charger",
+    title: "Wiring it up",
     detail:
-      "Transformer, control card and cabling fitted inside the cabinet, ready for the final check before dispatch.",
+      "The transformer and wiring go in before the front is fitted.",
     image: ourWorkMedia.chargers.complete,
   },
   {
@@ -119,7 +119,7 @@ export const chargerProducts = [
     tag: "Control electronics",
     title: "Controls and meters",
     detail:
-      "The control board, meters and switchgear are laid out and wired by hand inside the cabinet.",
+      "The board, meters and switches are wired by hand inside the cabinet.",
     image: ourWorkMedia.chargers.controls,
   },
   {
@@ -135,15 +135,15 @@ export const chargerProducts = [
     tag: "Fabrication",
     title: "Cabinets",
     detail:
-      "Cut, formed and vented, then stacked ready for assembly.",
+      "Cut, bent and vented, then stacked ready to be filled.",
     image: ourWorkMedia.chargers.enclosures,
   },
   {
     code: "05",
     tag: "Workbench craft",
-    title: "Wiring Harness Assembly",
+    title: "Wiring",
     detail:
-      "Wires cut, terminals fitted and harnesses prepared by hand at the bench — the patient detail behind every charger.",
+      "Wires are cut and fitted by hand at the bench.",
     image: ourWorkMedia.chargers.bench,
   },
 ];

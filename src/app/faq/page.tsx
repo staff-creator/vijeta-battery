@@ -29,7 +29,7 @@ export default function FAQPage() {
         crumb="Questions"
         path="/faq"
         title="Questions we get every day"
-        intro="Battery types and sizes, tenders, warranty, care and dealerships. Pick a topic, then tap a question."
+        intro="Pick a topic, then tap a question."
         image="/quality-checking.jpg"
         alt="Workers fitting plates into battery cells at the Vijeta factory"
         focus="50% 35%"

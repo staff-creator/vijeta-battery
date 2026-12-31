@@ -11,8 +11,8 @@ export const site = {
   phonePrimaryLabel: "+91 94250 74551",
   phones: [
     { label: "+91 94250 74551", tel: "+919425074551", note: "Sales executive" },
-    { label: "+91 99817 18000", tel: "+919981718000", note: "Plant & general" },
-    { label: "+91 93025 30420", tel: "+919302530420", note: "Enquiries" },
+    { label: "+91 99817 18000", tel: "+919981718000", note: "Factory" },
+    { label: "+91 93025 30420", tel: "+919302530420", note: "Other number" },
   ],
   email: "vijetaaccumulators@gmail.com",
   address: {
@@ -54,6 +54,8 @@ export const enquiryTypes = [
   "Tractor battery",
   "Auto rickshaw battery",
   "Commercial vehicle battery",
+  "Inverter battery",
+  "Home inverter",
   "Industrial / solar battery",
   "Chargers & accessories",
   "Dealership",
@@ -70,19 +72,19 @@ export const categories = [
   {
     tag: "Agriculture",
     title: "Tractor",
-    copy: "High-torque cranking for cold mornings, long field hours and constant vibration.",
+    copy: "Starts on cold mornings and holds up to long days in the field.",
     icon: "tractor",
   },
   {
     tag: "Urban",
     title: "Auto rickshaw",
-    copy: "Compact, vibration-resistant batteries for three-wheelers on the road all day.",
+    copy: "Small batteries for autos that run all day.",
     icon: "rickshaw",
   },
   {
     tag: "Heavy duty",
     title: "Commercial & HCV",
-    copy: "For trucks, buses and LCVs that do long hauls, rough roads and repeated starts.",
+    copy: "For long hauls, rough roads and starting many times a day.",
     icon: "truck",
   },
   {
@@ -127,21 +129,21 @@ export const technology = [
     key: "cranking",
     title: "Cranking power",
     copy:
-      "A cold engine needs a short, heavy burst of current. A wide plate surface and a low-resistance grid let the battery deliver it on the first turn.",
+      "A cold engine needs a short, heavy burst of power. Wide plates let the battery give it on the first turn of the key.",
     highlight: "terminals",
   },
   {
     key: "life",
     title: "Service life",
     copy:
-      "The grids are lead-calcium alloy. It resists corrosion and water loss, so the battery holds its capacity through Indian summers.",
+      "The metal inside is lead-calcium. It resists rust and loses less water, so the battery keeps going through Indian summers.",
     highlight: "plates",
   },
   {
     key: "maintenance",
     title: "Low maintenance",
     copy:
-      "A sealed, impact-resistant case and tight control of the electrolyte mean fewer top-ups.",
+      "The case is made to take knocks, and the battery is built to need fewer top-ups.",
     highlight: "case",
   },
   {
@@ -162,10 +164,9 @@ export const stats = [
 
 export const warrantyRows = [
   { label: "Warranty", gold: "36 months", silver: "24 months" },
-  { label: "Best for", gold: "Cars, SUVs & commercial", silver: "Everyday automotive" },
+  { label: "Best for", gold: "Cars, SUVs, trucks", silver: "Everyday driving" },
   { label: "Cranking", gold: "High reserve", silver: "Dependable" },
   { label: "Maintenance", gold: "Low", silver: "Low" },
-  { label: "Cover", gold: "Manufacturing defects", silver: "Manufacturing defects" },
 ] as const;
 
 export const claimSteps = [
@@ -174,12 +175,12 @@ export const claimSteps = [
     copy: "Ask for the warranty card and an invoice in your name. The cover depends on them.",
   },
   {
-    title: "Keep the invoice",
-    copy: "It is the only proof of purchase we need. Photograph it and keep it with the vehicle papers.",
+    title: "Keep the invoice and card",
+    copy: "Take a photo of both and keep them somewhere safe.",
   },
   {
-    title: "Return to the dealer",
-    copy: "They will test the battery and start the claim. Our team handles it from there.",
+    title: "Go back to the dealer",
+    copy: "Bring the battery, invoice and card. They'll test it and start the claim, and our team takes it from there.",
   },
 ] as const;
 

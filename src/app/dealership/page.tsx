@@ -10,21 +10,21 @@ import { site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Become a battery dealer",
   description:
-    "Sell Vijeta batteries in Madhya Pradesh and central India. Talk to the factory about territory, margins, stock planning and warranty support.",
+    "Sell Vijeta batteries in Madhya Pradesh and central India. Talk to the factory about your area, margins, stock planning and warranty support.",
   path: "/dealership",
 });
 
 const benefits = [
   { image: "/origin-indore-unit-crop.jpg", focus: "50% 70%", title: "You deal with the factory", copy: "There's nobody in between. If a batch or a claim needs attention, you call us." },
-  { image: "/inverter-battery.jpg", focus: "50% 100%", title: "Your area", copy: "We talk through your territory before you start." },
-  { image: "/quality-checking.jpg", focus: "50% 40%", title: "Warranty help", copy: "Customers come to you, and our team handles the claim." },
-  { image: "/dispatch-packaging-detail.jpg", focus: "50% 50%", title: "Stock that sells", copy: "We plan it around what your customers drive and use, so your money isn't stuck in batteries that sit." },
+  { image: "/owner-ajay-kumar-jain-office.jpg", focus: "50% 85%", title: "Your area", copy: "We agree your area with you before you start." },
+  { image: "/quality-checking.jpg", focus: "50% 40%", title: "Warranty help", copy: "You test the battery and start the claim. Our team takes it from there." },
+  { image: "/inverter-battery.jpg", focus: "50% 80%", title: "Stock that sells", copy: "We plan it around what your customers drive and use, so your money isn't stuck in batteries that sit." },
 ];
 
 /** From the dealer answers in heritage.ts. */
 const steps = [
   { title: "Tell us about your shop", copy: "Your city, what you sell now and roughly how much you sell in a month." },
-  { title: "We talk it through", copy: "Territory, prices, margins and what to stock, directly with our sales team." },
+  { title: "We talk it through", copy: "Area, prices, margins and what to stock, directly with our sales team." },
   { title: "You start selling", copy: "Your stock comes from our factory in Indore, and we help you match each battery to the vehicle." },
 ];
 
@@ -42,7 +42,7 @@ export default function DealershipPage() {
         crumb="Dealership"
         path="/dealership"
         title="Sell Vijeta at your counter"
-        intro="We're adding dealers across central India. If you run a workshop, garage or parts shop, let's talk territory, margins and stock."
+        intro="We're adding dealers across central India. If you run a workshop, garage or parts shop, we'd like to hear from you."
         image="/dispatch-packaging.jpg"
         alt="Stacked cartons ready to leave the Vijeta factory"
       >
@@ -119,8 +119,8 @@ export default function DealershipPage() {
       <Contact
         id="enquiry"
         defaultType="Dealership"
-        title="Tell us about your shop"
-        intro="Send your city, the kind of shop you run and what you stock today. We'll reply about territory, prices and stock."
+        title="Apply to be a dealer"
+        intro="Fill this in or call us. We'll ring you back to talk it through."
       />
     </main>
   );

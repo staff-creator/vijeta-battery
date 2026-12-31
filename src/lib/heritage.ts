@@ -527,42 +527,42 @@ export const plantSteps = [
   {
     index: "01",
     title: "Grid casting",
-    copy: "Lead alloy is cast into grids, the skeleton that carries current through the battery.",
+    copy: "Lead is melted and cast into grids, the frame that carries power through the battery.",
   },
   {
     index: "02",
     title: "Paste mixing",
-    copy: "Lead oxide is mixed into an active paste with controlled water and acid ratios.",
+    copy: "Lead oxide is mixed with water and acid into a thick paste.",
   },
   {
     index: "03",
     title: "Pasting and curing",
-    copy: "Paste is applied to the grids and cured under controlled humidity and heat so it bonds.",
+    copy: "The paste is pressed onto the grids, then left to set in warm, damp air so it grips.",
   },
   {
     index: "04",
     title: "Formation",
-    copy: "Plates are charged for the first time under controlled current. This is the step that decides a battery's life.",
+    copy: "The plates get their first charge, slowly. This is the step that decides how long a battery lasts.",
   },
   {
     index: "05",
     title: "Assembly",
-    copy: "Plates and separators are stacked, welded and sealed into the container.",
+    copy: "Plates and separators are stacked, joined and sealed into the case.",
   },
   {
     index: "06",
     title: "Filling and charging",
-    copy: "Electrolyte is filled and every battery receives its initial charge.",
+    copy: "Acid goes in and the finished battery is charged.",
   },
   {
     index: "07",
     title: "Testing",
-    copy: "Every lot is checked for capacity, voltage and leaks before it is cleared for dispatch.",
+    copy: "Batteries are checked for capacity, voltage and leaks before they can leave.",
   },
   {
     index: "08",
     title: "Dispatch",
-    copy: "Batteries are labelled, packed and shipped with their test reports.",
+    copy: "They're labelled, packed and loaded onto the truck.",
   },
 ];
 
@@ -621,27 +621,27 @@ export const tenderSteps = [
   {
     index: "01",
     title: "We check the spec",
-    copy: "Send the tender number or specification. We tell you what we can meet and flag any clause we can't.",
+    copy: "Send the tender number or the specification. We'll tell you what we can meet, and what we can't.",
   },
   {
     index: "02",
     title: "We bid with the papers",
-    copy: "Certificates, test reports and declarations go in with the first bid, not in a second round.",
+    copy: "Certificates, test reports and declarations all go in with the first bid.",
   },
   {
     index: "03",
     title: "We build and test",
-    copy: "Your order is made and batch-tested at our plant, with reports for every lot.",
+    copy: "Your order is made and tested in our factory, with a report for every lot.",
   },
   {
     index: "04",
     title: "We deliver and install",
-    copy: "It comes to your site, and we install and commission it where the tender requires.",
+    copy: "It comes to your site, and we install it and switch it on if the tender asks for that.",
   },
   {
     index: "05",
     title: "Buyback and warranty",
-    copy: "Old units are collected for authorised recycling. You get a named contact for claims through the cover period.",
+    copy: "Where the tender allows it, we take back the old batteries for recycling. You get one person to call for warranty claims.",
   },
 ];
 
@@ -690,7 +690,7 @@ export const documentKit = [
   { label: "Test reports by product line", access: "With the bid set" },
   { label: "Warranty terms and claim process", access: "With the bid set" },
   { label: "GST and PAN registration", access: "With the bid set" },
-  { label: "Past supply orders and performance records", access: "On request, buyer names masked where required" },
+  { label: "Past supply orders", access: "On request, buyer names masked where required" },
   { label: "ISO 9001 and IS 1651 process records", access: "On request" },
   { label: "Non-blacklisting and other declarations", access: "As the tender requires" },
 ];
@@ -714,22 +714,10 @@ export const qualityDetail = {
 };
 
 export const qualityChecks = [
-  {
-    title: "Plate stack",
-    copy: "Alignment, welding and terminal fit.",
-  },
-  {
-    title: "Seal and fill",
-    copy: "Lid, vent and electrolyte level.",
-  },
-  {
-    title: "Formation",
-    copy: "Voltage and current on the first charge.",
-  },
-  {
-    title: "Final test",
-    copy: "Load, capacity and leak checks.",
-  },
+  { title: "First charge", copy: "Voltage and current, while the plates charge." },
+  { title: "Plate stack", copy: "Plates straight, joints strong, terminals in place." },
+  { title: "Seal and fill", copy: "The lid, the vent and the acid level." },
+  { title: "Final test", copy: "Load, capacity and leaks." },
 ];
 
 export const dispatchIntro = {
@@ -765,12 +753,12 @@ export type FaqCategory = {
 };
 
 export const faqCategories: FaqCategory[] = [
-  { id: "about", label: "About Vijeta", blurb: "Who makes the battery, and where." },
+  { id: "products", label: "Choosing a battery", blurb: "Which one, what size and how much backup." },
+  { id: "warranty", label: "Warranty and service", blurb: "How long, how to claim and what's left out." },
+  { id: "orders", label: "Orders and dealership", blurb: "Prices, delivery, old batteries and selling Vijeta." },
+  { id: "care", label: "Care and safety", blurb: "Water, where to keep it and when it's finished." },
   { id: "tenders", label: "Tenders and GeM", blurb: "What we can supply, and the papers that go with it." },
-  { id: "products", label: "Choosing a battery", blurb: "Types, sizes and how much backup you need." },
-  { id: "warranty", label: "Warranty and service", blurb: "Cover, claims and what is excluded." },
-  { id: "care", label: "Care and safety", blurb: "Top-ups, installation and disposal." },
-  { id: "orders", label: "Orders and dealership", blurb: "Quotes, minimums and territory." },
+  { id: "about", label: "About Vijeta", blurb: "Who makes the battery, and where." },
 ];
 
 export type FaqItem = {
@@ -781,202 +769,38 @@ export type FaqItem = {
 };
 
 export const faqItems: FaqItem[] = [
-  {
-    id: "factory-address",
-    category: "about",
-    q: "Where is the factory?",
-    a: "Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002. The plant's number is +91 99817 18000.",
-  },
-  {
-    id: "manufacture",
-    category: "about",
-    q: "Do you manufacture the batteries yourselves?",
-    a: "Yes. We cast the grids, mix the paste, assemble the cells, charge them and load-test them at our own plant. We do not rebrand another maker's battery.",
-  },
-  {
-    id: "customers",
-    category: "about",
-    q: "Who are your main customers?",
-    a: "State electricity boards, power utilities, PSUs and public institutions through open tenders, along with telecom operators, industrial plants and our authorised dealers.",
-  },
-  {
-    id: "plant-visit",
-    category: "about",
-    q: "Can we visit the plant before ordering?",
-    a: "Yes. Plant visits and pre-dispatch inspections are welcome by appointment. Call +91 99817 18000 and we will fix a time.",
-  },
-  {
-    id: "tenders",
-    category: "tenders",
-    q: "Do you supply through government tenders?",
-    a: "Yes. A significant share of our business comes through open tenders with state electricity boards, power utilities and PSUs. Send the tender number and we will confirm the fit, the quantity and the documents.",
-  },
-  {
-    id: "gem",
-    category: "tenders",
-    q: "Do you bid on GeM?",
-    a: "We participate in institutional procurement and open tenders. Send the GeM bid ID or tender number and we will confirm whether we are participating and exactly which documents we will submit.",
-  },
-  {
-    id: "standards",
-    category: "tenders",
-    q: "Which standards do your batteries meet?",
-    a: "Industrial stationary cells are built to IS 1651, and our processes follow IS 1651 and ISO 9001. If your tender cites IS 13369, IS 15549 or IS 14257, send the line item and we will confirm compliance and the matching test reports before evaluation.",
-  },
-  {
-    id: "exact-spec",
-    category: "tenders",
-    q: "Can you supply to our exact tender specification?",
-    a: "Yes, for quantities that justify a production run. Send the specification, quantity and delivery location. We will flag any clause we cannot meet before you evaluate, rather than after.",
-  },
-  {
-    id: "documents",
-    category: "tenders",
-    q: "What documents do you submit with a bid?",
-    a: "Test reports, warranty terms, GST and PAN, past supply orders and the declarations your tender asks for. Performance certificates from past orders are available on request, with buyer names masked unless the buyer has agreed to be named.",
-  },
-  {
-    id: "outside-mp",
-    category: "tenders",
-    q: "Do you supply outside Madhya Pradesh?",
-    a: "Yes. We have supplied departments in Madhya Pradesh, Chhattisgarh, Bihar, Rajasthan, Gujarat and Maharashtra, and we deliver anywhere in India.",
-  },
-  {
-    id: "buyback",
-    category: "tenders",
-    q: "Do you buy back old batteries?",
-    a: "Yes, where the tender allows it. Old units are collected at delivery and sent to authorised recyclers under the Battery Waste Management Rules.",
-  },
-  {
-    id: "delivery-time",
-    category: "tenders",
-    q: "How soon can you deliver after an order?",
-    a: "It depends on quantity and location. We state a firm delivery period in the bid and hold to it. If it is urgent, tell us the deadline before the bid and we will say whether we can meet it.",
-  },
-  {
-    id: "chemistry",
-    category: "products",
-    q: "What is the difference between tubular, flat-plate and VRLA?",
-    a: "Tubular batteries hold active material in tubes, handle deep discharge and last longest, but need water top-ups. Flat-plate costs less and has a shorter life. VRLA or SMF is sealed and maintenance-free, which suits UPS systems and indoor rooms, but it is more sensitive to heat.",
-  },
-  {
-    id: "ups",
-    category: "products",
-    q: "Which battery should we use for a UPS or server room?",
-    a: "Usually a sealed VRLA battery, because there is no water to top up and no fumes to manage. Send the UPS rating and the backup time you need and we will size the bank.",
-  },
-  {
-    id: "long-cuts",
-    category: "products",
-    q: "Which battery is best for long power cuts?",
-    a: "A tall tubular battery for homes and offices, or 2V stationary cells for larger banks. Both are built for deep, repeated discharge rather than occasional starting.",
-  },
-  {
-    id: "c10-c20",
-    category: "products",
-    q: "What does Ah at C10 or C20 mean?",
-    a: "It is the capacity measured over a 10-hour or 20-hour discharge. The same battery shows a higher Ah figure at C20 than at C10, so always compare two batteries at the same rate.",
-  },
-  {
-    id: "capacity",
-    category: "products",
-    q: "How do we work out the capacity we need?",
-    a: "A quick estimate: Ah is roughly (load in watts × backup hours) ÷ (battery voltage × 0.8). For example, 500 W for 2 hours on 12 V needs about 104 Ah, so choose 120 to 150 Ah. Send us the load list and we will check it.",
-  },
-  {
-    id: "solar",
-    category: "products",
-    q: "Do you make solar batteries?",
-    a: "Yes, deep-cycle batteries for solar street lights, pumps and off-grid systems. Send the panel size, the load and the backup you need each night, and we will size the bank.",
-  },
-  {
-    id: "custom",
-    category: "products",
-    q: "Can you make custom sizes?",
-    a: "Yes, for tender or bulk quantities. Send the dimensions, capacity and terminal requirements, and we will confirm what can be built and the lead time.",
-  },
-  {
-    id: "warranty",
-    category: "warranty",
-    q: "What warranty do you offer?",
-    a: "Gold series carries 36 months and Silver 24 months against manufacturing defects. The exact terms are printed on the warranty card and confirmed on the invoice at the time of sale.",
-  },
-  {
-    id: "claim",
-    category: "warranty",
-    q: "How do we raise a warranty claim?",
-    a: "Take the battery, the invoice and the warranty card to the authorised dealer you bought it from. They will test it and start the claim. If you cannot reach the dealer, call us and we will guide you.",
-  },
-  {
-    id: "not-covered",
-    category: "warranty",
-    q: "What is not covered by warranty?",
-    a: "Physical damage, tampering, broken seals, damage from a faulty charger or inverter, running a flooded battery without water, and use outside the stated application.",
-  },
-  {
-    id: "serial",
-    category: "warranty",
-    q: "Where do we find the serial number?",
-    a: "On the label on the top or side of the battery. Share it with the invoice number when you call or message, and the team can trace the batch.",
-  },
-  {
-    id: "amc",
-    category: "warranty",
-    q: "Do you offer maintenance contracts?",
-    a: "For battery banks and institutional sites we can quote periodic checks and reports alongside the supply. Ask for it in the tender or in your enquiry so it is priced into the same order.",
-  },
-  {
-    id: "top-up",
-    category: "care",
-    q: "How often should a tubular battery be topped up?",
-    a: "Check the level every one to three months and top up only with distilled or DM water, up to the maximum mark. Never add acid or tap water.",
-  },
-  {
-    id: "install",
-    category: "care",
-    q: "Where should batteries be installed?",
-    a: "In a dry, ventilated space away from direct sunlight, heaters and open flames. Flooded batteries give off hydrogen while charging, so never seal them in a cupboard.",
-  },
-  {
-    id: "indoors",
-    category: "care",
-    q: "Is it safe to keep batteries indoors?",
-    a: "Yes, with ventilation. Sealed VRLA batteries are the better choice for indoor rooms and offices because they do not need water top-ups and do not vent the same way.",
-  },
-  {
-    id: "disposal",
-    category: "care",
-    q: "How should old batteries be disposed of?",
-    a: "Never in household waste. Lead and acid are hazardous. Return them to us, to your dealer, or to an authorised recycler.",
-  },
-  {
-    id: "individuals",
-    category: "orders",
-    q: "Do you sell to individuals?",
-    a: "We supply dealers, fleets and institutions. For a single battery, go to your nearest authorised dealer. Call us and we will point you to one.",
-  },
-  {
-    id: "dealers",
-    category: "orders",
-    q: "Do you appoint new dealers?",
-    a: "Yes, in territories where the network has room. Send your location, the lines you already carry and your expected monthly volume through the dealer enquiry.",
-  },
-  {
-    id: "moq",
-    category: "orders",
-    q: "Is there a minimum order quantity?",
-    a: "For tender orders, the tender quantity governs. For private bulk orders it depends on the line and the specification. Send the requirement and we will confirm.",
-  },
-  {
-    id: "quote",
-    category: "orders",
-    q: "How do we get a quote?",
-    a: "Use the enquiry form or WhatsApp with the product, quantity and delivery location. Our desk replies within one working day.",
-  },
-  {
-    id: "dealer-support",
-    category: "orders",
-    q: "What support does a dealer get?",
-    a: "Stock planning, warranty handling through the plant, and technical help matching a battery to the vehicle or application. Territory and pricing are discussed directly with the sales desk.",
-  },
+  { id: "fits-car", category: "products", q: "Which battery fits my car?", a: "Send us the make, model, fuel and year on WhatsApp. We'll confirm the right one and tell you where to buy it." },
+  { id: "gold-silver", category: "products", q: "Gold or Silver?", a: "These are our two vehicle battery series. Gold comes with 36 months of warranty and suits heavier use. Silver has 24 months and costs less." },
+  { id: "long-cuts", category: "products", q: "Which battery is best for long power cuts?", a: "A tall tubular battery for a home or office. At a 300 W load, the 150 Ah runs for about 3 hours and the 225 Ah for about 5. For a big site, we join 2 V cells together." },
+  { id: "capacity", category: "products", q: "How do I work out the size I need?", a: "At a 300 W load, our 150 Ah battery runs for about 3 hours and the 225 Ah for about 5. Tell us what you want to run and for how long, and we'll tell you the size." },
+  { id: "chemistry", category: "products", q: "What is the difference between tubular, flat-plate and sealed?", a: "Tubular lasts longest and handles long power cuts, but needs water top-ups. Flat-plate costs less and has a shorter life. Sealed (VRLA) needs no water and suits a UPS or office, but doesn't like heat." },
+  { id: "ups", category: "products", q: "Which battery should we use for a UPS or server room?", a: "Usually a sealed (VRLA) battery, because there's no water to top up. Send the UPS rating and the backup time you need and we'll work out the size." },
+  { id: "c10-c20", category: "products", q: "What does Ah at C10 or C20 mean?", a: "Ah is how much charge a battery holds. C10 means it was measured over 10 hours, C20 over 20. The same battery shows a higher number at C20, so compare two batteries at the same rate." },
+  { id: "solar", category: "products", q: "Do you make solar batteries?", a: "Yes, for solar street lights, pumps and places with no grid. Send the panel size, what you'll run and how many hours you need each night." },
+  { id: "custom", category: "products", q: "Can you make custom sizes?", a: "Yes, for tender or bulk quantities. Send the dimensions, capacity and terminals you need, and we'll tell you what can be built and how long it takes." },
+  { id: "warranty", category: "warranty", q: "What warranty do you offer?", a: "Vehicle batteries have 36 months on Gold and 24 on Silver. The SAN 100 cell and our charger have 24. For inverters and inverter batteries, ask us before you buy." },
+  { id: "claim", category: "warranty", q: "How do I claim the warranty?", a: "Take the battery, the invoice and the warranty card to the dealer you bought it from. They'll test it and start the claim. If you can't reach the dealer, call us." },
+  { id: "not-covered", category: "warranty", q: "What is not covered by warranty?", a: "Normal wear, misuse, physical damage, tampering or broken seals, damage from a faulty charger or inverter, charging by someone unauthorised, and running the battery without water." },
+  { id: "serial", category: "warranty", q: "Where do I find the serial number?", a: "On the label, on the top or side of the battery. Send it with the invoice number and we can trace the batch." },
+  { id: "amc", category: "warranty", q: "Do you offer maintenance contracts?", a: "Yes, for battery banks and bigger sites we can quote for regular checks. Ask for it along with your order, so it's in the same price." },
+  { id: "exchange", category: "orders", q: "Will you take my old battery?", a: "Yes. Your dealer handles the exchange, and it usually brings the price of the new one down. For tender orders, we collect old batteries at delivery where the tender allows it." },
+  { id: "individuals", category: "orders", q: "Can I buy just one battery?", a: "Yes, from your nearest dealer. Call us and we'll point you to one. We supply dealers, fleets and institutions directly." },
+  { id: "quote", category: "orders", q: "How do I get a price?", a: "Message us on WhatsApp or use the enquiry form. Tell us the product, how many and where it should go. We reply within one working day." },
+  { id: "outside-mp", category: "orders", q: "Do you deliver outside Madhya Pradesh?", a: "Yes, anywhere in India." },
+  { id: "delivery-time", category: "orders", q: "How soon can you deliver?", a: "It depends on the quantity and your city. Tell us your deadline and we'll say whether we can meet it." },
+  { id: "moq", category: "orders", q: "Is there a minimum order?", a: "It depends on the product. Send us your list and we'll confirm. For tenders, we go by the tender quantity." },
+  { id: "dealers", category: "orders", q: "Are you taking new dealers?", a: "Yes, in areas where we have room. Send your city, what you sell now and roughly how much a month." },
+  { id: "dealer-support", category: "orders", q: "What support does a dealer get?", a: "Help planning stock, handling warranty claims and matching the battery to the vehicle. Our sales team talks prices and area with you directly." },
+  { id: "top-up", category: "care", q: "How often should I top up a tubular battery?", a: "Check the level every one to three months. Use only distilled water, up to the maximum mark. Never add acid or tap water." },
+  { id: "install", category: "care", q: "Where should I keep the battery?", a: "In a dry, airy place away from sun, heaters and flames. Never shut it in a cupboard, because it gives off gas while charging. For a closed office, choose a sealed battery." },
+  { id: "disposal", category: "care", q: "What do I do with a dead battery?", a: "Don't throw it out with household waste, because lead and acid are harmful. Give it to your dealer or an authorised recycler." },
+  { id: "tenders", category: "tenders", q: "Do you supply through government tenders?", a: "Yes, to state electricity boards, power companies and other public buyers. Send the tender number and we'll confirm what we can supply and the papers we'll send." },
+  { id: "gem", category: "tenders", q: "Do you bid on GeM?", a: "Send us the GeM bid ID and we'll confirm whether we're taking part and which documents we'll submit." },
+  { id: "standards", category: "tenders", q: "Which standards do your batteries meet?", a: "Our industrial cells are built to IS 1651. If your tender asks for another standard, send us the line and we'll tell you if we meet it." },
+  { id: "exact-spec", category: "tenders", q: "Can you supply to our exact specification?", a: "Yes, if the quantity is enough for a production run. Send the specification, quantity and delivery place. If there's a clause we can't meet, we'll tell you before you decide." },
+  { id: "documents", category: "tenders", q: "What documents do you submit with a bid?", a: "Test reports, warranty terms, GST and PAN, past supply orders and the declarations your tender asks for." },
+  { id: "factory-address", category: "about", q: "Where is the factory?", a: "Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002." },
+  { id: "manufacture", category: "about", q: "Do you make the batteries yourselves?", a: "Yes. We cast the grids, mix the paste, put the cells together, charge them and test them in our own factory." },
+  { id: "customers", category: "about", q: "Who buys from you?", a: "Drivers, farmers, transporters and homes buy through our dealers. We also supply electricity boards, power companies, telecom companies and factories directly." },
+  { id: "plant-visit", category: "about", q: "Can I visit the factory before ordering?", a: "Yes. Call 94250 74551 first and we'll fix a time. Bulk buyers can also check their order before it leaves." },
 ];

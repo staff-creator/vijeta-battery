@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, Cutout, PageHero, SeriesPlates, body, gold, h2, h3, textLink } from "@/components/page/kit";
+import { Band, Cutout, PageHero, body, gold, h2, h3, textLink } from "@/components/page/kit";
 import { homeFamilies } from "@/lib/homeProducts";
-import { industrialProducts } from "@/lib/industrialProducts";
 import { pageMetadata } from "@/lib/seo";
 import { categories, site } from "@/lib/site";
 
@@ -14,22 +12,39 @@ export const metadata = pageMetadata({
   path: "/products",
 });
 
+const card = "flex h-full flex-col rounded-[16px] p-4 transition-colors hover:bg-lift sm:p-6";
+
+const places = [
+  { label: "Vehicles", href: "#vehicles", src: "/home/range/commercial.webp" },
+  { label: "Home", href: "#home", src: "/home/range/tall-150.webp" },
+  { label: "Industry", href: "#industry", src: "/home/range/san-100-angle.webp" },
+];
+
 const vehicles = [
-  { title: "Car & SUV", image: "/finder/car-suv.webp" },
-  { title: "Tractor", image: "/finder/tractor.webp" },
-  { title: "Auto rickshaw", image: "/finder/auto-rickshaw.webp" },
-  { title: "Commercial & HCV", image: "/finder/commercial.webp" },
-].map((item) => ({ ...item, copy: categories.find((category) => category.title === item.title)?.copy ?? "" }));
+  { name: "Cars and SUVs", from: "Car & SUV", src: "/home/range/car-suv.webp" },
+  { name: "Tractors", from: "Tractor", src: "/home/range/tractor.webp" },
+  { name: "Auto rickshaws", from: "Auto rickshaw", src: "/home/range/rickshaw.webp" },
+  { name: "Trucks and buses", from: "Commercial & HCV", src: "/home/range/commercial.webp" },
+].map((item) => ({ ...item, copy: categories.find((category) => category.title === item.from)?.copy ?? "" }));
 
-const homeShots = {
-  "inverter-batteries": homeFamilies[0].models[0].photo,
-  "home-inverters": homeFamilies[1].hero,
-};
+const series = [
+  { name: "Gold", metal: "metal-gold", months: 36, copy: "For heavier use." },
+  { name: "Silver", metal: "metal-silver", months: 24, copy: "For everyday driving, at a lower price." },
+];
 
-// Kept off this page at the client's request; their own pages stay live.
-const hidden = new Set(["ndp-tubular", "plante-range"]);
-const cells = industrialProducts.filter((product) => product.slug.includes("san"));
-const ranges = industrialProducts.filter((product) => !product.slug.includes("san") && !hidden.has(product.slug));
+const homeModels = homeFamilies.flatMap((family) =>
+  family.models.map((model) => ({
+    ...model,
+    href: `/products/${family.slug}#${model.id}`,
+    src: model.id === "225ah" ? "/products/battery-150-tall-angle-cut.webp" : model.photo.src,
+  })),
+);
+
+const industry = [
+  { name: "SAN 100", copy: "2 V clear cells, 100 Ah and up", href: "/products/tbs-san-cell", src: "/home/range/san-100-angle.webp" },
+  { name: "SAN 200", copy: "2 V clear cell, 200 Ah", href: "/products/san-200", src: "/home/range/san-200.webp" },
+  { name: "Charger", copy: "30 V, 10 A, for 15-cell lead acid banks", href: "/chargers", src: "/home/range/charger-full.webp" },
+];
 
 export default function ProductsPage() {
   return (
@@ -39,40 +54,35 @@ export default function ProductsPage() {
         path="/products"
         title="Batteries, inverters and chargers"
         intro="Pick by where you'll use it: in a vehicle, at home or on an industrial site."
-        image="/inverter-battery.jpg"
-        alt="A finished Vijeta inverter battery outside the factory"
-        focus="50% 62%"
+        aside={
+          <ul data-own-motion="" className="grid grid-cols-3 gap-3 lg:gap-5">
+            {places.map((place) => (
+              <li key={place.label}>
+                <a href={place.href} className="flex h-full flex-col rounded-[16px] bg-fill p-3 text-center transition-colors hover:bg-fill-deep lg:p-5">
+                  <Cutout src={place.src} alt="" priority sizes="(max-width: 1024px) 30vw, 15vw" className="h-28 sm:h-40 lg:h-64" />
+                  <span className={`mt-3 ${h3}`}>{place.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        }
       >
         <Link href="/#finder" className={gold}>
           Find my battery
         </Link>
-        <nav aria-label="On this page" className="flex justify-center gap-6">
-          <a href="#vehicles" className={textLink}>Vehicles</a>
-          <a href="#home" className={textLink}>Home</a>
-          <a href="#industry" className={textLink}>Industry</a>
-        </nav>
       </PageHero>
 
       <section id="vehicles" className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>For vehicles</h2>
-          <ul className="mt-6 grid gap-x-12 lg:mt-10 lg:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-4">
             {vehicles.map((item) => (
-              <li key={item.title} className="border-t border-ink/15 [&:first-child]:border-0 lg:[&:nth-child(2)]:border-0">
-                <a
-                  href={whatsappLink(`Hi VIJETA, I need a battery for: ${item.title}. My vehicle is `)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[7.5rem_1fr] items-center gap-5 py-5 sm:grid-cols-[12rem_1fr] sm:gap-8"
-                >
-                  <span className="relative block aspect-[4/3] rounded-[12px] bg-mist">
-                    <Image src={item.image} alt="" fill sizes="(max-width: 640px) 120px, 192px" className="object-contain p-2.5" />
-                  </span>
-                  <span>
-                    <span className={`block ${h3}`}>{item.title}</span>
-                    <span className="mt-1.5 block text-[1rem] leading-snug text-ink/75">{item.copy}</span>
-                    <span className="mt-2 block font-semibold text-royal underline underline-offset-4">Ask for a price</span>
-                  </span>
+              <li key={item.name}>
+                <a href={whatsappLink(`Hi VIJETA, I need a battery for: ${item.name}. My vehicle is `)} target="_blank" rel="noopener noreferrer" className={`${card} bg-mist`}>
+                  <Cutout src={item.src} alt="" sizes="(max-width: 1024px) 45vw, 22vw" className="h-28 sm:h-48" />
+                  <span className={`mt-5 block ${h3}`}>{item.name}</span>
+                  <span className="mb-3 mt-2 block text-[1rem] leading-snug text-ink/75">{item.copy}</span>
+                  <span className="mt-auto font-semibold text-royal underline underline-offset-4">Ask for a price</span>
                 </a>
               </li>
             ))}
@@ -99,42 +109,45 @@ export default function ProductsPage() {
       <section id="series" className="section-y bg-mist">
         <div className="container-x">
           <h2 className={h2}>Gold or Silver</h2>
-          <p className={`mb-8 mt-4 max-w-[34rem] sm:mb-10 ${body}`}>
-            Vehicle batteries come in two series, built on the same line and tested the same way. What changes is the load they suit and how long they&rsquo;re covered.
-          </p>
-          <SeriesPlates />
+          <p className={`mt-4 max-w-[34rem] ${body}`}>Vehicle batteries come in two series. Both are tested the same way.</p>
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-5">
+            {series.map((item) => (
+              <li key={item.name} className={`${item.metal} flex items-center justify-between gap-4 rounded-[16px] p-5 text-night sm:p-7`}>
+                <span>
+                  <span className="block font-display text-[2rem] font-bold leading-none lg:text-[2.5rem]">{item.name}</span>
+                  <span className="mt-2 block text-[1.0625rem] font-medium leading-snug">{item.copy}</span>
+                </span>
+                <span className="shrink-0 text-right font-display font-bold leading-none">
+                  <span className="block text-[3.5rem] leading-[0.85] lg:text-[5rem]">{item.months}</span>
+                  <span className="mt-1.5 block text-[1.0625rem]">months warranty</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section id="home" className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>For homes</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-12 lg:mt-12 lg:grid-cols-2">
-              {homeFamilies.map((family) => (
-                <div key={family.slug}>
-                  <Link href={`/products/${family.slug}`} className="mb-5 block rounded-[12px] bg-mist p-6 sm:p-10">
-                    <Cutout src={homeShots[family.slug].src} alt={homeShots[family.slug].alt} sizes="(max-width: 1024px) 90vw, 45vw" className="h-56 sm:h-80" />
-                  </Link>
-                  <h3 className={h3}>{family.name}</h3>
-                  <ul className="mt-3">
-                    {family.models.map((model) => (
-                      <li key={model.id} className="border-t border-ink/15">
-                        <Link
-                          href={`/products/${family.slug}#${model.id}`}
-                          className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 py-3 text-[1.0625rem] hover:text-royal"
-                        >
-                          <span className="font-semibold">{model.name}</span>
-                          <span className="text-ink/75">{model.summary}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={`/products/${family.slug}`} className={`${textLink} text-royal`}>
-                    Compare {family.name.toLowerCase()}
-                  </Link>
-                </div>
-              ))}
-          </div>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-6">
+            {homeModels.map((model, at) => (
+              <li key={model.id} className={`${at === 0 ? "col-span-2" : ""} ${at < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}>
+                <Link href={model.href} className={`${card} bg-mist`}>
+                  <Cutout src={model.src} alt="" sizes="(max-width: 1024px) 60vw, 35vw" className={`${at === 0 ? "h-52" : "h-32"} sm:h-60`} />
+                  <span className={`mt-5 block ${h3}`}>{model.name}</span>
+                  <span className="mt-1.5 block text-[1.0625rem] leading-snug text-ink/75">{model.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 flex flex-wrap gap-x-8">
+            {homeFamilies.map((family) => (
+              <Link key={family.slug} href={`/products/${family.slug}`} className={`${textLink} text-royal`}>
+                Compare {family.name.toLowerCase()}
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -142,42 +155,29 @@ export default function ProductsPage() {
         <div className="container-x">
           <h2 className={h2}>For industry</h2>
           <p className={`mt-4 max-w-[36rem] ${body}`}>
-            Tubular cells for substations, plants, solar and telecom. The clear SAN case lets your team check the plates and acid level without opening anything.
+            Cells for substations, factories, solar and phone towers. The case is clear, so you can check the plates and acid level without opening it.
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:mt-12 lg:grid-cols-3">
-            {cells.map((product) => (
-              <Link key={product.slug} href={`/products/${product.slug}`} className="block">
-                <span className="relative block aspect-[3/4] overflow-hidden rounded-[12px] bg-paper">
-                  {product.cutouts ? <Image src={product.cutouts[0].src} alt={product.cutouts[0].alt} fill sizes="(max-width: 1024px) 50vw, 420px" className="object-contain p-5" /> : product.image && <Image src={product.image} alt={`${product.name} cell`} fill sizes="(max-width: 1024px) 50vw, 640px" className="object-cover object-[50%_55%]" />}
-                </span>
-                <span className={`mt-4 block ${h3}`}>{product.name}</span>
-                <span className="mt-1 block text-[1.0625rem] leading-snug text-ink/75">{product.atAGlance?.[1].value}</span>
-                <span className={`${textLink} text-royal`}>See the specs</span>
-              </Link>
-            ))}
-            <Link href="/chargers" className="col-span-2 block lg:col-span-1">
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px] bg-paper lg:aspect-[3/4]">
-                <Image src="/home/range/charger.webp" alt="Vijeta 30 V, 10 A battery charger" fill sizes="(max-width: 1024px) 100vw, 420px" className="object-contain p-5" />
-              </span>
-              <span className={`mt-4 block ${h3}`}>Charger</span>
-              <span className="mt-1 block text-[1.0625rem] leading-snug text-ink/75">30 V, 10 A manual, for 15-cell lead acid banks</span>
-              <span className={`${textLink} text-royal`}>See the specs</span>
-            </Link>
-          </div>
-          <ul className="mt-10">
-            {ranges.map((product) => (
-              <li key={product.slug} className="border-t border-ink/20">
-                <Link href={`/products/${product.slug}`} className="grid gap-1 py-6 hover:text-royal lg:grid-cols-[22rem_1fr] lg:gap-10">
-                  <span className={h3}>{product.name}</span>
-                  <span className={body}>{product.intro}</span>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-4">
+            {industry.map((item) => (
+              <li key={item.name} className="last:col-span-2">
+                <Link href={item.href} className={`${card} bg-paper`}>
+                  <Cutout src={item.src} alt="" sizes="(max-width: 1024px) 60vw, 35vw" className="h-52 sm:h-72 lg:h-80" />
+                  <span className={`mt-5 block ${h3}`}>{item.name}</span>
+                  <span className="mt-1.5 block text-[1.0625rem] leading-snug text-ink/75">{item.copy}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          <p className={`mt-6 ${body}`}>
+            We also make{" "}
+            <Link href="/products/hdp-tubular" className="font-semibold text-royal underline underline-offset-4">HDP tubular batteries</Link>{" "}
+            and{" "}
+            <Link href="/products/opzs-tbs" className="font-semibold text-royal underline underline-offset-4">OPzS cells</Link>.
+          </p>
         </div>
       </section>
 
-      <Band title="Can't decide?" copy="Send the make, model and year. We'll confirm the battery and your nearest dealer." label="Ask on WhatsApp" href={site.whatsapp} />
+      <Band title="Can't decide?" copy="Tell us your vehicle, or what you need to run at home or on site. We'll tell you which battery fits." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

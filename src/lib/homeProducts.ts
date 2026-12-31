@@ -39,11 +39,11 @@ export const homeFamilies: HomeFamily[] = [
     slug: "inverter-batteries",
     name: "Inverter batteries",
     intro: "Three 12 V tubular batteries for home UPS and inverters. Pick by how long the power must last and how much height you have.",
-    hero: full("battery-150-short-outdoor", "A Vijeta 150 Ah short tubular battery outside the factory"),
+    hero: cutout("battery-150-tall-angle-cut", "A Vijeta tall tubular battery with its six float indicators and rope handle"),
     closeUps: [
       full("battery-150-tall-top", "Blue lid of the tall battery with six float indicators in a row, vent caps and red and black terminals", "Tall: six floats in one row"),
-      cutout("battery-150-tall-side", "Side of the tall battery with its rope handle and L-type terminals", "Tall: rope handles"),
-      cutout("battery-150-short-side", "Side of the short battery with its blue clip handle and six float indicators in two rows", "Short: clip handles, floats in two rows"),
+      cutout("battery-150-tall-side-cut", "Side of the tall battery with its rope handle and L-shaped terminals", "Tall: rope handles"),
+      cutout("battery-150-short-side-cut", "Side of the short battery with its blue clip handle and six float indicators in two rows", "Short: clip handles, floats in two rows"),
     ],
     chooseTitle: "Which one do you need?",
     models: [
@@ -56,15 +56,15 @@ export const homeFamilies: HomeFamily[] = [
       ["Inverter size", "700 to 1100 VA", "700 to 1100 VA", "900 to 1500 VA"],
       ["Size (L x W x H)", "510 x 190 x 470 mm", "Ask us", "510 x 190 x 470 mm"],
       ["Weight, filled", "55 kg", "Ask us", "65 kg"],
-      ["Electrolyte", "20 L", "Ask us", "18 L"],
+      ["Acid", "20 L", "Ask us", "18 L"],
       ["Float indicators", "6, in one row", "6, in two rows", "6, in one row"],
       ["Handles", "Rope", "Blue side clips", "Rope"],
     ],
     shared: [
       "12 V tubular, lead acid",
       "Float indicators show the water level without opening the caps",
-      "White PPCP container with a blue lid and vent caps",
-      "L-type terminals",
+      "White plastic case with a blue lid",
+      "L-shaped terminals",
     ],
     care: [
       "Keep it upright in a ventilated place",
@@ -76,8 +76,8 @@ export const homeFamilies: HomeFamily[] = [
   {
     slug: "home-inverters",
     name: "Home inverters",
-    intro: "Two home UPS inverters that keep lights, fans and small appliances on when the power goes. One can also charge from solar panels.",
-    hero: front("inverter-880", "Front of the Vijeta 880 VA digital home UPS with its five status lights and on/off switch"),
+    intro: "Two inverters that keep lights, fans and small appliances on when the power goes. One can also charge from solar panels.",
+    hero: cutout("inverter-880-top-cut", "The Vijeta 880 VA digital inverter seen from above"),
     closeUps: [],
     chooseTitle: "Mains only, or solar too?",
     models: [
@@ -98,7 +98,7 @@ export const homeFamilies: HomeFamily[] = [
     ],
     shared: [],
     care: [
-      "Connect the battery with the right polarity",
+      "Connect red to plus and black to minus",
       "Keep it away from water and children",
       "Don't open the cover. There is a risk of electric shock",
     ],

@@ -10,7 +10,7 @@
 .label[data-on="true"] { fill: var(--color-night); }
 
 .names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; order: 1; }
-.names button { width: 100%; min-height: 2.9rem; border-radius: 8px; background: var(--color-fill); padding: 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; transition: background-color 0.3s ease; }
+.names button { width: 100%; min-height: 2.9rem; border-radius: 8px; background: var(--color-fill); padding: 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
 .names li[data-on="true"] button { background: var(--color-sun); color: var(--color-night); }
 .more { display: none; }
 .phone { min-height: 6.5rem; text-align: center; font-size: 1.0625rem; line-height: 1.35; color: color-mix(in srgb, var(--color-ink) 80%, transparent); }

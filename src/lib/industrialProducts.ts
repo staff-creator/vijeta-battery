@@ -40,15 +40,15 @@ export const industrialProducts: IndustrialProduct[] = [
       { src: "/products/san-100-terminals-cut.webp", alt: "Top of the SAN 100 with its blue negative and red positive terminals and the vent plug between them", caption: "Threaded brass terminals, red for positive and blue for negative" },
     ],
     intro:
-      "2 V tubular cells in clear SAN containers, for standby and cyclic use in industry. You can see the plates and acid level from outside.",
+      "2 V tubular cells in clear cases, for industry and solar. You can see the plates and acid level from outside.",
     note:
       "We make these cells in sizes equivalent to OPzS 100 to OPzS 1000 Ah. If you need more than 1000 Ah, contact us.",
     badge: "Best Seller",
     featured: true,
     atAGlance: [
-      { label: "Container", value: "Transparent SAN" },
+      { label: "Container", value: "Clear SAN" },
       { label: "Capacity", value: "OPzS 100 to OPzS 1000 Ah" },
-      { label: "Duty", value: "Standby float and cyclic" },
+      { label: "Duty", value: "Standby and daily use" },
       { label: "Standard", value: "IS 1651:2019" },
       { label: "Warranty", value: "24 months" },
       { label: "Model, 100 Ah", value: "OPZS100P-2TBS100" },
@@ -56,23 +56,23 @@ export const industrialProducts: IndustrialProduct[] = [
     materials: [
       {
         title: "Tubular positive plates",
-        copy: "Cast on high-pressure HADI machines, so they resist corrosion and last longer.",
+        copy: "Cast under high pressure, so they resist corrosion and last longer.",
       },
       {
-        title: "Acid-resistant gauntlets",
-        copy: "High tensile polyester gauntlets hold the active material and protect the plates.",
+        title: "Acid-resistant sleeves",
+        copy: "Strong polyester sleeves hold the paste in place and protect the plates.",
       },
       {
-        title: "High porosity separators",
-        copy: "Envelope separators keep the plates apart while allowing the electrolyte to circulate freely.",
+        title: "Separators",
+        copy: "They keep the plates apart and still let the acid move freely.",
       },
       {
-        title: "Transparent SAN container",
-        copy: "You can check the electrolyte level, plates and separators without opening the cell.",
+        title: "Clear SAN case",
+        copy: "You can check the acid level and the plates without opening the cell.",
       },
       {
         title: "Level indicator and vent plug",
-        copy: "An electrolyte level indicator, with a micro porous ceramic vent plug.",
+        copy: "The indicator shows the acid level. The ceramic plug lets gas out.",
       },
     ],
     quality: [
@@ -82,7 +82,7 @@ export const industrialProducts: IndustrialProduct[] = [
       "Conforms to IS 1651:2019",
     ],
     details: [
-      "They lose little charge when idle, recharge quickly and give high Ampere-hour and Watt-hour efficiency. That suits both standby float and frequent charge and discharge.",
+      "They lose little charge when idle and recharge quickly. That suits both standby and frequent use.",
       "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
     applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
@@ -128,37 +128,38 @@ export const industrialProducts: IndustrialProduct[] = [
     category: "TBS / OPzS, transparent SAN",
     image: "/products/san-200-detail.jpg",
     hoverImage: "/products/san-200-hover.jpg",
+    cutouts: [{ src: "/home/range/san-200.webp", alt: "Vijeta SAN 200 cell from the front, its plates visible through the clear case", caption: "Front" }],
     detailImage: "/products/san-200-hover.jpg",
     intro:
-      "A 200 Ah, 2 V tubular cell in a clear SAN container, for standby and cyclic use where the backup has to last longer.",
+      "A 200 Ah, 2 V tubular cell in a clear case, for sites where the backup has to last longer.",
     note:
       "This is the 4 TBS 200, equivalent to OPzS 200, at 200 Ah. For any other capacity, contact us.",
     atAGlance: [
-      { label: "Container", value: "Transparent SAN" },
+      { label: "Container", value: "Clear SAN" },
       { label: "Capacity", value: "200 Ah (C10)" },
-      { label: "Duty", value: "Standby float and cyclic" },
+      { label: "Duty", value: "Standby and daily use" },
       { label: "Standard", value: "IS 1651:2013" },
     ],
     materials: [
       {
         title: "Tubular positive plates",
-        copy: "Cast on high-pressure HADI machines, so they resist corrosion and last longer.",
+        copy: "Cast under high pressure, so they resist corrosion and last longer.",
       },
       {
-        title: "Acid-resistant gauntlets",
-        copy: "High tensile polyester gauntlets hold the active material and protect the plates.",
+        title: "Acid-resistant sleeves",
+        copy: "Strong polyester sleeves hold the paste in place and protect the plates.",
       },
       {
-        title: "High porosity separators",
-        copy: "Envelope separators keep the plates apart while allowing the electrolyte to circulate freely.",
+        title: "Separators",
+        copy: "They keep the plates apart and still let the acid move freely.",
       },
       {
-        title: "Transparent SAN container",
-        copy: "You can check the electrolyte level, plates and separators without opening the cell.",
+        title: "Clear SAN case",
+        copy: "You can check the acid level and the plates without opening the cell.",
       },
       {
         title: "Level indicator and vent plug",
-        copy: "An electrolyte level indicator, with a micro porous ceramic vent plug.",
+        copy: "The indicator shows the acid level. The ceramic plug lets gas out.",
       },
     ],
     quality: [
@@ -168,7 +169,7 @@ export const industrialProducts: IndustrialProduct[] = [
       "Conforms to IS 1651:2013",
     ],
     details: [
-      "Rated at 200 Ah on the 10-hour rate to 1.80 V per cell, it is built for standby float and for frequent charge and discharge. It has low self-discharge and recharges quickly.",
+      "Rated at 200 Ah on the 10-hour rate to 1.80 V per cell, it is built for standby and for frequent use. It loses little charge when idle and recharges quickly.",
       "Six 2 V cells in series make a 12 V bank, 12 make 24 V and 24 make 48 V.",
     ],
     applications: ["Power plants", "Substations", "UPS systems", "Process industries", "Commercial and industrial", "Solar", "Railway signalling", "Telecommunication"],
@@ -248,10 +249,10 @@ export const industrialProducts: IndustrialProduct[] = [
     name: "TBS / OPzS Range",
     category: "TBS / OPzS Stationary Cells",
     intro:
-      "Tubular standby batteries with Torr tubular technology, for critical float applications.",
+      "Tubular standby cells for sites that can't lose power.",
     details: [
-      "Choosing a standby battery means looking at the load, duration, DC bus voltage window, frequency and depth of discharge, ambient temperature, how critical the site is and the charging facility. These cells are tailored to all of these.",
-      "You can measure specific gravity, voltage and cell temperature, so a problem shows up well before an emergency discharge and preventive maintenance is easy.",
+      "The right standby battery depends on the load, how long it must run, how often it's used, the heat on site and your charger. Tell us these and we'll match the cells.",
+      "You can measure the acid, voltage and temperature of each cell, so a problem shows up long before you need the backup.",
       "They conform to IS 1651:2013.",
     ],
     applications: ["Power plants", "Substations", "Oil and gas pipelines", "Switchgear operations", "UPS systems", "Non-conventional energy systems", "Railway signalling", "Telecommunications"],

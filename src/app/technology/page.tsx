@@ -1,5 +1,5 @@
 import { Clip } from "@/components/page/Clip";
-import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
+import { Band, Cutout, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
 import { BankBuilder } from "@/components/technology/BankBuilder";
 import { BatterySteps } from "@/components/technology/BatterySteps";
 import { qualityChecks } from "@/lib/heritage";
@@ -10,20 +10,20 @@ import { technology } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "How we make a battery",
   description:
-    "Follow the eight steps from lead to battery, work out a battery bank and see what we check before a Vijeta battery leaves our Indore plant.",
+    "Follow the eight steps from lead to battery, work out a battery bank and see what we check before a Vijeta battery leaves our Indore factory.",
   path: "/technology",
 });
 
 const factory = [
   { src: "/our-work/assembly-v2.mp4", poster: "/our-work/assembly-poster-v2.jpg", title: "Cells put together by hand" },
   { src: "/our-work/machinery-v2.mp4", poster: "/our-work/machinery-video-poster-v2.jpg", title: "One of our production machines" },
-  { src: "/our-work/production-v2.mp4", poster: "/our-work/production-poster-v2.jpg", title: "A long row nearly done" },
+  { src: "/our-work/production-v2.mp4", poster: "/our-work/production-poster-v2.jpg", title: "Plates going into their cases" },
 ];
 
 const vehicle = [
-  { value: "12 V", note: "Six cells in one case", copy: technology[0].copy },
-  { value: "Lead-calcium", note: "The metal in the grids", copy: technology[1].copy },
-  { value: "Tough PP case", note: "Sealed and impact-resistant", copy: technology[2].copy },
+  { image: "tractor", value: "Strong start", note: "For cold mornings", copy: technology[0].copy },
+  { image: "car-suv", value: "Lead-calcium", note: "The metal inside", copy: technology[1].copy },
+  { image: "commercial", value: "Tough case", note: "Thick plastic, for rough roads", copy: technology[2].copy },
 ];
 
 const rows = industrialProducts.find((item) => item.slug === "tbs-san-cell")?.table?.rows ?? [];
@@ -76,7 +76,7 @@ export default function TechnologyPage() {
       <BankBuilder sizes={sizes} />
 
       <section className="bg-paper lg:grid lg:grid-cols-2">
-        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Checking plates at the Vijeta factory" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
+        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Plates being fitted into cells" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
           <h2 className={h2}>Checked four times</h2>
           <ol className="mt-6 lg:mt-8">
@@ -101,6 +101,9 @@ export default function TechnologyPage() {
           <dl className="mt-8 grid gap-9 lg:mt-12 lg:grid-cols-3 lg:gap-12">
             {vehicle.map((item) => (
               <div key={item.value}>
+                <dd aria-hidden="true">
+                  <Cutout src={`/home/range/${item.image}.webp`} alt="" sizes="(max-width: 1023px) 90vw, 30vw" className="mb-6 h-44 lg:h-56" />
+                </dd>
                 <dt className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-bold leading-none">{item.value}</dt>
                 <dd className="mt-3 text-[1.1875rem] font-semibold">{item.note}</dd>
                 <dd className={`mt-2 max-w-[30rem] ${body}`}>{item.copy}</dd>

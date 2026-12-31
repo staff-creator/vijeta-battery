@@ -119,7 +119,7 @@ export function SeriesPlates({ bare = false }: { bare?: boolean }) {
             <span aria-hidden="true" className={`${item.metal} absolute left-[14%] top-0 h-5 w-[18%] rounded-t-[5px] sm:h-8 sm:rounded-t-[8px]`} />
             <span aria-hidden="true" className={`${item.metal} absolute right-[14%] top-0 h-5 w-[18%] rounded-t-[5px] sm:h-8 sm:rounded-t-[8px]`} />
             <div
-              className={`${item.metal} relative flex aspect-[4/5] flex-col justify-between rounded-[12px] p-4 text-ink sm:rounded-[18px] sm:p-7 ${bare ? "" : "sm:aspect-[16/10] lg:p-9"}`}
+              className={`${item.metal} relative flex aspect-[4/5] flex-col justify-between rounded-[12px] p-4 text-night sm:rounded-[18px] sm:p-7 ${bare ? "" : "sm:aspect-[16/10] lg:p-9"}`}
             >
               <h3 className="font-display text-[1.75rem] font-bold leading-none sm:text-[2.5rem]">{item.name}</h3>
               <p className="font-display font-bold leading-none">
@@ -206,10 +206,38 @@ export function Cutout({ src, alt, sizes, className = "", priority = false }: { 
 /** Height of a cut-out photo beside a page title. */
 export const heroShot = "h-[30svh] lg:h-[min(62svh,34rem)]";
 
-/** First column stays put while the rest scrolls sideways on phones. */
+/** A table on laptops. On phones each row stacks, so nothing hides off the side. */
 export function SpecTable({ headers, rows, caption }: { headers: readonly string[]; rows: readonly (readonly string[])[]; caption: string }) {
+  const columns = { gridTemplateColumns: `repeat(${headers.length - 1}, minmax(0, 1fr))` };
   return (
-    <div data-lenis-prevent-touch tabIndex={0} role="region" aria-label={caption} className="mt-8 overflow-x-auto rounded-[12px] border border-ink/15 bg-paper">
+    <>
+      <div role="group" aria-label={caption} className="mt-8 overflow-hidden rounded-[12px] border border-ink/15 bg-paper sm:hidden">
+        <p style={columns} className="grid gap-3 bg-fill px-4 py-3 text-[1.0625rem] font-semibold leading-tight text-white">
+          {headers.slice(1).map((header) => (
+            <span key={header}>{header}</span>
+          ))}
+        </p>
+        <dl>
+          {rows.map((row, rowIndex) => (
+            <div key={`${row[0]}-${rowIndex}`} style={columns} className={`grid gap-x-3 px-4 py-3 ${rowIndex % 2 ? "bg-mist" : ""}`}>
+              <dt className="col-span-full text-[1rem] text-ink/75">{row[0]}</dt>
+              {row.slice(1).map((cell, index) => (
+                <dd key={index} className="text-[1.0625rem] font-semibold leading-snug">
+                  {cell}
+                </dd>
+              ))}
+            </div>
+          ))}
+        </dl>
+      </div>
+      <TableOnly headers={headers} rows={rows} caption={caption} />
+    </>
+  );
+}
+
+function TableOnly({ headers, rows, caption }: { headers: readonly string[]; rows: readonly (readonly string[])[]; caption: string }) {
+  return (
+    <div data-lenis-prevent-touch tabIndex={0} role="region" aria-label={caption} className="mt-8 hidden overflow-x-auto rounded-[12px] border border-ink/15 bg-paper sm:block">
       <table className="w-full border-collapse text-left text-[1rem]">
         <caption className="sr-only">{caption}</caption>
         <thead>

@@ -10,7 +10,7 @@ const shelves = [
   [
     { name: "Car batteries", image: "car-suv", width: 480, height: 244 },
     { name: "Tractor batteries", image: "tractor", width: 460, height: 371 },
-    { name: "Rickshaw batteries", image: "auto-rickshaw", width: 436, height: 391 },
+    { name: "Rickshaw batteries", image: "rickshaw", width: 436, height: 391 },
     { name: "Truck batteries", image: "commercial", width: 480, height: 362 },
   ],
   [

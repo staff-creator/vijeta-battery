@@ -29,7 +29,7 @@ const items: Item[] = [
     alt: "Transformer and wiring inside a Vijeta charger",
   },
   {
-    poster: "/dispatch-packaging.jpg",
+    poster: "/dispatch-packaging-detail.jpg",
     caption: "Boxed for the truck",
     focus: "50% 50%",
     alt: "Stacked cartons ready for dispatch",

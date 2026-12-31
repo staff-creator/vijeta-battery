@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Announcement } from "@/components/site/Announcement";
 import { ChargeCable } from "@/components/site/ChargeScroll";
-import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/Icons";
+import { WhatsAppIcon } from "@/components/ui/Icons";
 import { homeFamilies } from "@/lib/homeProducts";
 import { site } from "@/lib/site";
 
@@ -19,16 +20,35 @@ const powerMenus = [
       label: model.name,
       href: `/products/${family.slug}#${model.id}`,
       meta: model.summary,
+      photo: model.photo.src,
     })),
   })),
   {
     label: "Industrial cells",
     href: "/products#industry",
     items: [
-      { label: "SAN 100", href: "/products/tbs-san-cell", meta: "100 Ah and up" },
-      { label: "SAN 200", href: "/products/san-200", meta: "200 Ah" },
+      { label: "SAN 100", href: "/products/tbs-san-cell", meta: "100 Ah and up", photo: "/home/range/san-100.webp" },
+      { label: "SAN 200", href: "/products/san-200", meta: "200 Ah", photo: "/home/range/san-200.webp" },
     ],
   },
+  {
+    label: "All products",
+    href: "/products",
+    items: [
+      { label: "Vehicle batteries", href: "/products#vehicles", meta: "Cars, tractors, autos, trucks", photo: "/home/range/car-suv.webp" },
+      { label: "Chargers", href: "/chargers", meta: "30 V, 10 A", photo: "/home/range/charger-full.webp" },
+    ],
+  },
+];
+
+/** Phone menu tiles under Products. */
+const productTiles = [
+  { label: "Vehicle batteries", href: "/products#vehicles", photo: "/home/range/car-suv.webp" },
+  { label: "Inverter batteries", href: "/products/inverter-batteries", photo: "/home/range/tall-150.webp" },
+  { label: "Home inverters", href: "/products/home-inverters", photo: "/home/range/inverter-880.webp" },
+  { label: "Industrial cells", href: "/products#industry", photo: "/home/range/san-100-angle.webp" },
+  { label: "Chargers", href: "/chargers", photo: "/home/range/charger-full.webp" },
+  { label: "All products", href: "/products", photo: "/home/range/short-150.webp" },
 ];
 
 const mobileLinks = [
@@ -145,65 +165,29 @@ function ProductsMenu() {
             transition={{ duration: 0.15 }}
             className="absolute inset-x-0 top-full z-[60] border-y border-line bg-paper shadow-[0_12px_40px_-16px_rgba(12,15,23,0.2)]"
           >
-            <div className="container-x grid grid-cols-[repeat(3,minmax(0,1fr))_17rem] divide-x divide-line">
+            <div className="container-x grid grid-cols-4 gap-8 py-8">
               {powerMenus.map((menu) => (
-                <div key={menu.href} className="py-7 pr-6 [&:not(:first-child)]:pl-6">
-                  <Link
-                    href={menu.href}
-                    className="eyebrow text-royal hover:underline hover:underline-offset-4"
-                  >
+                <div key={menu.label}>
+                  <Link href={menu.href} className="font-display text-[1.375rem] font-bold leading-tight hover:text-royal">
                     {menu.label}
                   </Link>
-                  <ul className="mt-4 border-t border-line">
+                  <ul className="mt-3 grid gap-1">
                     {menu.items.map((item) => (
                       <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="group flex items-center justify-between gap-3 border-b border-line py-2.5"
-                        >
-                          <span className="text-[0.9rem] font-medium text-ink group-hover:text-royal">
-                            {item.label}
+                        <Link href={item.href} className="group -mx-2 flex items-center gap-3 rounded-[10px] p-2 transition-colors hover:bg-mist">
+                          <span className="relative block h-14 w-16 flex-none">
+                            <Image src={item.photo} alt="" fill sizes="64px" className="object-contain" />
                           </span>
-                          <span className="spec text-[0.7rem] text-ink/45">{item.meta}</span>
+                          <span className="leading-tight">
+                            <span className="block text-[1.0625rem] font-semibold">{item.label}</span>
+                            <span className="mt-0.5 block text-[0.9375rem] text-ink/75">{item.meta}</span>
+                          </span>
                         </Link>
                       </li>
                     ))}
                   </ul>
-                  <Link href={menu.href} className="link-arrow mt-4 text-[0.8rem]">
-                    View all {menu.label.toLowerCase()}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
                 </div>
               ))}
-              <div className="flex flex-col gap-px bg-line py-0 pl-px">
-                <Link
-                  href="/products/tbs-san-cell"
-                  className="group flex flex-1 flex-col justify-between bg-fill p-6 text-white transition-colors hover:bg-fill"
-                >
-                  <span className="eyebrow text-white/70">Best seller</span>
-                  <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
-                    SAN 100 cell
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
-                <Link
-                  href="/chargers"
-                  className="group flex flex-1 flex-col justify-between bg-card p-6 text-ink transition-colors hover:bg-fill hover:text-white"
-                >
-                  <span className="eyebrow text-ink/50 group-hover:text-white/60">New</span>
-                  <span className="mt-6 flex items-center justify-between font-grotesk text-xl font-semibold">
-                    Chargers
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
-                <Link
-                  href="/products"
-                  className="flex items-center justify-between bg-paper px-6 py-4 text-[0.82rem] font-semibold text-ink hover:text-royal"
-                >
-                  All products
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}
@@ -215,7 +199,7 @@ function ProductsMenu() {
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(true);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -236,7 +220,7 @@ export function Nav() {
   useEffect(() => {
     const id = window.setTimeout(() => {
       setOpen(false);
-      setExpanded(null);
+      setExpanded(true);
     }, 0);
     return () => window.clearTimeout(id);
   }, [pathname]);
@@ -327,7 +311,7 @@ export function Nav() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center border border-white/20 text-white transition-colors hover:border-white/60"
+                className="flex h-12 w-12 items-center justify-center rounded-[8px] border border-white/40 text-white transition-colors hover:border-white/60"
               >
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" aria-hidden="true">
                   <path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="1.4" />
@@ -335,171 +319,60 @@ export function Nav() {
               </button>
             </div>
 
-            <div className="container-x pb-14 pt-8 sm:pt-12">
-              <p className="eyebrow text-white/40">Menu</p>
-
-              <nav aria-label="Mobile products" className="mt-5 flex flex-col">
-                {powerMenus.map((menu, index) => {
-                  const isOpen = expanded === menu.href;
-                  const menuActive =
-                    pathname === menu.href ||
-                    menu.items.some((item) => item.href === pathname);
-                  return (
-                    <motion.div
-                      key={menu.href}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.12 + index * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="border-b border-white/12"
-                    >
+            <div className="container-x pb-14 pt-1">
+              <nav aria-label="Mobile">
+                <ul>
+                  {mobileLinks.map((link) => (
+                    <li key={link.href} className="border-b border-white/20">
                       <div className="flex items-center justify-between gap-3">
                         <Link
-                          href={menu.href}
+                          href={link.href}
                           onClick={() => setOpen(false)}
-                          className={`display flex-1 py-3.5 text-[clamp(1.6rem,6vw,2.6rem)] transition-colors hover:text-volt-light ${
-                            menuActive ? "text-volt-light" : "text-white"
-                          }`}
+                          aria-current={isActive(link.href) ? "page" : undefined}
+                          className="flex min-h-14 flex-1 items-center font-display text-[1.75rem] font-bold leading-none"
                         >
-                          {menu.label}
+                          {link.label}
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => setExpanded(isOpen ? null : menu.href)}
-                          aria-expanded={isOpen}
-                          aria-label={`${isOpen ? "Collapse" : "Expand"} ${menu.label}`}
-                          className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-white transition-colors hover:border-white/60"
-                        >
-                          <Chevron className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                        </button>
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
+                        {link.href === "/products" && (
+                          <button
+                            type="button"
+                            onClick={() => setExpanded(!expanded)}
+                            aria-expanded={expanded}
+                            aria-label={expanded ? "Hide product types" : "Show product types"}
+                            className="grid h-12 w-12 place-items-center rounded-[8px] bg-white/10"
                           >
-                            <div className="flex flex-col gap-1 pb-4 pl-1">
-                              {menu.items.map((item) => (
-                                <Link
-                                  key={item.href}
-                                  href={item.href}
-                                  onClick={() => setOpen(false)}
-                                  className="flex items-center justify-between gap-3 py-2.5 pr-2 text-[0.92rem] text-white/65 transition-colors hover:text-volt-light"
-                                >
-                                  <span>{item.label}</span>
-                                  <span className="font-sans text-[0.72rem] text-white/30">{item.meta}</span>
-                                </Link>
-                              ))}
-                              <Link
-                                href={menu.href}
-                                onClick={() => setOpen(false)}
-                                className="mt-1 inline-flex w-fit items-center gap-2 font-sans text-[0.8rem] font-medium text-volt-light"
-                              >
-                                View all {menu.label.toLowerCase()}
-                                <ArrowUpRight className="h-3.5 w-3.5" />
-                              </Link>
-                            </div>
-                          </motion.div>
+                            <Chevron className={`h-5 w-5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+                          </button>
                         )}
-                      </AnimatePresence>
-                    </motion.div>
-                  );
-                })}
+                      </div>
+                      {link.href === "/products" && expanded && (
+                        <ul className="grid grid-cols-3 gap-2 pb-4">
+                          {productTiles.map((tile) => (
+                            <li key={tile.label}>
+                              <Link href={tile.href} onClick={() => setOpen(false)} className="flex h-full flex-col rounded-[10px] bg-paper p-2 text-center">
+                                <span className="relative block h-14">
+                                  <Image src={tile.photo} alt="" fill sizes="110px" className="object-contain" />
+                                </span>
+                                <span className="mt-1.5 block text-[1rem] font-semibold leading-tight">{tile.label}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </nav>
-
-              <Link
-                href="/chargers"
-                onClick={() => setOpen(false)}
-                aria-current={isActive("/chargers") ? "page" : undefined}
-                className={`mt-1 flex items-center justify-between border-b border-white/12 py-3 transition-colors hover:text-volt-light ${
-                  isActive("/chargers") ? "text-volt-light" : "text-white"
-                }`}
-              >
-                <span className="display text-[clamp(1.6rem,6vw,2.6rem)]">Chargers</span>
-                <span className="eyebrow text-white/35">New</span>
-              </Link>
-
-              <Link
-                href="/products/tbs-san-cell"
-                onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center gap-2 border-b border-white/40 pb-1 font-sans text-[0.9rem] font-semibold text-white transition-colors hover:text-white"
-              >
-                Our best seller: SAN 100 cell
-              </Link>
-
-              <p className="eyebrow mt-9 text-white/40">Explore</p>
-              <nav aria-label="Mobile" className="mt-3 flex flex-col">
-                {mobileLinks.map((link, index) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.32 + index * 0.035, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                      className="group flex items-baseline justify-between border-b border-white/12 py-3"
-                    >
-                      <span
-                        className={`display text-[clamp(1.4rem,5vw,2.1rem)] transition-colors group-hover:text-volt-light ${
-                          isActive(link.href) ? "text-volt-light" : "text-white"
-                        }`}
-                      >
-                        {link.label}
-                      </span>
-                      <span className="sr-only">
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.64, duration: 0.6 }}
-                className="mt-9 grid gap-6 sm:grid-cols-2"
-              >
-                <div>
-                  <p className="eyebrow text-white/40">Talk to us</p>
-                  <a href={`tel:${site.phonePrimary}`} className="mt-2 block font-grotesk text-xl font-semibold tracking-tight text-white">
-                    {site.phonePrimaryLabel}
-                  </a>
-                  <a href={`mailto:${site.email}`} className="mt-1 block text-sm text-white/60 underline-offset-4 hover:underline">
-                    {site.email}
-                  </a>
-                </div>
-                <div className="sm:text-right">
-                  <p className="eyebrow text-white/40">Plant</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">
-                    {site.address.line1}
-                    <br />
-                    {site.address.line2}, {site.address.city} (M.P.) {site.address.pin}
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.5 }}
-                className="mt-8 flex flex-wrap gap-3"
-              >
-                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Enquire on WhatsApp
-                </a>
-                <Link href="/dealership" onClick={() => setOpen(false)} className="btn btn-ghost border-white/25 text-white hover:border-white hover:bg-white/5">
-                  Become a dealer
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </motion.div>
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-7 flex min-h-14 items-center justify-center gap-3 rounded-[8px] bg-sun text-[1.125rem] font-semibold text-night">
+                <WhatsAppIcon className="h-6 w-6" />
+                Enquire on WhatsApp
+              </a>
+              <a href={`tel:${site.phonePrimary}`} className="mt-5 block font-display text-[1.75rem] font-bold">
+                {site.phonePrimaryLabel}
+              </a>
+              <a href={`mailto:${site.email}`} className="mt-1 inline-flex min-h-11 items-center text-[1.0625rem] underline underline-offset-4">
+                {site.email}
+              </a>
             </div>
           </motion.div>
         )}

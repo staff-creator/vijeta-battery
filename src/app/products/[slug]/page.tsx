@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, Cutout, Facts, PageHero, Points, SpecTable, body, gold, h2, h3, heroShot } from "@/components/page/kit";
+import { Band, Cutout, Facts, PageHero, Points, body, gold, h2, h3, heroShot } from "@/components/page/kit";
+import { SizeTable } from "@/components/page/SizeTable";
 import { industrialProducts } from "@/lib/industrialProducts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,11 +26,6 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product) notFound();
 
   const ask = whatsappLink(`Hi VIJETA, please send me a price for ${product.name}. We need `);
-  const facts = product.atAGlance ?? [
-    { label: "Type", value: product.category },
-    { label: "Used in", value: product.applications.slice(0, 3).join(", ") },
-  ];
-
   const [front, ...closeUps] = product.cutouts ?? [];
 
   return (
@@ -40,10 +36,9 @@ export default async function ProductDetailPage({ params }: Props) {
         parent={{ label: "All products", href: "/products" }}
         title={product.name}
         intro={product.intro}
-        image={front ? undefined : (product.detailImage ?? product.image)}
-        alt={`${product.name} cell, photographed at Vijeta`}
-        focus="50% 45%"
-        aside={front ? <Cutout src={front.src} alt={front.alt} priority sizes="(max-width: 1024px) 90vw, 45vw" className={heroShot} /> : <Facts items={facts} />}
+        image={front ? undefined : "/products/cells-stacked.jpg"}
+        alt="Vijeta cells stacked in the factory"
+        aside={front ? <Cutout src={front.src} alt={front.alt} priority sizes="(max-width: 1024px) 90vw, 45vw" className={heroShot} /> : undefined}
       >
         <a href={ask} target="_blank" rel="noopener noreferrer" className={gold}>
           Ask for a price
@@ -62,7 +57,7 @@ export default async function ProductDetailPage({ params }: Props) {
             {product.note && <p className="mt-6 max-w-[38rem] rounded-[12px] bg-mist p-5 text-[1.0625rem] leading-relaxed">{product.note}</p>}
           </div>
           <div>
-            {product.image && product.atAGlance ? <Facts items={product.atAGlance} /> : <Points items={product.features} columns="" />}
+            {product.image && product.atAGlance ? <Facts items={product.atAGlance} /> : <Points items={product.userBenefits ?? product.features} columns="" />}
           </div>
         </div>
       </section>
@@ -88,40 +83,33 @@ export default async function ProductDetailPage({ params }: Props) {
       {product.table && (
         <section className={`section-y ${closeUps.length > 0 ? "bg-paper" : "bg-mist"}`}>
           <div className="container-x">
-            <h2 className={h2}>Full specifications</h2>
-            {product.table.rows.length > 1 ? (
-              <>
-                <p className="mt-4 text-[1.0625rem] text-ink/75">Swipe the table sideways to see every column.</p>
-                <SpecTable headers={product.table.headers} rows={product.table.rows} caption={`${product.name} specifications`} />
-              </>
+            <h2 className={h2}>{product.table.rows.length > 1 ? "Sizes" : "Specifications"}</h2>
+            <SizeTable rows={product.table.rows} name={product.name} />
+          </div>
+        </section>
+      )}
+
+      {(product.materials || product.userBenefits) && (
+        <section className={`section-y ${closeUps.length > 0 || !product.table ? "bg-mist" : "bg-paper"}`}>
+          <div className="container-x">
+            <h2 className={h2}>What it&rsquo;s made of</h2>
+            {product.materials ? (
+              <dl className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+                {product.materials.map((item) => (
+                  <div key={item.title}>
+                    <dt className={h3}>{item.title}</dt>
+                    <dd className={`mt-1.5 ${body}`}>{item.copy}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : (
-              <SpecTable
-                headers={["", product.table.rows[0][0]]}
-                rows={product.table.headers.slice(1).map((header, index) => [header, product.table!.rows[0][index + 1]])}
-                caption={`${product.name} specifications`}
-              />
+              <Points items={product.features} />
             )}
           </div>
         </section>
       )}
 
-      {product.materials && (
-        <section className="section-y bg-paper">
-          <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <h2 className={`${h2} max-w-[10ch]`}>What it&rsquo;s made of</h2>
-            <dl>
-              {product.materials.map((item) => (
-                <div key={item.title} className="border-t border-ink/20 py-5 first:border-0 first:pt-0 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-8">
-                  <dt className={h3}>{item.title}</dt>
-                  <dd className={`mt-1.5 sm:mt-0 ${body}`}>{item.copy}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
-
-      <section className="section-y bg-mist">
+      <section className={`section-y ${closeUps.length > 0 || product.userBenefits ? "bg-paper" : "bg-mist"}`}>
         <div className="container-x">
           <h2 className={h2}>Where it&rsquo;s used</h2>
           <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 font-display text-[1.625rem] font-bold leading-tight text-royal sm:text-[2.25rem]">
@@ -129,11 +117,10 @@ export default async function ProductDetailPage({ params }: Props) {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          {product.userBenefits && <Points items={product.userBenefits} />}
         </div>
       </section>
 
-      <Band title="Need these for a tender?" copy="Send the line items and we'll tell you what we can meet." label="Send a tender" href="/contact" />
+      <Band title="Need these for a tender?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }

@@ -7,7 +7,7 @@ import car from "../../../public/finder/car-suv.webp";
 import rickshaw from "../../../public/finder/auto-rickshaw.webp";
 import truck from "../../../public/home/range/commercial.webp";
 import tractor from "../../../public/home/range/tractor.webp";
-import charger from "../../../public/home/range/charger.webp";
+import charger from "../../../public/home/range/charger-full.webp";
 import inverter from "../../../public/home/range/inverter-880.webp";
 import san100 from "../../../public/home/range/san-100.webp";
 import san200 from "../../../public/home/range/san-200.webp";

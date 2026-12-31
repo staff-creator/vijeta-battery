@@ -92,7 +92,11 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="section-y overflow-hidden bg-mist">
+        <section className="section-y bg-mist">
+          <OrderChat />
+        </section>
+
+        <section className="section-y overflow-hidden bg-band">
           <SectionHead title="See it being made">A look around our factory in Indore.</SectionHead>
           <FactoryReel />
         </section>
@@ -111,10 +115,6 @@ export default function Home() {
         </section>
 
         <DealerStrip />
-
-        <section className="section-y bg-mist">
-          <OrderChat />
-        </section>
 
         <section className="section-y bg-paper">
           <Questions />

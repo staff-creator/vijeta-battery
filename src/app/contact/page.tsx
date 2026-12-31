@@ -17,13 +17,13 @@ export default function ContactPage() {
         title="Talk to the factory"
         intro="Tell us the vehicle, home or site and we'll come back with the right battery and your nearest dealer. A call or WhatsApp is quickest."
       />
-      <div className="relative h-[clamp(20rem,60vw,38rem)] overflow-hidden">
+      <div data-still className="relative h-[clamp(20rem,58vw,50rem)] overflow-hidden">
         <Image
           src="/origin-indore-unit.jpg"
           alt="Ajay Kumar Jain outside the Vijeta factory gate in Indore"
           fill
           sizes="100vw"
-          className="object-cover object-[20%_45%]"
+          className="object-cover object-[0%_62%]"
         />
       </div>
     </main>

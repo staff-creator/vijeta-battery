@@ -143,7 +143,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
   .vj-word { margin-top: 30px; font-size: 46px; font-weight: 700; letter-spacing: .06em; line-height: 1; }
   .vj-sub {
-    margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+    margin-top: 8px; font-size: 16px; font-weight: 600;
     color: rgba(255,255,255,.7);
   }
   @media (max-width: 639px) {

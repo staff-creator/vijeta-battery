@@ -1,5 +1,11 @@
-import { body, h2 } from "@/components/page/kit";
+import { Cutout, body, h2 } from "@/components/page/kit";
 import { faqCategories, faqItems } from "@/lib/heritage";
+
+const photos: Record<string, string> = {
+  products: "/home/range/tall-150.webp",
+  orders: "/home/range/car-suv.webp",
+  tenders: "/home/range/san-100-angle.webp",
+};
 
 /** Native disclosure: works without JavaScript and is searchable with find-in-page. */
 export function FAQ() {
@@ -16,17 +22,19 @@ export function FAQ() {
           ))}
         </ul>
       </nav>
-      {faqCategories.map((topic) => (
-        <section key={topic.id} id={topic.id} className="container-x border-b border-ink/15 py-12 last:border-0 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-16">
+      {faqCategories.map((topic, at) => (
+        <section key={topic.id} id={topic.id} className={`scroll-mt-[var(--nav-h)] ${at % 2 ? "bg-mist" : "bg-paper"}`}>
+          <div className="container-x py-12 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-16">
           <div>
             <h2 className={`${h2} max-w-[11ch]`}>{topic.label}</h2>
             <p className={`mt-3 ${body}`}>{topic.blurb}</p>
+            {photos[topic.id] && <Cutout src={photos[topic.id]} alt="" sizes="(max-width: 1023px) 60vw, 24rem" className="mt-6 hidden h-56 max-w-[22rem] lg:block" />}
           </div>
           <div className="mt-6 lg:mt-0">
             {faqItems
               .filter((item) => item.category === topic.id)
-              .map((item) => (
-                <details key={item.id} className="group border-t border-ink/20 first:border-0">
+              .map((item, index) => (
+                <details key={item.id} open={at === 0 && index === 0} className="group border-t border-ink/20 first:border-0">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-[1.1875rem] font-semibold leading-snug hover:text-royal [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-royal stroke-2">
@@ -37,6 +45,7 @@ export function FAQ() {
                   <p className={`max-w-[42rem] pb-6 pr-6 ${body}`}>{item.a}</p>
                 </details>
               ))}
+          </div>
           </div>
         </section>
       ))}

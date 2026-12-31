@@ -96,7 +96,7 @@ export function SiteMotion() {
     const drift = (frame: HTMLElement, img: HTMLElement) => {
       if (known.has(img) || !("ViewTimeline" in window)) return;
       known.add(img);
-      if (frame.closest(".factory-reel, .hero-push") || frame.offsetWidth < window.innerWidth * 0.45) return;
+      if (frame.closest(".factory-reel, .hero-push, [data-still]") || frame.offsetWidth < window.innerWidth * 0.45) return;
       // Drift needs a frame that crops, or the photo would spill out of it.
       if (getComputedStyle(frame).overflowX === "visible") return;
       const Timeline = (window as unknown as { ViewTimeline: ViewTimelineClass }).ViewTimeline;

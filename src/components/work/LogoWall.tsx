@@ -74,14 +74,8 @@ export function LogoWall() {
                 <span className="mt-2 block text-center text-[1rem] leading-tight text-ink/80">{logo.name}</span>
               </li>
             ))}
-            {group.also.length > 0 && (
-              <li className="grid h-28 content-center gap-2 rounded-[14px] bg-mist p-4 text-center font-semibold leading-tight lg:h-36 lg:text-[1.125rem]">
-                {group.also.map((name) => (
-                  <span key={name}>{name}</span>
-                ))}
-              </li>
-            )}
           </ul>
+          {group.also.length > 0 && <p className="text-[1.0625rem] text-ink/80 lg:col-start-2">Also {group.also.join(" and ")}</p>}
         </div>
       ))}
     </div>

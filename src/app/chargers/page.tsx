@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, Cutout, PageHero, Points, SpecTable, body, gold, h2, h3, heroShot } from "@/components/page/kit";
+import { Band, Cutout, PageHero, SpecTable, Steps, body, gold, h2, h3, heroShot } from "@/components/page/kit";
 import { chargerProducts } from "@/lib/our-work-media";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Battery chargers",
   description:
-    "Vijeta 30 V, 10 A manual battery charger for 15-cell lead acid banks, with 18 to 42 V output, three meters and a 24-month guarantee.",
+    "Vijeta 30 V, 10 A manual battery charger for 15-cell lead acid banks, with 18 to 42 V output, three meters and a 24-month warranty.",
   path: "/chargers",
 });
 
@@ -22,16 +22,18 @@ const specs = [
   ["Protection", "MCB and fuse on both the AC and DC sides"],
   ["Cabinet sizes", "410 x 450 x 310 mm or 400 x 555 x 310 mm"],
   ["Weight", "22 kg"],
-  ["Guarantee", "24 months"],
+  ["Warranty", "24 months"],
 ];
 
 const howTo = [
-  "Connect the battery with the right polarity",
-  "Set the voltage with the coarse knob, then the fine one",
-  "Watch the meters while it charges",
-  "Turn it off when the battery is full",
-  "Risk of electric shock. Charge in a ventilated place, away from fire, sparks, water and children",
+  { title: "Connect the battery", copy: "Red to plus, black to minus." },
+  { title: "Set the voltage", copy: "Use the coarse knob first, then the fine one." },
+  { title: "Watch the meters", copy: "Keep an eye on them while it charges." },
+  { title: "Turn it off", copy: "It won't stop by itself, so switch it off when the battery is full." },
 ];
+
+const build = ["Cabinets", "Wiring", "Controls and meters", "Wiring it up"].map((title) => chargerProducts.find((item) => item.title === title)!);
+
 
 const askHref = whatsappLink("Hi VIJETA, I need a battery charger for ");
 
@@ -46,7 +48,7 @@ export default function ChargersPage() {
         intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built in the same factory as our batteries."
         aside={
           <Cutout
-            src="/home/range/charger.webp"
+            src="/home/range/charger-full.webp"
             alt="Front panel of the Vijeta 30 V, 10 A charger with three meters, two voltage knobs, breakers and indicator lights"
             priority
             sizes="(max-width: 1024px) 90vw, 45vw"
@@ -62,7 +64,7 @@ export default function ChargersPage() {
       <section className="section-y bg-paper">
         <div className="container-x grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <h2 className={`${h2} max-w-[11ch]`}>30&nbsp;V, 10&nbsp;A charger</h2>
+            <h2 className={`${h2}`}>30&nbsp;V, 10&nbsp;A charger</h2>
             <p className={`mt-5 max-w-[30rem] ${body}`}>
               You set the voltage yourself, from 18 to 42 V, and read it on three meters on the front. It does not switch off by itself, so turn it off when the battery is full.
             </p>
@@ -83,15 +85,18 @@ export default function ChargersPage() {
       <section className="section-y bg-mist">
         <div className="container-x">
           <h2 className={h2}>Using it safely</h2>
-          <Points items={howTo} columns="" />
+          <p className="mt-6 max-w-[46rem] rounded-[12px] bg-fill p-5 text-[1.125rem] font-semibold leading-snug text-white">
+            Risk of electric shock. Charge in an airy place, away from fire, sparks, water and children.
+          </p>
+          <Steps items={howTo} columns="lg:grid-cols-4" />
         </div>
       </section>
 
       <section className="section-y bg-paper">
         <div className="container-x">
-          <h2 className={`${h2} max-w-[14ch]`}>How one gets built</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12 ">
-            {chargerProducts.filter((item) => item.image.src !== "/our-work/charger-bench.jpg").reverse().map((item) => (
+          <h2 className={h2}>How one gets built</h2>
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12">
+            {build.map((item) => (
               <figure key={item.code}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-ink/10">
                   <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />

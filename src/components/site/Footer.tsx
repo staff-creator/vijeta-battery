@@ -13,6 +13,7 @@ const links = [
   { label: "Products", href: "/products" },
   { label: "Our work", href: "/our-work" },
   { label: "About", href: "/about" },
+  { label: "Technology", href: "/technology" },
   { label: "Warranty", href: "/warranty" },
   { label: "Dealership", href: "/dealership" },
   { label: "FAQ", href: "/faq" },

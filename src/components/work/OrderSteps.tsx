@@ -7,11 +7,11 @@ import styles from "./OrderSteps.module.css";
 
 /** One real photo per step, in the order of tenderSteps. */
 const photos = [
-  { src: "/products/tbs-san-cell-real.jpg", focus: "50% 40%" },
+  { src: "/products/san-200-detail.jpg", focus: "50% 42%" },
   { src: "/owner-ajay-kumar-jain-office.jpg", focus: "50% 78%" },
   { src: "/quality-checking.jpg", focus: "50% 35%" },
   { src: "/dispatch-packaging.jpg", focus: "50% 50%" },
-  { src: "/inverter-battery.jpg", focus: "50% 60%" },
+  { src: "/products/cells-stacked.jpg", focus: "40% 50%" },
 ];
 
 /** Five photo panels. The open one is wide with its words; it moves on by itself until someone picks a step. */

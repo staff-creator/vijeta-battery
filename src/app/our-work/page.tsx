@@ -9,9 +9,9 @@ import { documentKit } from "@/lib/heritage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Who we supply",
+  title: "Companies we've supplied",
   description:
-    "NTPC, POWERGRID, Tata Power, Airtel and state electricity boards in six states buy batteries from Vijeta in Indore. See who we supply, what we make and how an order works.",
+    "NTPC, POWERGRID, Tata Power, Airtel and state electricity boards in six states buy batteries from Vijeta in Indore. See who buys from us, what we make and how an order works.",
   path: "/our-work",
 });
 
@@ -19,7 +19,7 @@ const range = [
   { title: "Cars, tractors and trucks", copy: "Gold and Silver batteries for anything with an engine.", href: "/products#vehicles", src: "/home/range/commercial.webp" },
   { title: "Homes", copy: "Tubular batteries and inverters for power cuts.", href: "/products#home", src: "/home/range/tall-150.webp" },
   { title: "Industry", copy: "2 V cells in clear cases, built into big banks.", href: "/products/tbs-san-cell", src: "/home/range/san-100.webp" },
-  { title: "Chargers", copy: "Wired by hand for 15-cell banks.", href: "/chargers", src: "/home/range/charger.webp" },
+  { title: "Chargers", copy: "Wired by hand for 15-cell banks.", href: "/chargers", src: "/home/range/charger-full.webp" },
 ];
 
 export default function OurWorkPage() {
@@ -41,7 +41,7 @@ export default function OurWorkPage() {
 
       <section className="section-y bg-paper">
         <div className="container-x">
-          <h2 className={h2}>Who we supply</h2>
+          <h2 className={h2}>Companies we&rsquo;ve supplied</h2>
           <LogoWall />
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <Band title="Have a tender or bulk order?" copy="Share the number, the line items and the delivery location. We'll tell you what we can meet." label="Send a tender" href="/contact" />
+      <Band title="Have a tender or bulk order?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }

@@ -6,13 +6,13 @@ import { VisitClip } from "./VisitClip";
 const place = `${site.legalName}, ${site.address.city}`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 
-/** Edge to edge: the real factory floor behind, the invitation in the middle. */
+/** Edge to edge: the real factory behind, the invitation in the middle. */
 export function Visit() {
   return (
     <section className={styles.visit}>
       <VisitClip />
       <div className={`container-x ${styles.words}`}>
-        <h2 className="text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.95]">Come and see it for yourself</h2>
+        <h2 className="text-[clamp(2.375rem,5vw,4.25rem)] leading-[0.98]">Come and see it for yourself</h2>
         <p className="mx-auto mt-4 max-w-[34rem] text-balance text-[1.125rem] leading-snug lg:text-[1.375rem]">
           We&rsquo;re near Chandan Nagar Police Station in Indore. Call before you come and someone will show you around.
         </p>

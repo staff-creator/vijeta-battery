@@ -10,7 +10,7 @@ import styles from "./Papers.module.css";
  */
 const papers = [
   { title: "IS 1651", copy: "The Indian Standard our industrial cells are built to. It’s printed on the label." },
-  { title: "Test reports", copy: "Ask for them with your quote or your tender." },
+  { title: "Test reports", copy: "Ask us for the test reports before you order." },
   { title: "Warranty card", copy: "36 months on Gold, 24 on Silver, with your invoice." },
   { title: "Inspection", copy: "Bulk buyers can check their lot before it leaves us." },
 ];

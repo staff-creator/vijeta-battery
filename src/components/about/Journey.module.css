@@ -6,7 +6,7 @@
   color: transparent; background: linear-gradient(to top, #fff var(--fill), #2f58a8 var(--fill)); background-clip: text; -webkit-background-clip: text;
 }
 .chapter { padding-block: 1.5rem 3.5rem; }
-.drawing { width: min(100%, 26rem); height: auto; filter: grayscale(1) invert(1) contrast(1.6); mix-blend-mode: screen; }
+.drawing { width: min(100%, 26rem); height: auto; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 1024px) {
   .track { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 5rem; }
   .rail { align-self: start; display: grid; height: calc(100svh - var(--nav-h)); align-content: center; background: none; }

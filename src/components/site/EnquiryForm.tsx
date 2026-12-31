@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/Icons";
-import { enquiryTypes, site } from "@/lib/site";
+import { button, textLink } from "@/components/page/kit";
+import { WhatsAppIcon } from "@/components/ui/Icons";
+import { enquiryTypes } from "@/lib/site";
 
 type Values = {
   name: string;
@@ -49,6 +50,8 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
   const [reference, setReference] = useState("");
   const [serverError, setServerError] = useState("");
 
+  const dealer = values.type === "Dealership";
+
   const set = (key: keyof Values, value: string) => {
     setValues((prev) => ({ ...prev, [key]: value }));
     setErrors((prev) => ({ ...prev, [key]: undefined }));
@@ -56,7 +59,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
   const whatsappHref = useMemo(() => {
     const lines = [
-      "Hi VIJETA, I'd like to enquire.",
+      values.type === "Dealership" ? "Hi VIJETA, I'd like to become a dealer." : "Hi VIJETA, I'd like to enquire.",
       values.name && `Name: ${values.name}`,
       values.phone && `Phone: ${values.phone}`,
       values.city && `City: ${values.city}`,
@@ -97,7 +100,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           data.error === "rate_limited"
             ? "Too many attempts from this connection. Please call or WhatsApp us instead."
             : data.error === "delivery_unavailable"
-              ? "Email delivery is being set up. Please call or WhatsApp us with your requirement. Your details were not saved."
+              ? "We couldn’t send this. Please call or WhatsApp us instead, so we don’t miss you."
               : "That didn’t go through. Try again, or message us on WhatsApp.",
         );
         setStatus("error");
@@ -141,16 +144,14 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
         )}
 
         <div className="mt-7 border-t border-line pt-5">
-          <p className="eyebrow text-ink/75">
-            What happens next
+          <p className="text-[1.0625rem] leading-relaxed text-ink/75">
+            {dealer
+              ? "Our team will call you about your area, prices and stock."
+              : "Our team will call you to confirm the right battery and your nearest dealer."}{" "}
+            If it&apos;s urgent, WhatsApp is faster.
           </p>
-          <p className="mt-2 text-[1rem] leading-relaxed text-ink/75">
-            Our team checks the details and calls you to confirm the right battery and
-            the nearest dealer. If it is urgent, WhatsApp is faster.
-          </p>
-          <Link href="/products" className="link-arrow mt-3 text-[1rem]">
-            Browse the range while you wait
-            <ArrowUpRight className="h-4 w-4" />
+          <Link href="/products" className={`${textLink} mt-2 text-royal`}>
+            See our products
           </Link>
         </div>
 
@@ -190,15 +191,6 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           </h3>
         </div>
       </div>
-
-      {status === "error" && serverError && (
-        <p
-          role="alert"
-          className="mt-5 border border-alert/25 bg-alert/10 px-3.5 py-3 text-[1rem] leading-relaxed text-alert"
-        >
-          {serverError}
-        </p>
-      )}
 
       <form onSubmit={onSubmit} className="mt-6" noValidate>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -329,9 +321,8 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
         <div className="mt-4">
           <div className="mb-2 flex items-baseline justify-between gap-3">
             <label htmlFor="message" className="eyebrow text-ink/75">
-              Vehicle or message
+              {dealer ? "About your shop" : "Vehicle or message"}
             </label>
-            <span className="eyebrow text-ink/75">{values.message.length}/1200</span>
           </div>
           <textarea
             id="message"
@@ -341,7 +332,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
             value={values.message}
             onChange={(e) => set("message", e.target.value)}
             className="field min-h-[7rem] resize-y"
-            placeholder="Car / tractor model, fuel type, or anything we should know."
+            placeholder={dealer ? "What kind of shop is it, what do you sell now, and roughly how many batteries a month?" : "Vehicle and model, what you want to run at home, or anything else we should know."}
           />
         </div>
 
@@ -358,16 +349,30 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
           />
         </div>
 
+        {status === "error" && serverError && (
+          <p
+            role="alert"
+            className="mt-5 border border-alert/25 bg-alert/10 px-3.5 py-3 text-[1rem] leading-relaxed text-alert"
+          >
+            {serverError}
+          </p>
+        )}
+        {status === "error" && serverError && (
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`${button} mt-3 w-full gap-3 bg-sun text-night`}>
+            <WhatsAppIcon className="h-6 w-6" />
+            Send it on WhatsApp
+          </a>
+        )}
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-70"
+          className={`${button} mt-5 w-full gap-3 bg-sun text-night disabled:cursor-not-allowed disabled:opacity-70`}
         >
           {status === "sending" ? (
             <>
               <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-night/30 border-t-night"
               />
               Sending…
             </>

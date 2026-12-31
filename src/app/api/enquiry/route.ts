@@ -226,7 +226,8 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!emailed && !logged) {
+  // The server's own file is only good enough while developing: nobody reads it on the live site.
+  if (!emailed && !(logged && process.env.NODE_ENV !== "production")) {
     return NextResponse.json(
       {
         ok: false,

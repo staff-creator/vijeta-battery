@@ -582,7 +582,7 @@
     width: 100%;
     background: var(--color-mist);
     border: 1px solid #3c5ca3;
-    border-radius: 2px;
+    border-radius: 8px;
     padding: 0.85rem 0.95rem;
     font-size: 1rem;
     color: var(--color-ink);

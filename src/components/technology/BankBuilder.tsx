@@ -29,7 +29,7 @@ export function BankBuilder({ sizes }: { sizes: CellSize[] }) {
     <section className="section-y bg-mist">
       <div className="container-x">
         <h2 className={h2}>Work out your battery bank</h2>
-        <p className={`mt-4 max-w-[36rem] ${body}`}>Each cell gives 2 V, so you join them until you reach the voltage you need. Pick a size and see what it comes to.</p>
+        <p className={`mt-4 max-w-[36rem] ${body}`}>Each cell gives 2 V, so you join them until you reach the voltage you need. Pick a SAN cell from 100 to 600 Ah and see what it comes to. Need a bigger one? Ask us.</p>
         <div className={styles.bank}>
           <div className={styles.controls}>
             <label htmlFor="cell-size">

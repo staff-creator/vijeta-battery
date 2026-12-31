@@ -4,20 +4,20 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import charger from "../../../public/home/range/charger.webp";
+import charger from "../../../public/home/range/charger-full.webp";
 import inverter880 from "../../../public/home/range/inverter-880.webp";
 import inverter950q from "../../../public/home/range/inverter-950q.webp";
 import san100 from "../../../public/home/range/san-100.webp";
 import san200 from "../../../public/home/range/san-200.webp";
 import short150 from "../../../public/home/range/short-150.webp";
 import tall150 from "../../../public/home/range/tall-150.webp";
-import tall225 from "../../../public/home/range/tall-225.webp";
+import tall225 from "../../../public/products/battery-150-tall-angle-cut.webp";
 import { whatsappLink } from "./whatsapp";
 import styles from "./ProductStage.module.css";
 
 type Product = { name: string; full: string; line: string; facts: [string, string][]; href: string; image: StaticImageData; alt: string };
 
-/** Every figure here is on the product pages; the photos are all front-on. */
+/** Every figure here is on the product pages. */
 const products: Product[] = [
   { name: "150 Ah tall", full: "150 Ah tall battery", line: "The usual pick for a home inverter.", facts: [["Backup at 300 W", "About 3 hours"], ["Inverter", "700 to 1100 VA"], ["Height", "47 cm"]], href: "/products/inverter-batteries#150ah", image: tall150, alt: "Vijeta 150 Ah tall tubular battery, front" },
   { name: "150 Ah short", full: "150 Ah short battery", line: "Same backup, for a lower shelf.", facts: [["Backup at 300 W", "About 3 hours"], ["Inverter", "700 to 1100 VA"], ["Handles", "Side clips"]], href: "/products/inverter-batteries#150ah-short", image: short150, alt: "Vijeta 150 Ah short tubular battery, front" },
