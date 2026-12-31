@@ -23,7 +23,7 @@ export function LogoStrip({ row, reverse = false }: { row: typeof buyers; revers
         <ul key={copy} data-own-motion="" aria-hidden={copy > 0 || undefined} className={styles.set}>
           {row.map((buyer) => (
             <li key={buyer.name} aria-hidden={(reverse && buyer.name === "NTPC") || undefined} className={styles.card}>
-              <Image src={`/clients/${buyer.file}.png`} alt={buyer.name} width={buyer.width} height={buyer.height} sizes="220px" className={styles.logo} />
+              <Image src={`/clients/${buyer.file}.png`} alt={buyer.name} width={buyer.width} height={buyer.height} loading="eager" sizes="220px" className={styles.logo} />
             </li>
           ))}
         </ul>
