@@ -1,16 +1,93 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Journey, type Chapter } from "@/components/about/Journey";
+import styles from "@/components/about/Journey.module.css";
 import { Clip } from "@/components/page/Clip";
-import { Band, PageHero, Points, Steps, body, gold, h2, h3, textLink } from "@/components/page/kit";
-import { clientGroups, documentKit, milestones, origin, ownerNote, plantSteps, tenderSteps } from "@/lib/heritage";
+import { Band, PageHero, gold, h2, textLink } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About the factory",
+  title: "Our story",
   description:
-    "Vijeta Accumulators and New Technologies makes lead-acid batteries in Indore, Madhya Pradesh. See the plant, how a battery is made, who we supply and how we handle tenders.",
+    "How a small workshop making torches in 1988 became Vijeta, a battery factory in Indore that supplies NTPC, POWERGRID and state electricity boards.",
   path: "/about",
 });
+
+const copy = "mt-4 max-w-[36rem] text-[1.125rem] leading-relaxed text-ink/80 lg:text-[1.25rem]";
+const frame = "relative mt-7 aspect-[4/3] overflow-hidden rounded-[16px]";
+const caption = "mt-3 text-[1.0625rem] text-ink/75";
+
+const chapters: Chapter[] = [
+  {
+    year: "1988",
+    content: (
+      <>
+        <h2 className={h2}>It began with torches</h2>
+        <p className={copy}>
+          Before car batteries there was a small family workshop in Madhya Pradesh, making accumulators and torches by hand. Dealers could send back anything that failed.
+        </p>
+        <p className={copy}>So the family learned one rule early: it has to do what the label says.</p>
+        <Image src="/timelinelogo/1988.png" alt="Drawing of an accumulator and a torch" width={480} height={320} className={`mt-7 ${styles.drawing}`} />
+      </>
+    ),
+  },
+  {
+    year: "2000",
+    content: (
+      <>
+        <h2 className={h2}>The big move</h2>
+        <p className={copy}>
+          After twelve years of torches, the workshop took on something much harder: lead-acid batteries, and the chargers to go with them. Both are still made here.
+        </p>
+        <div className={frame}>
+          <Image src="/our-work/charger-bench.jpg" alt="A Vijeta worker preparing charger wiring by hand" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[40%_30%]" />
+        </div>
+        <p className={caption}>The charger bench today</p>
+      </>
+    ),
+  },
+  {
+    year: "2005",
+    content: (
+      <>
+        <h2 className={h2}>Learning to make it all</h2>
+        <p className={copy}>
+          Buying parts meant trusting someone else&rsquo;s work. So casting the lead and mixing the paste moved in-house, next to the people who build the cells.
+        </p>
+        <Clip src="/home/plates.mp4" poster="/home/plates.jpg" label="Plates being joined by hand" focus="60% 40%" sizes="(max-width: 1024px) 130vw, 50vw" className={frame} />
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <Clip src="/our-work/assembly-v2.mp4" poster="/our-work/assembly-poster-v2.jpg" label="Cells being fitted" sizes="(max-width: 1024px) 60vw, 26vw" className="relative aspect-square rounded-[16px]" />
+          <div className="relative aspect-square overflow-hidden rounded-[16px]">
+            <Image src="/our-work/machinery-sealmach.jpg" alt="The press that seals the battery case" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover object-[50%_40%]" />
+          </div>
+        </div>
+        <p className={caption}>Joining plates, fitting cells and the press that seals the case</p>
+        <Link href="/technology#steps" className={`${textLink} mt-1 self-start`}>
+          See how a battery is made
+        </Link>
+      </>
+    ),
+  },
+  {
+    year: "Today",
+    content: (
+      <>
+        <h2 className={h2}>From torches to substations</h2>
+        <p className={copy}>
+          NTPC, POWERGRID and electricity boards in six states now buy from the same family. So does the person down the road whose car won&rsquo;t start.
+        </p>
+        <div className={frame}>
+          <Image src="/quality-checking.jpg" alt="Workers fitting plates into cells at the Vijeta factory" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_35%]" />
+        </div>
+        <p className={caption}>Cells being put together in Indore</p>
+        <Link href="/our-work" className={`${textLink} mt-1 self-start`}>
+          See who we supply
+        </Link>
+      </>
+    ),
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -18,94 +95,22 @@ export default function AboutPage() {
       <PageHero
         crumb="About"
         path="/about"
-        title="Who makes your battery"
-        intro="Vijeta is a battery plant in Indore. We cast the grids, mix the paste, build the cells and test them ourselves, for car owners and power companies alike."
-        image="/quality-checking.jpg"
-        alt="Workers fitting plates into battery cells at the Vijeta factory"
-        focus="50% 35%"
+        title="Meet Ajay Kumar Jain"
+        intro="He runs the Vijeta factory in Indore. This is how his family went from making torches to making batteries for power companies."
+        image="/origin-indore-unit.jpg"
+        alt="Ajay Kumar Jain standing outside the Vijeta factory gate in Indore"
+        focus="42% 60%"
       >
         <a href="#story" className={gold}>
-          Read our story
-        </a>
-        <a href={`tel:${site.phonePrimary}`} className={`${textLink} justify-center`}>
-          Call the factory
+          Read the story
         </a>
       </PageHero>
 
-      <section id="story" className="section-y bg-paper">
-        <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
-          <div>
-            <h2 className={`${h2} max-w-[15ch]`}>It started with a return counter</h2>
-            {origin.paragraphs.map((paragraph) => (
-              <p key={paragraph} className={`mt-5 max-w-[38rem] ${body}`}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          <figure>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[12px] bg-ink/10">
-              <Image src="/owner-ajay-kumar-jain-office.jpg" alt="Ajay Kumar Jain at his desk in the Vijeta office" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-[50%_65%]" />
-            </div>
-            <figcaption className="mt-4">
-              <blockquote className="font-display text-[1.625rem] font-bold leading-[1.1] sm:text-[2rem]">&ldquo;{ownerNote.quote}&rdquo;</blockquote>
-              <p className={`mt-2 ${body}`}>The family behind Vijeta. In the photo: {ownerNote.owner.name}, second generation.</p>
-            </figcaption>
-          </figure>
-        </div>
+      <section id="story" className="scroll-mt-[var(--nav-h)] bg-paper">
+        <Journey chapters={chapters} />
       </section>
 
-      <section id="timeline" className="section-y overflow-hidden bg-fill text-white">
-        <div className="container-x">
-          <h2 className={`${h2} max-w-[14ch]`}>From a workshop to a battery plant</h2>
-        </div>
-        <ol data-lenis-prevent-touch tabIndex={0} aria-label="Vijeta year by year" className="factory-reel no-scrollbar mt-8 flex snap-x gap-7 overflow-x-auto pb-2 lg:mt-12 lg:gap-12">
-          {milestones.map((item) => (
-            <li key={item.year} className="w-[68vw] max-w-[17rem] shrink-0 snap-center border-t-4 border-sun pt-4">
-              <p className="font-display text-[4rem] font-bold leading-[0.9]">{item.year}</p>
-              <h3 className={`mt-3 ${h3}`}>{item.title}</h3>
-              <p className="mt-2 text-[1.0625rem] leading-relaxed text-white/90">{item.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="plant" className="bg-paper">
-        <Clip
-          src="/our-work/production-v2.mp4"
-          poster="/our-work/production-poster-v2.jpg"
-          label="Cells being put together at the Vijeta plant"
-          className="relative aspect-[4/3] sm:aspect-[21/9]"
-        />
-        <div className="container-x section-y">
-          <h2 className={`${h2} max-w-[16ch]`}>Eight steps from lead to battery</h2>
-          <Steps items={plantSteps} columns="lg:grid-cols-4" />
-        </div>
-      </section>
-
-      <section id="government" className="section-y bg-mist">
-        <div className="container-x">
-          <h2 className={`${h2} max-w-[16ch]`}>Who we&rsquo;ve supplied</h2>
-          <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-3 lg:gap-14">
-            {clientGroups.map((group) => (
-              <div key={group.label}>
-                <h3 className={h3}>{group.label}</h3>
-                <p className={`mt-3 ${body}`}>{group.names.map((name) => name.replace(/ Ltd\.$/, "")).join(", ")}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y bg-paper">
-        <div className="container-x">
-          <h2 className={h2}>How a tender works with us</h2>
-          <Steps items={tenderSteps} />
-          <h3 className={`mt-14 ${h3}`}>Papers we can send</h3>
-          <Points items={documentKit.map((item) => item.label)} />
-        </div>
-      </section>
-
-      <Band title="Have a tender or bulk order?" copy="Share the number, the line items and the delivery location. We'll tell you what we can meet." label="Send a tender" href="/contact" />
+      <Band title="Come and meet us" copy="Call first and we'll fix a time to show you around the factory." label={`Call ${site.phonePrimaryLabel}`} href={`tel:${site.phonePrimary}`} />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Technology } from "@/components/site/Technology";
-import { Band, Facts, PageHero, body, gold, h2 } from "@/components/page/kit";
+import { Band, Facts, PageHero, Steps, body, gold, h2 } from "@/components/page/kit";
+import { plantSteps } from "@/lib/heritage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -43,6 +44,12 @@ export default function TechnologyPage() {
               { label: "Warranty", value: "36 months Gold, 24 Silver" },
             ]}
           />
+        </div>
+      </section>
+      <section id="steps" className="section-y bg-paper">
+        <div className="container-x">
+          <h2 className={`${h2} max-w-[16ch]`}>Eight steps from lead to battery</h2>
+          <Steps items={plantSteps} columns="lg:grid-cols-4" />
         </div>
       </section>
       <Band title="Which one suits you?" copy="Tell us what it's for and we'll confirm the fit." label="Find my battery" href="/#finder" />
