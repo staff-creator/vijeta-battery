@@ -24,7 +24,7 @@ export function Contact({ id = "contact", title, intro, defaultType, heading: He
             Call 94250 74551
           </a>
           <a
-            href={defaultType === "Dealership" ? whatsappLink("Hi VIJETA, I'd like to become a dealer. My shop is in ") : site.whatsapp}
+            href={defaultType === "Dealership" ? whatsappLink("Hi Vijeta Batteries, I'd like to become a dealer. My shop is in ") : site.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className={`${button} mt-3 w-full gap-3 bg-fill !text-[1.25rem] text-white sm:w-fit`}

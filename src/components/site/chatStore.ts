@@ -129,7 +129,7 @@ const smallTalk = /^(hi+|hello|hey|namaste|ok(ay)?|thanks?|thank you|yes|no|haan
 export function whatsappHref(messages: ChatMessage[]) {
   const asked = [...new Set(messages.filter((message) => message.role === "user" && !smallTalk.test(message.content.trim())).map((message) => message.content.trim()))].slice(-6);
   if (!asked.length) return site.whatsapp;
-  const text = `Hi VIJETA, I was asking this on your website:\n${asked.map((question) => `- ${question.slice(0, 200)}`).join("\n")}`;
+  const text = `Hi Vijeta Batteries, I was asking this on your website:\n${asked.map((question) => `- ${question.slice(0, 200)}`).join("\n")}`;
   return `${site.whatsapp.split("?")[0]}?text=${encodeURIComponent(text)}`;
 }
 

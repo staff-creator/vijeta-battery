@@ -27,7 +27,7 @@ export function SizeTable({ rows, name }: { rows: readonly (readonly string[])[]
                 </div>
               ))}
             </dl>
-            <a href={whatsappLink(`Hi VIJETA, please send me a price for ${name}, ${size[0]} (${size[1]} Ah). We need `)} target="_blank" rel="noopener noreferrer" className={`${textLink} mx-4 mb-3 text-royal`}>
+            <a href={whatsappLink(`Hi Vijeta Batteries, please send me a price for ${name}, ${size[0]} (${size[1]} Ah). We need `)} target="_blank" rel="noopener noreferrer" className={`${textLink} mx-4 mb-3 text-royal`}>
               Ask for a price
             </a>
           </details>

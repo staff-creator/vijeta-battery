@@ -25,7 +25,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = industrialProducts.find((item) => item.slug === slug);
   if (!product) notFound();
 
-  const ask = whatsappLink(`Hi VIJETA, please send me a price for ${product.name}. We need `);
+  const ask = whatsappLink(`Hi Vijeta Batteries, please send me a price for ${product.name}. We need `);
   const [front, ...closeUps] = product.cutouts ?? [];
 
   return (

@@ -65,7 +65,7 @@ export function BankBuilder({ sizes }: { sizes: CellSize[] }) {
           ))}
         </dl>
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
-          <a href={whatsappLink(`Hi VIJETA, I need a ${volt} V, ${size.ah} Ah battery bank (${cells} cells). What would it cost?`)} target="_blank" rel="noopener noreferrer" className={gold}>
+          <a href={whatsappLink(`Hi Vijeta Batteries, I need a ${volt} V, ${size.ah} Ah battery bank (${cells} cells). What would it cost?`)} target="_blank" rel="noopener noreferrer" className={gold}>
             Ask the price on WhatsApp
           </a>
           <p className={body}>Weights can vary by 5%. We&apos;ll confirm everything before you order.</p>

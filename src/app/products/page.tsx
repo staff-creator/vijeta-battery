@@ -78,7 +78,7 @@ export default function ProductsPage() {
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-4">
             {vehicles.map((item) => (
               <li key={item.name}>
-                <a href={whatsappLink(`Hi VIJETA, I need a battery for: ${item.name}. My vehicle is `)} target="_blank" rel="noopener noreferrer" className={`${card} bg-mist`}>
+                <a href={whatsappLink(`Hi Vijeta Batteries, I need a battery for: ${item.name}. My vehicle is `)} target="_blank" rel="noopener noreferrer" className={`${card} bg-mist`}>
                   <Cutout src={item.src} alt="" sizes="(max-width: 1024px) 45vw, 22vw" className="h-28 sm:h-48" />
                   <span className={`mt-5 block ${h3}`}>{item.name}</span>
                   <span className="mb-3 mt-2 block text-[1rem] leading-snug text-ink/75">{item.copy}</span>
@@ -95,7 +95,7 @@ export default function ProductsPage() {
               </p>
             </div>
             <a
-              href={whatsappLink("Hi VIJETA, I need 12 V 100 Ah e-rickshaw batteries. Which brands do you have, and what is the price for ")}
+              href={whatsappLink("Hi Vijeta Batteries, I need 12 V 100 Ah e-rickshaw batteries. Which brands do you have, and what is the price for ")}
               target="_blank"
               rel="noopener noreferrer"
               className={`${textLink} mt-2 shrink-0 text-royal`}

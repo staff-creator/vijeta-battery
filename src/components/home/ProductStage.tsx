@@ -73,7 +73,7 @@ export function ProductStage() {
               ))}
             </dl>
             <div className="mt-5 grid gap-1 sm:grid-cols-2 sm:gap-3 lg:mt-7">
-              <a href={whatsappLink(`Hi VIJETA, please send me the price of the ${product.full}.`)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-[8px] bg-sun px-5 text-[1.125rem] font-semibold text-night sweep">
+              <a href={whatsappLink(`Hi Vijeta Batteries, please send me the price of the ${product.full}.`)} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-[8px] bg-sun px-5 text-[1.125rem] font-semibold text-night sweep">
                 <WhatsAppIcon className="h-6 w-6" />
                 Ask the price
               </a>

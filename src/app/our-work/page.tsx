@@ -49,7 +49,7 @@ export default function OurWorkPage() {
       <section className="section-y bg-mist">
         <div className="container-x">
           <h2 className={h2}>State boards in six states</h2>
-          <p className={`mt-4 max-w-[36rem] ${body}`}>Made in Indore, running in substations from Gujarat to Bihar. Tap a state to see who buys there.</p>
+          <p className={`mt-4 max-w-[36rem] ${body}`}>Made in Indore, running in substations from Gujarat to Bihar.</p>
         </div>
         <StateMap />
       </section>

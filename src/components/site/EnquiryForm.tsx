@@ -59,7 +59,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
   const whatsappHref = useMemo(() => {
     const lines = [
-      values.type === "Dealership" ? "Hi VIJETA, I'd like to become a dealer." : "Hi VIJETA, I'd like to enquire.",
+      values.type === "Dealership" ? "Hi Vijeta Batteries, I'd like to become a dealer." : "Hi Vijeta Batteries, I'd like to enquire.",
       values.name && `Name: ${values.name}`,
       values.phone && `Phone: ${values.phone}`,
       values.city && `City: ${values.city}`,

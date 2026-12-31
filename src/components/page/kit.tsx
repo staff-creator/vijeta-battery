@@ -134,7 +134,7 @@ export function SeriesPlates({ bare = false }: { bare?: boolean }) {
             <>
               <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-snug text-ink/75 sm:leading-relaxed">{item.copy}</p>
               <a
-                href={whatsappLink(`Hi VIJETA, I'd like to know more about the ${item.name} series.`)}
+                href={whatsappLink(`Hi Vijeta Batteries, I'd like to know more about the ${item.name} series.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${textLink} mt-auto self-start pt-1 text-royal`}

@@ -35,7 +35,7 @@ const howTo = [
 const build = ["Cabinets", "Wiring", "Controls and meters", "Wiring it up"].map((title) => chargerProducts.find((item) => item.title === title)!);
 
 
-const askHref = whatsappLink("Hi VIJETA, I need a battery charger for ");
+const askHref = whatsappLink("Hi Vijeta Batteries, I need a battery charger for ");
 
 export default function ChargersPage() {
   return (

@@ -57,7 +57,7 @@ export function Symptoms() {
             <p>{item.first}</p>
           </div>
           {item.ask ? (
-            <a href={whatsappLink(`Hi VIJETA. ${item.ask}`)} target="_blank" rel="noopener noreferrer" className={`sweep ${styles.action}`}>
+            <a href={whatsappLink(`Hi Vijeta Batteries. ${item.ask}`)} target="_blank" rel="noopener noreferrer" className={`sweep ${styles.action}`}>
               <WhatsAppIcon className="h-7 w-7" />
               Still not right? Ask us
             </a>

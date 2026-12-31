@@ -26,8 +26,8 @@ export function DealerShelf() {
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (name: string) => setPicked((now) => (now.includes(name) ? now.filter((item) => item !== name) : [...now, name]));
   const message = picked.length
-    ? `Hi VIJETA, I'd like to become a dealer and stock: ${picked.join(", ")}. My shop is in `
-    : "Hi VIJETA, I'd like to become a dealer. My shop is in ";
+    ? `Hi Vijeta Batteries, I'd like to become a dealer and stock: ${picked.join(", ")}. My shop is in `
+    : "Hi Vijeta Batteries, I'd like to become a dealer. My shop is in ";
 
   return (
     <div className={styles.shop}>

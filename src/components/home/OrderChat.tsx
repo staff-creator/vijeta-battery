@@ -81,7 +81,7 @@ export function OrderChat() {
 
   const send = (event: FormEvent) => {
     event.preventDefault();
-    window.open(whatsappLink(text.trim() || "Hi VIJETA, I need a battery for: "), "_blank", "noopener");
+    window.open(whatsappLink(text.trim() || "Hi Vijeta Batteries, I need a battery for: "), "_blank", "noopener");
   };
 
   return (

@@ -18,42 +18,60 @@ const [homeX, homeY] = shapes.indore;
 /** A shallow arc from Indore to the middle of a state. */
 const route = ([x, y]: number[]) => `M${homeX} ${homeY}Q${(homeX + x) / 2} ${Math.min(homeY, y) - Math.abs(x - homeX) * 0.22 - 20} ${x} ${y}`;
 
-/** Steps through the states until someone picks one. */
+/** Steps through the states by itself. Hovering or tapping one holds it there, then it carries on. */
 export function StateMap() {
   const box = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [picked, setPicked] = useState(false);
+  const [held, setHeld] = useState(false);
+  const release = useRef(0);
   const state = states[active];
   const shape = shapes.states[state.name];
 
   useEffect(() => {
     const el = box.current;
-    if (!el || picked || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer = 0;
+    const next = () => {
+      setActive((at) => (at + 1) % states.length);
+      timer = window.setTimeout(next, 2400);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
-        window.clearInterval(timer);
-        if (entries[entries.length - 1].isIntersecting) timer = window.setInterval(() => setActive((at) => (at + 1) % states.length), 2800);
+        window.clearTimeout(timer);
+        if (entries[entries.length - 1].isIntersecting) timer = window.setTimeout(next, 1000);
       },
-      { threshold: 0.5 },
+      { threshold: 0.2 },
     );
     observer.observe(el);
     return () => {
       observer.disconnect();
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
     };
-  }, [picked]);
+  }, [held]);
 
-  const pick = (at: number) => {
-    setPicked(true);
+  useEffect(() => () => window.clearTimeout(release.current), []);
+
+  const show = (at: number) => {
+    window.clearTimeout(release.current);
+    setHeld(true);
     setActive(at);
+  };
+  const tap = (at: number) => {
+    show(at);
+    release.current = window.setTimeout(() => setHeld(false), 6000);
+  };
+  const hover = (at: number) => (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse") show(at);
+  };
+  const leave = (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse") setHeld(false);
   };
 
   return (
-    <div ref={box} className={`container-x ${styles.split}`}>
+    <div ref={box} onPointerLeave={leave} className={`container-x ${styles.split}`}>
         <svg viewBox={`-6 -6 ${shapes.width + 12} ${shapes.height + 12}`} aria-hidden="true" className={styles.map}>
           {states.map((item, at) => (
-            <path key={item.name} d={shapes.states[item.name].path} data-on={at === active} onClick={() => pick(at)} className={styles.state} />
+            <path key={item.name} d={shapes.states[item.name].path} data-on={at === active} onPointerEnter={hover(at)} onClick={() => tap(at)} className={styles.state} />
           ))}
           {active > 0 && <path key={state.name} d={route(shape.at)} pathLength={1} className={styles.route} />}
           {active > 0 && <circle key={`${state.name}-end`} cx={shape.at[0]} cy={shape.at[1]} r="7" className={styles.end} />}
@@ -65,13 +83,11 @@ export function StateMap() {
         </svg>
         <ul data-own-motion="" className={styles.names}>
           {states.map((item, at) => (
-            <li key={item.name} data-on={at === active}>
-              <button type="button" aria-expanded={at === active} onClick={() => pick(at)}>
+            <li key={item.name} data-on={at === active} onPointerEnter={hover(at)}>
+              <button type="button" aria-pressed={at === active} onClick={() => tap(at)}>
                 {item.name}
               </button>
-              <div className={styles.more}>
-                <p>{item.buyers}</p>
-              </div>
+              <p className={styles.more}>{item.buyers}</p>
             </li>
           ))}
         </ul>

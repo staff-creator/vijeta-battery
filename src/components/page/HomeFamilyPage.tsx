@@ -18,7 +18,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
         alt={hero.alt}
         aside={<Cutout src={hero.src} alt={hero.alt} priority sizes="(max-width: 1024px) 90vw, 45vw" className={heroShot} />}
       >
-        <a href={whatsappLink(`Hi VIJETA, please send me a price. I'm looking at your ${family.name.toLowerCase()}. I need to run `)} target="_blank" rel="noopener noreferrer" className={gold}>
+        <a href={whatsappLink(`Hi Vijeta Batteries, please send me a price. I'm looking at your ${family.name.toLowerCase()}. I need to run `)} target="_blank" rel="noopener noreferrer" className={gold}>
           Ask for a price
         </a>
       </PageHero>
@@ -35,7 +35,7 @@ export function HomeFamilyPage({ family }: { family: HomeFamily }) {
                 <h3 className={h3}>{model.name}</h3>
                 <p className={`mt-2 max-w-[34rem] ${body}`}>{model.pick}</p>
                 <a
-                  href={whatsappLink(`Hi VIJETA, please send me a price for the ${model.name} (${family.name.toLowerCase()}).`)}
+                  href={whatsappLink(`Hi Vijeta Batteries, please send me a price for the ${model.name} (${family.name.toLowerCase()}).`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${textLink} text-royal`}

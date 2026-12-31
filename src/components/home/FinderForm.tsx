@@ -130,7 +130,7 @@ export function FinderForm({ picks, states }: { picks: HomePick[]; states: strin
       ].filter(Boolean)
     : (need?.groups ?? []).filter((group) => picked[group.line]).map((group) => `${group.line}: ${picked[group.line]}`);
   const message = [
-    `Hi VIJETA, ${need?.ask}`,
+    `Hi Vijeta Batteries, ${need?.ask}`,
     ...(answers.length ? answers : ["I’m not sure of the details, please help."]),
     suggestion?.href && `Your site suggested: ${suggestion.title}`,
     place && `I’m in: ${place}`,
@@ -179,7 +179,7 @@ export function FinderForm({ picks, states }: { picks: HomePick[]; states: strin
                     <button
                       type="submit"
                       name="text"
-                      value={`Hi VIJETA, ${item.ask}`}
+                      value={`Hi Vijeta Batteries, ${item.ask}`}
                       onClick={(event) => {
                         event.preventDefault();
                         if (item.id !== need?.id) setPicked({});

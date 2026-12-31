@@ -110,7 +110,7 @@ export default function Home() {
         </section>
 
         <section className="section-y bg-paper">
-          <SectionHead title="State boards in six states">Made in Indore, running in substations from Gujarat to Bihar. Tap a state.</SectionHead>
+          <SectionHead title="State boards in six states">Made in Indore, running in substations from Gujarat to Bihar.</SectionHead>
           <StateMap />
         </section>
 
