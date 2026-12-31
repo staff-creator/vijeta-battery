@@ -11,7 +11,6 @@ import { Questions } from "@/components/home/Questions";
 import { SectionHead } from "@/components/home/SectionHead";
 import { Symptoms } from "@/components/home/Symptoms";
 import { StateMap } from "@/components/work/StateMap";
-import { Visit } from "@/components/home/Visit";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -113,8 +112,6 @@ export default function Home() {
         <section className="section-y bg-paper">
           <Questions />
         </section>
-
-        <Visit />
       </main>
       <script
         type="application/ld+json"

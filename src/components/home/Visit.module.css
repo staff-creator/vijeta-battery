@@ -1,5 +1,0 @@
-.visit { position: relative; display: grid; min-height: min(80svh, 40rem); place-items: center; overflow: hidden; background: var(--color-foot); }
-.clip { position: absolute; inset: 0; }
-.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.clip::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-band) 68%, transparent); }
-.words { position: relative; padding-block: 4rem; text-align: center; }

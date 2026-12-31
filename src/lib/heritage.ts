@@ -797,5 +797,4 @@ export const faqItems: FaqItem[] = [
   { id: "factory-address", category: "about", q: "Where is the factory?", a: "Plot No. 7-A, Industrial Estate, Near Chandan Nagar Police Station, Scheme Number 71, Indore, Madhya Pradesh 452002." },
   { id: "manufacture", category: "about", q: "Do you make the batteries yourselves?", a: "Yes. We cast the grids, mix the paste, put the cells together, charge them and test them in our own factory." },
   { id: "customers", category: "about", q: "Who buys from you?", a: "Drivers, farmers, transporters and homes buy through our dealers. We also supply electricity boards, power companies, telecom companies and factories directly." },
-  { id: "plant-visit", category: "about", q: "Can I visit the factory before ordering?", a: "Yes. Call 94250 74551 first and we'll fix a time. Bulk buyers can also check their order before it leaves." },
 ];

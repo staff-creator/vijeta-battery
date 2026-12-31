@@ -2,9 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Journey, type Chapter } from "@/components/about/Journey";
 import styles from "@/components/about/Journey.module.css";
-import { Band, PageHero, gold, h2, textLink } from "@/components/page/kit";
+import { PageHero, gold, h2, textLink } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Our story",
@@ -107,8 +106,6 @@ export default function AboutPage() {
       <section id="story" className="scroll-mt-[var(--nav-h)] bg-paper">
         <Journey chapters={chapters} />
       </section>
-
-      <Band image="/home/factory.jpg" title="Come and meet us" copy="Call first and we'll fix a time to show you around the factory." label={`Call ${site.phonePrimaryLabel}`} href={`tel:${site.phonePrimary}`} />
     </main>
   );
 }
