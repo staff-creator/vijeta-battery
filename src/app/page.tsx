@@ -105,8 +105,9 @@ export default function Home() {
           <PowerBuyers />
         </section>
 
-        <section className="bg-paper">
-          <StateMap centred />
+        <section className="section-y bg-paper">
+          <SectionHead title="State boards in six states">Made in Indore, running in substations from Gujarat to Bihar. Tap a state.</SectionHead>
+          <StateMap />
         </section>
 
         <DealerStrip />

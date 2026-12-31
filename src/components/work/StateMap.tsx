@@ -18,8 +18,8 @@ const [homeX, homeY] = shapes.indore;
 /** A shallow arc from Indore to the middle of a state. */
 const route = ([x, y]: number[]) => `M${homeX} ${homeY}Q${(homeX + x) / 2} ${Math.min(homeY, y) - Math.abs(x - homeX) * 0.22 - 20} ${x} ${y}`;
 
-/** Heading, map and names always fit one screen. It steps through the states until someone picks one. */
-export function StateMap({ centred = false }: { centred?: boolean }) {
+/** Steps through the states until someone picks one. */
+export function StateMap() {
   const box = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [picked, setPicked] = useState(false);
@@ -50,9 +50,7 @@ export function StateMap({ centred = false }: { centred?: boolean }) {
   };
 
   return (
-    <div ref={box} className={`container-x ${styles.stage}`}>
-      <h2 className={centred ? "text-center" : ""}>State boards in six states</h2>
-      <div className={styles.split}>
+    <div ref={box} className={`container-x ${styles.split}`}>
         <svg viewBox={`-6 -6 ${shapes.width + 12} ${shapes.height + 12}`} aria-hidden="true" className={styles.map}>
           {states.map((item, at) => (
             <path key={item.name} d={shapes.states[item.name].path} data-on={at === active} onClick={() => pick(at)} className={styles.state} />
@@ -81,7 +79,6 @@ export function StateMap({ centred = false }: { centred?: boolean }) {
           <b>{state.name}</b>
           {state.buyers}
         </p>
-      </div>
     </div>
   );
 }

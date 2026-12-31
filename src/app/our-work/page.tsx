@@ -1,15 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Band, PageHero, Points, Steps, gold, h2, h3 } from "@/components/page/kit";
+import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
 import { LogoWall } from "@/components/work/LogoWall";
+import { OrderSteps } from "@/components/work/OrderSteps";
+import styles from "@/components/work/OrderSteps.module.css";
 import { StateMap } from "@/components/work/StateMap";
-import { documentKit, tenderSteps } from "@/lib/heritage";
+import { documentKit } from "@/lib/heritage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Who we supply",
   description:
-    "NTPC, POWERGRID, Tata Power, Airtel and state electricity boards in six states buy batteries from Vijeta in Indore. See who we supply, what we make and how a big order works.",
+    "NTPC, POWERGRID, Tata Power, Airtel and state electricity boards in six states buy batteries from Vijeta in Indore. See who we supply, what we make and how an order works.",
   path: "/our-work",
 });
 
@@ -33,7 +35,7 @@ export default function OurWorkPage() {
         alt="Finished Vijeta cells stacked on the factory floor"
       >
         <Link href="#tenders" className={gold}>
-          How big orders work
+          How an order works
         </Link>
       </PageHero>
 
@@ -44,7 +46,11 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section className="bg-mist">
+      <section className="section-y bg-mist">
+        <div className="container-x">
+          <h2 className={h2}>State boards in six states</h2>
+          <p className={`mt-4 max-w-[36rem] ${body}`}>Made in Indore, running in substations from Gujarat to Bihar. Tap a state to see who buys there.</p>
+        </div>
         <StateMap />
       </section>
 
@@ -67,12 +73,16 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section id="tenders" className="section-y scroll-mt-[var(--nav-h)] bg-band">
+      <section id="tenders" className="section-y scroll-mt-[var(--nav-h)] bg-mist">
         <div className="container-x">
-          <h2 className={h2}>How a big order works</h2>
-          <Steps items={tenderSteps} />
+          <h2 className={h2}>How an order works</h2>
+          <OrderSteps />
           <h3 className={`mt-14 ${h3}`}>Papers we can send</h3>
-          <Points items={documentKit.map((item) => item.label)} />
+          <ul className={styles.papers}>
+            {documentKit.map((item) => (
+              <li key={item.label}>{item.label}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
