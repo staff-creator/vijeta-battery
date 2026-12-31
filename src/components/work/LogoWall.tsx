@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { h3 } from "@/components/page/kit";
-import adani from "../../../public/clients/adani.png";
 import airtel from "../../../public/clients/airtel.png";
 import bsnl from "../../../public/clients/bsnl.png";
 import crompton from "../../../public/clients/crompton-greaves.png";
@@ -8,12 +7,9 @@ import idea from "../../../public/clients/idea.png";
 import larsen from "../../../public/clients/larsen-toubro.png";
 import mpez from "../../../public/clients/mpez.png";
 import ntpc from "../../../public/clients/ntpc.png";
-import powergrid from "../../../public/clients/powergrid.png";
 import punj from "../../../public/clients/punj-lloyd.png";
 import reliance from "../../../public/clients/reliance-industries.png";
 import reliancePower from "../../../public/clients/reliance-power.png";
-import tata from "../../../public/clients/tata-power.png";
-import torrent from "../../../public/clients/torrent-power.png";
 import vodafone from "../../../public/clients/vodafone.png";
 
 /** Buyer names come from clientGroups in heritage.ts. `also` holds the ones we have no logo for. */
@@ -23,10 +19,6 @@ const groups = [
     use: "Plants and substations",
     logos: [
       { name: "NTPC", src: ntpc },
-      { name: "POWERGRID", src: powergrid },
-      { name: "Tata Power", src: tata },
-      { name: "Adani Power", src: adani },
-      { name: "Torrent Power", src: torrent },
       { name: "Reliance Power", src: reliancePower },
       { name: "L&T Power", src: larsen },
       { name: "MP Poorv Kshetra Vidyut", src: mpez },

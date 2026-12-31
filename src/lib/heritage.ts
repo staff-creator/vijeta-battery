@@ -9,7 +9,7 @@
  */
 
 export const narrative =
-  "In 1988 a family workshop in Madhya Pradesh began making accumulators and torches. In 2000 it moved into lead-acid batteries and chargers, and brought casting, pasting, assembly and testing under one roof at Vijeta Accumulators and New Technologies. Nearly four decades later the same family runs the plant, the same rule still applies, and the floor supplies power utilities, PSUs and departments across six states through open tenders.";
+  "In 1988 a family workshop in Madhya Pradesh began making accumulators and torches. In 2000 it moved into lead-acid batteries and chargers, and brought casting, pasting, assembly and testing under one roof at Vijeta Accumulators and New Technologies. Nearly four decades later the same family runs the plant, the same rule still applies, and the floor supplies power utilities, PSUs and departments across five states through open tenders.";
 
 export const homeHero = {
   eyebrow: "Lead-acid battery manufacturers · Since 1988",
@@ -74,7 +74,7 @@ export const legacyTeaser = {
     { year: "1988", label: "The workshop opens" },
     { year: "2000", label: "Lead-acid and chargers" },
     { year: "2010s", label: "Testing becomes the standard" },
-    { year: "Today", label: "Six states, one rule" },
+    { year: "Today", label: "Five states, one rule" },
   ],
   link: { label: "Read the full story", href: "/about" },
 };
@@ -137,7 +137,7 @@ export const governmentTeaser = {
   title: "Built for tenders. Proven in the field.",
   body: "We supply through open tenders to state electricity boards, power utilities, PSUs, telecom operators and industrial plants. Batteries ship with test reports, warranty cards and the compliance documents your evaluation asks for.",
   points: [
-    "Departments in six states supplied",
+    "Departments in five states supplied",
     "Central PSUs and state power utilities",
     "Test reports with every dispatched lot",
     "Buyback of old batteries where the tender allows",
@@ -268,7 +268,7 @@ export const chapters: Chapter[] = [
     kicker: "Chapter six",
     title: "The next generation, same rule",
     body: "The second generation runs the plant. The tenders are online, the lab is bigger and the range covers cars, tractors, fleets and substations. The founder's rule has not moved.",
-    proof: "Departments in six states supplied through open tenders.",
+    proof: "Departments in five states supplied through open tenders.",
     image: "/applications/commercial.jpeg",
     alt: "VIJETA batteries ready for dispatch",
   },
@@ -656,9 +656,7 @@ export const clientGroups = [
       "NTPC Ltd.",
       "Chhattisgarh State Power Distribution Co. Ltd.",
       "Chhattisgarh State Power Transmission Co. Ltd.",
-      "POWERGRID Corporation Ltd.",
       "Bihar State Electricity Board",
-      "Rajasthan State Electricity Board",
       "Gujarat Energy Transmission Corporation Ltd.",
       "Maharashtra State Electricity Board",
     ],
@@ -668,9 +666,6 @@ export const clientGroups = [
     note: "Private power, EPC and process plants that run continuous operations.",
     names: [
       "Reliance Industries",
-      "Tata Power",
-      "Torrent Power",
-      "Adani Power",
       "Reliance Power",
       "L&T Power",
       "Crompton Greaves",

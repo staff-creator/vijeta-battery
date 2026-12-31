@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Our story",
   description:
-    "How a small workshop making torches in 1988 became Vijeta, a battery factory in Indore that supplies NTPC, POWERGRID and state electricity boards.",
+    "How a small workshop making torches in 1988 became Vijeta, a battery factory in Indore that supplies NTPC and state electricity boards.",
   path: "/about",
 });
 
@@ -73,7 +73,7 @@ const chapters: Chapter[] = [
       <>
         <h2 className={h2}>From torches to substations</h2>
         <p className={copy}>
-          NTPC, POWERGRID and electricity boards in six states now buy from the same family. So does the person down the road whose car won&rsquo;t start.
+          NTPC and electricity boards in five states now buy from the same family. So does the person down the road whose car won&rsquo;t start.
         </p>
         <div className={frame}>
           <Image src="/owner-ajay-kumar-jain-office.jpg" alt="Ajay Kumar Jain at the desk in the Vijeta office" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_78%]" />

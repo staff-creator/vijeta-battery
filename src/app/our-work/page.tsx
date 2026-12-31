@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Companies we've supplied",
   description:
-    "NTPC, POWERGRID, Tata Power, Airtel and state electricity boards in six states buy batteries from Vijeta in Indore. See who buys from us, what we make and how an order works.",
+    "NTPC, Reliance Power, Airtel and state electricity boards in five states buy batteries from Vijeta in Indore. See who buys from us, what we make and how an order works.",
   path: "/our-work",
 });
 
@@ -48,7 +48,7 @@ export default function OurWorkPage() {
 
       <section className="section-y bg-mist">
         <div className="container-x">
-          <h2 className={h2}>State boards in six states</h2>
+          <h2 className={h2}>State boards in five states</h2>
           <p className={`mt-4 max-w-[36rem] ${body}`}>Made in Indore, running in substations from Gujarat to Bihar.</p>
         </div>
         <StateMap />

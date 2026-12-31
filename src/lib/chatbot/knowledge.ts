@@ -59,7 +59,7 @@ export const facts = {
   making: "Yes. We cast the grids, mix the paste, assemble, charge and test in our own factory in Indore. Every battery is load-tested before it leaves.",
   history: "We started in 1988 with accumulators and torches, and moved into lead-acid batteries and chargers in 2000.",
   owner: "Ajay Kumar Jain. You can read more on our About page.",
-  clients: "State electricity boards and power companies such as NTPC and POWERGRID, plus industry and telecom names such as Tata Power, Airtel and BSNL.",
+  clients: "State electricity boards and power companies such as NTPC and Reliance Power, plus telecom names such as Airtel and BSNL.",
   versus: "You'd expect us to say Vijeta. Compare the warranty in months, and the Ah at the same rate, C10 or C20. Every battery we make is load-tested before it leaves, and Gold has 36 months of cover.",
   rate: "It's the capacity measured over a 10-hour (C10) or 20-hour (C20) discharge. The same battery shows a higher Ah at C20, so compare two batteries at the same rate.",
   tubular: "Tubular handles deep discharge and lasts longest, but needs water top-ups. Flat plate costs less and has a shorter life. Sealed (VRLA) needs no water but is more sensitive to heat.",
