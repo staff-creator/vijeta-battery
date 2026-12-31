@@ -43,7 +43,7 @@ export default function ChargersPage() {
         path="/chargers"
         parent={{ label: "All products", href: "/products" }}
         title="Chargers, wired by hand"
-        intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built on the same floor as our batteries."
+        intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built in the same factory as our batteries."
         aside={
           <Cutout
             src="/home/range/charger.webp"

@@ -93,7 +93,7 @@ export default function Home() {
         </section>
 
         <section className="section-y overflow-hidden bg-mist">
-          <SectionHead title="See it being made">A look around our floor in Indore.</SectionHead>
+          <SectionHead title="See it being made">A look around our factory in Indore.</SectionHead>
           <FactoryReel />
         </section>
 

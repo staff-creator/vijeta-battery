@@ -8,13 +8,13 @@ type Item = { src?: string; poster: string; caption: string; focus: string; alt?
 
 /** Nothing here appears elsewhere on the home page. */
 const items: Item[] = [
-  { src: "/home/factory.mp4", poster: "/home/factory.jpg", caption: "Every cell gets built on this floor", focus: "68% 50%" },
+  { src: "/home/factory.mp4", poster: "/home/factory.jpg", caption: "Every cell gets built in this factory", focus: "68% 50%" },
   { src: "/home/checking.mp4", poster: "/home/checking.jpg", caption: "The plates go in", focus: "50% 50%" },
   {
     poster: "/our-work/machinery-sealmach.jpg",
     caption: "Our sealing press",
     focus: "50% 45%",
-    alt: "Battery sealing press on the Vijeta factory floor",
+    alt: "Battery sealing press in the Vijeta factory",
   },
   {
     poster: "/our-work/charger-bench.jpg",
@@ -159,7 +159,7 @@ export function FactoryReel() {
       ref={reel}
       data-own-motion=""
       data-lenis-prevent-touch
-      aria-label="Clips and photos from the factory floor"
+      aria-label="Clips and photos from the factory"
       tabIndex={0}
       className="factory-reel no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 sm:gap-5"
     >

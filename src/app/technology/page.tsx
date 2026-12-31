@@ -2,20 +2,19 @@ import { Clip } from "@/components/page/Clip";
 import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
 import { BankBuilder } from "@/components/technology/BankBuilder";
 import { BatterySteps } from "@/components/technology/BatterySteps";
-import { CellTour } from "@/components/technology/CellTour";
 import { qualityChecks } from "@/lib/heritage";
 import { industrialProducts } from "@/lib/industrialProducts";
 import { pageMetadata } from "@/lib/seo";
 import { technology } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Inside a lead-acid battery",
+  title: "How we make a battery",
   description:
-    "Look inside a Vijeta cell, follow the eight steps from lead to battery, work out a battery bank and see what we check before it leaves our Indore plant.",
+    "Follow the eight steps from lead to battery, work out a battery bank and see what we check before a Vijeta battery leaves our Indore plant.",
   path: "/technology",
 });
 
-const floor = [
+const factory = [
   { src: "/our-work/assembly-v2.mp4", poster: "/our-work/assembly-poster-v2.jpg", title: "Cells put together by hand" },
   { src: "/our-work/machinery-v2.mp4", poster: "/our-work/machinery-video-poster-v2.jpg", title: "One of our production machines" },
   { src: "/our-work/production-v2.mp4", poster: "/our-work/production-poster-v2.jpg", title: "A long row nearly done" },
@@ -44,26 +43,25 @@ export default function TechnologyPage() {
       <PageHero
         crumb="Technology"
         path="/technology"
-        title="What's inside the case"
-        intro="See the parts, how we put them together and what we check before a battery leaves Indore."
+        title="How we make a battery"
+        intro="Eight steps in our own factory in Indore, and what we check before a battery leaves."
         clip="/home/plates.mp4"
         image="/home/plates.jpg"
         alt="A worker joining battery plates by hand beside finished stacks"
         focus="60% 40%"
       >
-        <a href="#technology" className={gold}>
-          Look inside
+        <a href="#steps" className={gold}>
+          See the steps
         </a>
       </PageHero>
 
-      <CellTour />
       <BatterySteps />
 
       <section className="section-y bg-paper">
         <div className="container-x">
-          <h2 className={h2}>On our floor</h2>
+          <h2 className={h2}>Inside our factory</h2>
           <div className="mt-7 grid gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-5">
-            {floor.map((item) => (
+            {factory.map((item) => (
               <figure key={item.src}>
                 <div className="relative overflow-hidden rounded-[16px]">
                   <Clip src={item.src} poster={item.poster} label={item.title} sizes="(max-width: 1023px) 100vw, 34vw" className="relative aspect-[4/3] lg:aspect-[4/5]" />
@@ -78,7 +76,7 @@ export default function TechnologyPage() {
       <BankBuilder sizes={sizes} />
 
       <section className="bg-paper lg:grid lg:grid-cols-2">
-        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Checking plates on the Vijeta floor" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
+        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Checking plates at the Vijeta factory" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
           <h2 className={h2}>Checked four times</h2>
           <ol className="mt-6 lg:mt-8">

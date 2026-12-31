@@ -29,10 +29,10 @@ export default function OurWorkPage() {
         crumb="Our work"
         path="/our-work"
         title="We back up the power companies"
-        intro="When the grid trips, substations and phone towers run on batteries. We build those batteries on our own floor in Indore."
+        intro="When the grid trips, substations and phone towers run on batteries. We build those batteries in our own factory in Indore."
         clip="/our-work/process-v2.mp4"
         image="/our-work/process-poster-v2.jpg"
-        alt="Finished Vijeta cells stacked on the factory floor"
+        alt="Finished Vijeta cells stacked in the factory"
       >
         <Link href="#tenders" className={gold}>
           How an order works
