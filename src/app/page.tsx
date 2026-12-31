@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
 import { FactoryReel } from "@/components/home/FactoryReel";
 import { HeroSlider } from "@/components/home/HeroSlider";
-import { InsideCell } from "@/components/home/InsideCell";
 import { OrderChat } from "@/components/home/OrderChat";
 import { Papers } from "@/components/home/Papers";
 import { PowerBuyers } from "@/components/home/PowerBuyers";
@@ -90,8 +89,6 @@ export default function Home() {
           <SectionHead title="See it being made">A look around our floor in Indore.</SectionHead>
           <FactoryReel />
         </section>
-
-        <InsideCell />
 
         <section className="section-y bg-paper">
           <Papers />
