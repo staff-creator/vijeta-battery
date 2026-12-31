@@ -15,7 +15,7 @@ const questions = [
 export function Questions() {
   return (
     <>
-      <SectionHead title="Good questions" />
+      <SectionHead title="Frequently asked questions" />
       <div className={`container-x ${styles.list}`}>
         {questions.map((item, at) => (
           <details key={item.q} name="home-questions" open={at === 0} className={styles.item}>
