@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Band, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
 import { LogoWall } from "@/components/work/LogoWall";
+import { OrderFilm } from "@/components/work/OrderFilm";
 import { OrderSteps } from "@/components/work/OrderSteps";
 import styles from "@/components/work/OrderSteps.module.css";
 import { StateMap } from "@/components/work/StateMap";
@@ -76,6 +77,7 @@ export default function OurWorkPage() {
       <section id="tenders" className="section-y scroll-mt-[var(--nav-h)] bg-mist">
         <div className="container-x">
           <h2 className={h2}>How an order works</h2>
+          <OrderFilm />
           <OrderSteps />
           <h3 className={`mt-14 ${h3}`}>Papers we can send</h3>
           <ul className={styles.papers}>
