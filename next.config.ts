@@ -1,13 +1,7 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 
-// The dev-light branch builds the light version of the same site; every other branch is dark.
-const theme = process.env.NEXT_PUBLIC_THEME ?? (process.env.VERCEL_GIT_COMMIT_REF === "dev-light" ? "light" : "dark");
-
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_THEME: theme },
-  // Lets both versions run side by side on one computer.
-  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   cacheComponents: true,
   partialPrefetching: true,
   // Next 16 blocks dev resources (including the HMR websocket) when the site
@@ -29,6 +23,8 @@ const nextConfig: NextConfig = {
     const to = (slugs: string[], destination: string) =>
       slugs.map((slug) => ({ source: `/products/${slug}`, destination, permanent: false }));
     return [
+      // Typed as /colour=light instead of ?colour=light.
+      { source: "/:word(colour|color)=:pick(light|dark)", destination: "/?colour=:pick", permanent: false },
       ...to(["sino", "electro", "omega", "sigma", "sinospark", "wattrix", "sine-wave-home-ups", "square-wave-home-ups"], "/products/home-inverters"),
       ...to(["regular", "smart", "citimax"], "/products/inverter-batteries"),
       ...to(["lithtec-combo", "lithtec-combo-series", "lithium-battery"], "/products"),

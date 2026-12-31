@@ -92,7 +92,7 @@
     scroll-behavior: smooth;
   }
 
-  /* Two sets of colours. The whole site wears one (see lib/theme.ts), and any
+  /* Two sets of colours. The whole site wears one (dark, or light with ?colour=light), and any
      part can wear the other: the header is always light so the black logo shows,
      photo strips are always dark so white type reads. */
   [data-theme="dark"] {
