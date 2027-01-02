@@ -8,8 +8,10 @@
  * papers that have since expired, and its client list.
  */
 
+import type { ChatProduct } from "@/lib/chatbot/shared";
+
 /** Ah is the 20-hour rate. Sizes are length x width x height in mm, give or take 2.5%. */
-const vehicles = [
+const vehicles: [model: string, size: string, fits: string][] = [
   ["VB-35", "35 Ah, 197 x 129 x 227", "Maruti 800, Alto, Omni, Gypsy, Wagon R, Baleno, Altura, Zen Estilo, Esteem petrol, Swift petrol, Hyundai Santro, Honda City, Toyota Corolla, Innova petrol, Tata Indica petrol, Indigo petrol, Marina, Matiz, Spark petrol, Mitsubishi Lancer petrol, Cedia petrol, Honda gensets"],
   ["VB-60", "60 Ah, 260 x 173 x 225", "Tata Indica diesel, Indigo diesel, Marina, Mitsubishi Pajero, Ambassador petrol, Contessa petrol, Premier Padmini diesel, Peugeot 309 diesel, Mahindra Champion"],
   ["VB-65", "65 Ah, 260 x 173 x 225", "Mahindra Scorpio, Bolero, Voyager, Pickup, Toyota Qualis, Innova"],
@@ -28,7 +30,7 @@ const vehicles = [
 ];
 
 /** Model, Ah at C20, Ah at C10, size. */
-const tubular = [
+const tubular: [model: string, c20: number, c10: number, size: string][] = [
   ["VJT-2000", 20, 16, "260 x 175 x 255"],
   ["VJT-4000", 40, 32, "305 x 175 x 258"],
   ["VJT-6000", 60, 48, "410 x 176 x 265"],
@@ -40,6 +42,37 @@ const tubular = [
   ["VJT-17000 tall", 180, 144, "505 x 190 x 455"],
   ["VJT-21000 tall", 210, 168, "505 x 190 x 455"],
 ];
+
+const guide = "Guide size from our printed range list. Our team confirms it before you buy.";
+
+/** Cards the chat can show for these, by model code. */
+export const rangeCards: Record<string, ChatProduct> = Object.fromEntries([
+  ...vehicles.flatMap(([models, text]) => {
+    const [capacity, size] = text.split(" Ah, ");
+    const names = models.split(" and ");
+    return names.map((name, index): [string, ChatProduct] => {
+      const ah = capacity.split(" and ")[index] ?? capacity;
+      return [
+        name,
+        {
+          name,
+          line: `12 V, ${ah} Ah vehicle battery`,
+          specs: [
+            ["Capacity", `${ah} Ah`],
+            ["Size (L x W x H)", `${size} mm`],
+            ...(/DIN/.test(name) || Number(ah) > 88 ? [] : [["Terminals", "Either side, match your old one"]]),
+            ["Warranty", "Gold 36 months, Silver 24"],
+          ],
+          note: guide,
+        },
+      ];
+    });
+  }),
+  ...tubular.map(([name, c20, c10, size]): [string, ChatProduct] => [
+    name,
+    { name, line: `12 V, ${c20} Ah tubular battery`, specs: [["Capacity", `${c20} Ah at C20, ${c10} Ah at C10`], ["Size (L x W x H)", `${size} mm`]], note: guide },
+  ]),
+]);
 
 /** Lines for Claude. Current products in ./knowledge win wherever the two differ. */
 export const brochureFacts = [

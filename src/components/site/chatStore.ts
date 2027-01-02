@@ -27,7 +27,7 @@ type State = {
   messages: ChatMessage[];
 };
 
-const KEY = "vj-chat-2";
+const KEY = "vj-chat-3";
 const empty: State = { open: false, quiet: false, waiting: false, messages: [] };
 let state = empty;
 let loaded = false;
@@ -85,7 +85,9 @@ export function restartChat() {
   set({ messages: [], waiting: false });
 }
 
-const nextId = () => (state.messages.at(-1)?.id ?? 0) + 1;
+/** Keeps counting after "Start again", so new answers are always newer than what was there before. */
+let lastId = 0;
+const nextId = () => (lastId = Math.max(lastId, state.messages.at(-1)?.id ?? 0) + 1);
 
 export async function askChat(text: string) {
   const content = text.trim().slice(0, 600);

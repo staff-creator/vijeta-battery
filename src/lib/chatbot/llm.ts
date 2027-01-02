@@ -10,9 +10,10 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { extraFacts, goals, limits, voice } from "@/lib/chatbot/brief";
+import { rangeCards } from "@/lib/chatbot/brochure";
 import type { ChatTurn } from "@/lib/chatbot/engine";
-import { knowledgeText, products, type ProductId } from "@/lib/chatbot/knowledge";
-import { uses, type ChatLink, type ChatResult } from "@/lib/chatbot/shared";
+import { cellCards, knowledgeText, products } from "@/lib/chatbot/knowledge";
+import { uses, type ChatLink, type ChatProduct, type ChatResult } from "@/lib/chatbot/shared";
 import { site } from "@/lib/site";
 
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
@@ -31,7 +32,9 @@ const buttons = {
 
 type ButtonId = keyof typeof buttons;
 const buttonIds = Object.keys(buttons) as ButtonId[];
-const productIds = Object.keys(products) as ProductId[];
+const cards: Record<string, ChatProduct> = { ...products, ...cellCards, ...rangeCards };
+const cardIds = Object.keys(cards);
+const named = (id: string, reply: string) => (id === "charger" ? /30 V, 10 A/.test(reply) : new RegExp(`\\b${cards[id].name}\\b(?!-)`, "i").test(reply));
 
 const list = (title: string, lines: string[]) => [title, ...lines.map((line) => `- ${line}`), ""];
 
@@ -43,7 +46,8 @@ const SYSTEM = [
   ...list("RULES", limits),
   ...list("WHAT TO FILL IN", [
     "reply: the message the visitor reads. Don't write links in it, the buttons do that.",
-    `products: cards to show, only when your reply is about exactly that product, at most 2. Batteries from the printed range list have no card, so leave it empty for those. ${productIds.map((id) => `${id} = ${products[id].name}, ${products[id].line}`).join("; ")}.`,
+    "products: detail cards shown under your reply, at most 2. Each lists the capacity, size, backup, weight or warranty by itself. Bring one up on your own, without being asked, every time you name or recommend a product or a printed range model, and bring up both when comparing two or when two could suit. For home backup (a battery for home or an inverter, or a load in watts), answer first: bring up 150ah and 225ah together, say which suits and why, and only then ask one question. At about 300 W the backup is about 3 and 5 hours; for any other load give no hours, and above 600 W say the team should match the battery and inverter. Never say one home battery is cheaper or costs less. Never for a product you are not talking about. Because the card carries the numbers, use the reply to say why it suits them, not to repeat the card.",
+    `Card ids: ${Object.entries({ ...products, ...cellCards }).map(([id, card]) => `${id} = ${card.name}, ${card.line}`).join("; ")}. Printed range models use their own code: ${Object.keys(rangeCards).join(", ")}.`,
     "buttons: at most 2. Use whatsapp whenever your reply sends them to our team. Leave it empty while you are still asking a question.",
     "quick_replies: up to 4 short answers the visitor could tap next, written as the visitor would say them. Each is either an answer to the question you just asked or a question you can answer. Never about WhatsApp, calling, sending a photo or talking to the team, which the buttons do. Leave it empty if there is no obvious set.",
     "ask_use: true only when you don't yet know what the battery is for and your reply asks that. It shows picture choices: car, tractor, auto rickshaw, truck, home backup, industry.",
@@ -57,7 +61,7 @@ const SCHEMA = {
   type: "object",
   properties: {
     reply: { type: "string" },
-    products: { type: "array", items: { type: "string", enum: productIds } },
+    products: { type: "array", items: { type: "string", enum: cardIds } },
     buttons: { type: "array", items: { type: "string", enum: buttonIds } },
     quick_replies: { type: "array", items: { type: "string" } },
     ask_use: { type: "boolean" },
@@ -85,14 +89,16 @@ function toResult(text: string): ChatResult | null {
   const reply = typeof data.reply === "string" ? data.reply.replace(/\*\*/g, "").replace(/\s*—\s*/g, ", ").trim() : "";
   if (!reply || reply.length > 900 || PRICE.test(reply)) return null;
 
-  const cards = [...new Set(strings(data.products))].filter((id): id is ProductId => id in products).slice(0, 2);
+  const picked = [...new Set(strings(data.products))].filter((id) => Object.hasOwn(cards, id));
+  // A model named in the reply always brings its card, even if Claude forgot to ask for it.
+  const shown = (picked.length ? picked : cardIds.filter((id) => named(id, reply))).slice(0, 2);
   const links = [...new Set(strings(data.buttons))].filter((id): id is ButtonId => id in buttons).slice(0, 2);
   const chips = data.ask_use === true ? uses.map((use) => use.label) : strings(data.quick_replies).map((chip) => chip.trim()).filter((chip) => chip && chip.length <= 40).slice(0, 4);
 
   return {
     reply,
     ...(links.length && { links: links.map((id) => buttons[id]) }),
-    ...(cards.length && { products: cards.map((id) => products[id]) }),
+    ...(shown.length && { products: shown.map((id) => cards[id]) }),
     ...(chips.length && { chips }),
   };
 }

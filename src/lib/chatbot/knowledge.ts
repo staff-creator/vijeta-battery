@@ -83,23 +83,15 @@ const home = Object.fromEntries(homeFamilies.flatMap((family) => family.models.m
 /** Transparent cut-outs, so they sit cleanly on the tile. */
 const range = (name: string) => `/home/range/${name}.webp`;
 
+/** The rows worth showing in a chat; the product page has the rest. */
+const cardRows = ["Backup at 300 W", "Inverter size", "Size (L x W x H)", "Weight, filled", "Power", "Charges from", "Battery", "Switches to battery in", "Size"];
+
 function homeCard(id: string, photo: string): ChatProduct {
   const { family, model } = home[id];
-  return { name: model.name, line: model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true };
+  const column = family.models.indexOf(model) + 1;
+  const specs = family.specs.filter((row) => cardRows.includes(row[0]) && row[column] !== "Ask us").map((row) => [row[0], row[column]]);
+  return { name: model.name, line: model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true, specs };
 }
-
-export const products = {
-  "150ah": homeCard("150ah", "tall-150"),
-  "150ah-short": homeCard("150ah-short", "short-150"),
-  "225ah": homeCard("225ah", "tall-225"),
-  "880va": homeCard("880va", "inverter-880"),
-  "950q": homeCard("950q", "inverter-950q"),
-  san100: { name: "SAN 100", line: "2 V, 100 Ah, clear case", href: "/products/tbs-san-cell", photo: range("san-100"), cutout: true },
-  san200: { name: "SAN 200", line: "2 V, 200 Ah, clear case", href: "/products/san-200", photo: range("san-200"), cutout: true },
-  charger: { name: "Battery charger", line: "30 V, 10 A, manual", href: "/chargers", photo: range("charger-full"), cutout: true },
-} satisfies Record<string, ChatProduct>;
-
-export type ProductId = keyof typeof products;
 
 /** The full SAN size chart: type, Ah, ... filled weight, ... length, width, height. */
 export const sanSizes = (industrialProducts.find((product) => product.slug === "tbs-san-cell")?.table?.rows ?? []).map((row) => ({
@@ -108,6 +100,32 @@ export const sanSizes = (industrialProducts.find((product) => product.slug === "
   weight: row[6],
   size: `${row[8]} x ${row[9]} x ${row[10].split("/")[1]} mm`,
 }));
+
+/** A cell's rows, read from the size chart. */
+function sanSpecs(ah: string, warranty?: string) {
+  const cell = sanSizes.find((item) => item.ah === Number(ah));
+  return [["Voltage", "2 V per cell"], ["Capacity", `${ah} Ah`], ...(cell ? [["Size (L x W x H)", cell.size], ["Weight, filled", `${cell.weight} kg`]] : []), ["Case", "Clear, so you can see the acid level"], ...(warranty ? [["Warranty", warranty]] : [])];
+}
+
+export const products = {
+  "150ah": homeCard("150ah", "tall-150"),
+  "150ah-short": homeCard("150ah-short", "short-150"),
+  "225ah": homeCard("225ah", "tall-225"),
+  "880va": homeCard("880va", "inverter-880"),
+  "950q": homeCard("950q", "inverter-950q"),
+  san100: { name: "SAN 100", line: "2 V, 100 Ah, clear case", href: "/products/tbs-san-cell", photo: range("san-100"), cutout: true, specs: sanSpecs("100", "24 months") },
+  san200: { name: "SAN 200", line: "2 V, 200 Ah, clear case", href: "/products/san-200", photo: range("san-200"), cutout: true, specs: sanSpecs("200") },
+  charger: { name: "Battery charger", line: "30 V, 10 A, manual", href: "/chargers", photo: range("charger-full"), cutout: true, specs: [["Output", "18 to 42 V DC, 10 A"], ["For", "15-cell lead acid banks, about 30 V"], ["Mains", "230 V AC, 50 Hz"], ["Switch-off", "By hand, it does not stop by itself"], ["Warranty", "24 months"]] },
+} satisfies Record<string, ChatProduct>;
+
+/** The other sizes in the chart. They share a page and have no photo of their own. */
+export const cellCards: Record<string, ChatProduct> = Object.fromEntries(
+  sanSizes
+    .filter((cell) => cell.ah !== 100 && cell.ah !== 200)
+    .map((cell) => [`san${cell.ah}`, { name: `SAN ${cell.ah}`, line: `2 V, ${cell.ah} Ah, clear case`, href: "/products/tbs-san-cell", specs: sanSpecs(String(cell.ah)) }]),
+);
+
+export type ProductId = keyof typeof products;
 
 /** Everything above as plain lines, for Claude. */
 export const knowledgeText = [

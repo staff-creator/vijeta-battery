@@ -136,9 +136,13 @@
 @keyframes sent {
   from { transform: translateY(28px); opacity: 0.3; }
 }
-.theirs { animation: reply 0.24s ease-out both; }
-@keyframes reply {
-  from { transform: translateX(-10px); opacity: 0; }
+.word { animation: word 0.18s ease-out both; }
+@keyframes word {
+  from { opacity: 0; }
+}
+.card { animation: card 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes card {
+  from { transform: translateY(14px); opacity: 0; }
 }
 
 /* Waiting: a small battery charging, cell by cell. */
@@ -177,6 +181,6 @@
 @keyframes fill4 { 0% { opacity: 0; } 66%, 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .mine, .theirs, .battery span, .ask:hover .cell { animation: none; }
+  .panel, .mine, .word, .card, .battery span, .ask:hover .cell { animation: none; }
   .unit, .words, .away, .bar, .barAway { transition: none; }
 }
