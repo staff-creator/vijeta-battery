@@ -31,7 +31,6 @@ const KEY = "vj-chat-3";
 const empty: State = { open: false, quiet: false, waiting: false, messages: [] };
 let state = empty;
 let loaded = false;
-let round = 0;
 let opener: HTMLElement | null = null;
 const listeners = new Set<() => void>();
 
@@ -80,20 +79,12 @@ export function closeChat(returnFocus = true) {
   if (returnFocus && target) requestAnimationFrame(() => target.isConnected && target.focus({ preventScroll: true }));
 }
 
-export function restartChat() {
-  round += 1;
-  set({ messages: [], waiting: false });
-}
-
-/** Keeps counting after "Start again", so new answers are always newer than what was there before. */
-let lastId = 0;
-const nextId = () => (lastId = Math.max(lastId, state.messages.at(-1)?.id ?? 0) + 1);
+const nextId = () => (state.messages.at(-1)?.id ?? 0) + 1;
 
 export async function askChat(text: string) {
   const content = text.trim().slice(0, 600);
   if (!content || state.waiting) return;
   const history = state.messages.slice(-24).map((message) => ({ role: message.role, content: message.content }));
-  const mine = round;
   set({ waiting: true, messages: [...state.messages, { id: nextId(), role: "user", content }] });
 
   const [result] = await Promise.all([
@@ -107,7 +98,6 @@ export async function askChat(text: string) {
     // Long enough to see that something is being looked up, no longer.
     new Promise((resolve) => setTimeout(resolve, 550)),
   ]);
-  if (mine !== round) return;
 
   const answer: ChatResult =
     result?.ok && typeof result.reply === "string"

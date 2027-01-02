@@ -1,3 +1,4 @@
+import { GoldSilver } from "@/components/page/GoldSilver";
 import Image from "next/image";
 import { DealerShelf } from "@/components/dealership/DealerShelf";
 import styles from "@/components/dealership/Dealership.module.css";
@@ -98,6 +99,8 @@ export default function DealershipPage() {
           </ol>
         </div>
       </section>
+
+      <GoldSilver />
 
       <section className="section-y bg-band">
         <div className="container-x lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">

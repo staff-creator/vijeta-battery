@@ -1,3 +1,4 @@
+import { GoldSilver } from "@/components/page/GoldSilver";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
@@ -90,6 +91,8 @@ export default function Home() {
             </Link>
           </p>
         </section>
+
+        <GoldSilver />
 
         <HandMade />
 

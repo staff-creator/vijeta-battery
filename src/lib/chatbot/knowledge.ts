@@ -134,6 +134,32 @@ export const cellCards: Record<string, ChatProduct> = Object.fromEntries(
     .map((cell) => [`san${cell.ah}`, { name: `SAN ${cell.ah}`, line: `2 V, ${cell.ah} Ah, clear case`, href: "/products/tbs-san-cell", specs: sanSpecs(String(cell.ah)) }]),
 );
 
+const HINGLISH = /\b(?:hai|hain|ho|gaya|gayi|gya|gyi|raha|rahi|rha|rhi|mein|mera|meri|mere|kya|kaise|karu|karun|kare|karna|se|ko|ka|ki|nikal|aankh|haath|hath|paani|jal|chahiye|chaiye|batao|bataiye|bata|kitn[aei]|kaun|kaunsi|konsi|kaunsa|konsa|liye|wali|wala|aap|hum|nahi|aur|kab|kahan|kyu|kyun|namaste|milega|milegi|chalega|chalegi|lena|lagegi|sakte|sakta)\b/i;
+
+/** A reminder sent with each message, so an answer never drifts half into English. Null when it is plain from the message. */
+export function languageOf(message: string) {
+  if (/[\u0900-\u097F]/.test(message)) return "The latest message is in Devanagari (Hindi or Marathi). Write every sentence of the reply and the quick replies in that same language and script.";
+  if (/[^\u0000-\u024F\u2000-\u2BFF\u{1F000}-\u{1FAFF}]/u.test(message)) return "Write every sentence of the reply and the quick replies in the language and script of the latest message.";
+  if (HINGLISH.test(message)) return "The latest message is in Hinglish. Write every sentence of the reply and the quick replies in Hinglish, in English letters. No full English sentences, even for warranty or product facts. Say \"hum\" and \"hamari team\".";
+  if (/\b(?:the|for|is|are|what|how|which|do|does|you|your|my|i|can|need|please|with|have)\b/i.test(message)) return "The latest message is in English. Write the reply and the quick replies in English, even if earlier messages were not.";
+  return null;
+}
+
+/** The fixed safety answer in the visitor's own words, or null when this isn't one. */
+export function safetyIn(message: string, reply: string) {
+  const which = reply === facts.acidContact ? "acid" : reply === facts.leak ? "leak" : null;
+  if (!which) return null;
+  if (/[\u0900-\u097F]/.test(message))
+    return which === "acid"
+      ? "अभी तुरंत खूब सारे साफ पानी से धोएं और डॉक्टर को दिखाएं। अगर आंख में गया है तो फौरन अस्पताल जाएं। बैटरी का एसिड बुरी तरह जला सकता है।"
+      : `इसे इस्तेमाल करना बंद करें और बच्चों व आग को दूर रखें। अंदर सल्फ्यूरिक एसिड है, इसलिए लीक हुआ पानी न छुएं। हमें ${phone} पर कॉल करें।`;
+  if (HINGLISH.test(message))
+    return which === "acid"
+      ? "Abhi turant khoob saare saaf paani se dhoiye aur doctor ko dikhaiye. Agar aankh mein gaya hai to fauran hospital jaiye. Battery ka acid buri tarah jala sakta hai."
+      : `Ise use karna band kijiye aur bachchon aur aag ko door rakhiye. Andar sulphuric acid hai, isliye leak hua paani mat chhuiye. Humein ${phone} par call kijiye.`;
+  return reply;
+}
+
 export type ProductId = keyof typeof products;
 
 /** Everything above as plain lines, for Claude. */

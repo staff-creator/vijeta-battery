@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { answer, type ChatTurn } from "@/lib/chatbot/engine";
-import { facts } from "@/lib/chatbot/knowledge";
+import { safetyIn } from "@/lib/chatbot/knowledge";
 import { askClaude } from "@/lib/chatbot/llm";
 
 type Payload = {
@@ -88,9 +88,9 @@ export async function POST(request: Request) {
 
   const history = cleanTurns(body.history);
   const builtIn = answer(message, history);
-  // Acid and leaks always get the fixed safety answer, straight away.
-  const safety = builtIn.reply === facts.acidContact || builtIn.reply === facts.leak;
-  const result = safety ? builtIn : ((await askClaude(message, history)) ?? builtIn);
+  // Acid and leaks always get the fixed safety answer, straight away, in Hindi or Hinglish if that's how they wrote.
+  const safety = safetyIn(message, builtIn.reply);
+  const result = safety ? { ...builtIn, reply: safety } : ((await askClaude(message, history)) ?? builtIn);
 
   return NextResponse.json(
     { ok: true, ...result },

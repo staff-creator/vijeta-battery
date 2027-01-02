@@ -12,7 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { extraFacts, goals, limits, voice } from "@/lib/chatbot/brief";
 import { rangeCards } from "@/lib/chatbot/brochure";
 import type { ChatTurn } from "@/lib/chatbot/engine";
-import { cellCards, knowledgeText, products } from "@/lib/chatbot/knowledge";
+import { cellCards, knowledgeText, languageOf, products } from "@/lib/chatbot/knowledge";
 import { uses, type ChatLink, type ChatProduct, type ChatResult } from "@/lib/chatbot/shared";
 import { site } from "@/lib/site";
 
@@ -49,7 +49,7 @@ const SYSTEM = [
     "products: detail cards shown under your reply, at most 2. Each lists the capacity, size, backup, weight or warranty by itself. Bring one up on your own, without being asked, every time you name or recommend a product or a printed range model, and bring up both when comparing two or when two could suit. For home backup (a battery for home or an inverter, or a load in watts), answer first: bring up 150ah and 225ah together, say which suits and why, and only then ask one question. At about 300 W the backup is about 3 and 5 hours; for any other load give no hours, and above 600 W say the team should match the battery and inverter. Never say one home battery is cheaper or costs less. Never for a product you are not talking about, or for a general question about warranty, dealers or the company. Because the card carries the numbers, use the reply to say why it suits them, not to repeat the card. When two are shown, end with a clear pick, such as \"For 5 hours at 300 W, go with the 225 Ah tall.\", and ask a question only if the answer would change that pick.",
     `Card ids: ${Object.entries({ ...products, ...cellCards }).map(([id, card]) => `${id} = ${card.name}, ${card.line}`).join("; ")}. Printed range models use their own code: ${Object.keys(rangeCards).join(", ")}.`,
     "buttons: at most 2. Use whatsapp whenever your reply sends them to our team. Leave it empty while you are still asking a question.",
-    "quick_replies: at most 2 short answers the visitor could tap next, written as the visitor would say them. Each is either an answer to the question you just asked or a question you can answer. Never about WhatsApp, calling, sending a photo or talking to the team, which the buttons do. Leave it empty if there is no obvious set.",
+    "quick_replies: at most 2 short answers the visitor could tap next, written as the visitor would say them. Each is either an answer to the question you just asked or a question you can answer. Never about prices, stock, WhatsApp, calling, sending a photo or talking to the team, which the buttons do. Leave it empty if there is no obvious set.",
     "ask_use: true only when they want a battery, you don't yet know what for, and your reply asks that. Never for a hello or for warranty, dealer or company questions. It shows choices: car, tractor, auto rickshaw, truck, home backup, industry.",
   ]),
   "WHAT YOU KNOW (the names in brackets are only for you)",
@@ -82,7 +82,7 @@ function conversation(message: string, history: ChatTurn[]): Anthropic.MessagePa
 const strings = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
 
 /** An amount of money means it made up a price: we publish none. */
-const PRICE = /(?:₹|\brs\.?|\binr\b)\s*\d|\d[\d,]*\s*(?:rupees|rs\b|\/-)/i;
+const PRICE = /(?:₹|\brs\.?|\binr\b)\s*\d|\d[\d,]*\s*(?:rupees?|rupaye|rupay|rupaiye|rs\b|\/-|रुपय|रुपए|रु\b|रु\.|হাজার টাকা|টাকা|ரூபாய்|રૂપિયા)/i;
 
 function toResult(text: string): ChatResult | null {
   const data = JSON.parse(text) as Record<string, unknown>;
@@ -105,14 +105,15 @@ function toResult(text: string): ChatResult | null {
 
 export async function askClaude(message: string, history: ChatTurn[]): Promise<ChatResult | null> {
   if (!process.env.ANTHROPIC_API_KEY) return null;
+  const language = languageOf(message);
   client ??= new Anthropic({ timeout: 10_000, maxRetries: 1 });
 
   try {
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 2000,
-      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+      output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
+      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, ...(language ? [{ type: "text" as const, text: language }] : [])],
       messages: conversation(message, history),
     });
     if (response.stop_reason !== "end_turn") {

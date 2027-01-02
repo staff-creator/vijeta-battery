@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { askChat, closeChat, isPhone, restartChat, useChat, whatsappHref, type ChatMessage } from "@/components/site/chatStore";
+import { askChat, closeChat, isPhone, useChat, whatsappHref, type ChatMessage } from "@/components/site/chatStore";
 import { ChatMark } from "@/components/site/ChatMark";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { starters, welcome, type ChatLink, type ChatProduct } from "@/lib/chatbot/shared";
@@ -317,11 +317,6 @@ export function ChatPanel() {
         </div>
 
         {!messages.length ? <Choices options={starters} onPick={ask} /> : choices?.length ? <Choices options={choices} onPick={ask} /> : null}
-        {messages.length > 1 && !waiting && (
-          <button type="button" onClick={restartChat} className="mx-auto mt-3 flex min-h-11 items-center px-3 text-[1rem] text-ink/75 underline underline-offset-4 hover:text-royal">
-            Start again
-          </button>
-        )}
       </div>
 
       <form
