@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { answer, type ChatTurn } from "@/lib/chatbot/engine";
-import { askLLM } from "@/lib/chatbot/llm";
+import { facts } from "@/lib/chatbot/knowledge";
+import { askClaude } from "@/lib/chatbot/llm";
 
 type Payload = {
   message?: unknown;
@@ -39,7 +40,22 @@ function cleanTurns(value: unknown): ChatTurn[] {
     }));
 }
 
+/** Only our own pages may use the chat. */
+function fromElsewhere(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== request.headers.get("host");
+  } catch {
+    return true;
+  }
+}
+
 export async function POST(request: Request) {
+  if (fromElsewhere(request)) {
+    return NextResponse.json({ ok: false, error: "Not allowed." }, { status: 403, headers: { "Cache-Control": "no-store" } });
+  }
+
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||
@@ -71,11 +87,13 @@ export async function POST(request: Request) {
   }
 
   const history = cleanTurns(body.history);
-  const result = answer(message, history);
-  const reply = (await askLLM(message, history)) ?? result.reply;
+  const builtIn = answer(message, history);
+  // Acid and leaks always get the fixed safety answer, straight away.
+  const safety = builtIn.reply === facts.acidContact || builtIn.reply === facts.leak;
+  const result = safety ? builtIn : ((await askClaude(message, history)) ?? builtIn);
 
   return NextResponse.json(
-    { ok: true, ...result, reply },
+    { ok: true, ...result },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

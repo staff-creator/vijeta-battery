@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 /**
  * One conversation shared by the desktop buttons, the phone bar and the panel.
  * It lives outside React so it survives page changes, and in sessionStorage so
- * it survives a reload. It goes nowhere except /api/chat.
+ * it survives a reload. It goes to /api/chat, which asks Claude for the answer.
  */
 export type ChatMessage = {
   id: number;

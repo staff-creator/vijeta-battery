@@ -1,6 +1,6 @@
 /**
  * Every fact the chat may state. The matching engine quotes these directly and
- * the optional model in ./llm is limited to them, so correct a fact here once.
+ * Claude in ./llm is limited to them, so correct a fact here once.
  * Numbers come from site.ts, homeProducts.ts, industrialProducts.ts, heritage.ts
  * and the chargers page.
  */
@@ -12,7 +12,7 @@ import type { ChatProduct } from "@/lib/chatbot/shared";
 const phone = site.phonePrimaryLabel;
 
 export const facts = {
-  assistant: `I'm the automatic assistant on this website, and I answer from Vijeta's own product sheets. To talk to a person, call or WhatsApp ${phone}.`,
+  assistant: `I'm the AI assistant on this website, and I answer from Vijeta's own product sheets. To talk to a person, call or WhatsApp ${phone}.`,
   contact: `Call or WhatsApp ${phone}. That's our sales team.`,
   email: `Write to ${site.email}. For a quicker answer, call or WhatsApp ${phone}.`,
   address: `${site.address.line1}, near Chandan Nagar Police Station, ${"Scheme Number 71"}, ${site.address.city}, ${site.address.state} ${site.address.pin}.`,
@@ -109,7 +109,7 @@ export const sanSizes = (industrialProducts.find((product) => product.slug === "
   size: `${row[8]} x ${row[9]} x ${row[10].split("/")[1]} mm`,
 }));
 
-/** Everything above as plain lines, for the optional model. */
+/** Everything above as plain lines, for Claude. */
 export const knowledgeText = [
   ...Object.entries(facts).map(([id, text]) => `[${id}] ${text}`),
   ...homeFamilies.map(

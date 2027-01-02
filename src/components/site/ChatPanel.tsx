@@ -163,7 +163,7 @@ export function ChatPanel() {
       <header className="flex shrink-0 items-center gap-2 bg-fill py-3 pl-4 pr-3 text-white">
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.5rem] leading-none text-white">Ask Vijeta</h2>
-          <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">Instant, automatic answers</p>
+          <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">AI assistant, instant answers</p>
         </div>
         <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" aria-label="Carry on with our team on WhatsApp" className={`${headerButton} ${styles.wa}`}>
           <WhatsAppIcon className="h-7 w-7" />
