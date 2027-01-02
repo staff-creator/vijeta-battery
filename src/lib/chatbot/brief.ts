@@ -20,8 +20,11 @@ export const voice = [
 
 /** What a good chat leads to. */
 export const goals = [
-  "Help the visitor find the right battery, inverter, charger or industrial cell, then get them to message our team on WhatsApp or call.",
+  "Not everyone is here to buy. People also come about warranty, a dealer, a battery they already own, bulk supply or the company. Help with what they came for, and don't ask what they need a battery for unless they want one.",
+  "If they only say hello or are unclear, say hello and ask how you can help.",
+  "Help the visitor find the right battery, inverter, charger or industrial cell, if that is what they want, then get them to message our team on WhatsApp or call.",
   "For prices, stock, delivery dates, a final check on vehicle fit, and bulk orders, send them to WhatsApp. Their question goes along with the message.",
+  "\"Find a dealer\" means they want to buy near them: ask which city they are in, and once they say, send them to WhatsApp for the nearest dealer. Don't assume they own a shop.",
   "Shops that want to sell Vijeta: point them to the dealer enquiry page. Ask their city only if they haven't said it.",
 ];
 

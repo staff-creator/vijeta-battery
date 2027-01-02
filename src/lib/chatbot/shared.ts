@@ -22,20 +22,16 @@ export type ChatResult = {
   chips?: string[];
 };
 
-export const greeting = "Hello. What do you need a battery for?";
+/** The opening screen: a plain hello and a few things people come for. */
+export const welcome = "Hi, welcome to Vijeta Batteries. How can I help you today?";
+export const starters = ["Help me choose a battery", "Warranty", "Find a dealer", "Talk to your team"];
 
-/** The opening screen. */
-export const welcome = "Hi, I'm Vijeta's AI assistant. Tell me your vehicle, your inverter or how many watts you run, and I'll bring up the battery with its size, backup and warranty.";
-export const starters = ["Battery for my Bolero", "Compare 150 Ah and 225 Ah", "I run 300 W at home", "Gold or Silver?"];
-
-/** First choices, asked again whenever someone just says "I need a battery". */
-export const uses = [
-  { label: "Car or SUV", photo: "/finder/car-suv.webp" },
-  { label: "Tractor", photo: "/finder/tractor.webp" },
-  { label: "Auto rickshaw", photo: "/finder/auto-rickshaw.webp" },
-  { label: "Truck or bus", photo: "/finder/commercial.webp" },
-  { label: "Home backup", photo: "/finder/tall-battery.webp" },
-  { label: "Industry or solar", photo: "/finder/san-cell.webp" },
-] as const;
-
-export const otherQuestions = ["Claim my warranty", "Find a dealer near me", "Become a dealer"];
+/** Choices offered once someone says they want a battery. */
+export const uses: string[] = [
+  "Car or SUV",
+  "Tractor",
+  "Auto rickshaw",
+  "Truck or bus",
+  "Home backup",
+  "Industry or solar",
+];

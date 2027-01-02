@@ -72,7 +72,7 @@ export const facts = {
   chargerWrong: "Not with our 30 V charger. It's only for 15-cell lead acid banks, about 30 V. Don't use it on 12 V, 24 V or lithium batteries. For another voltage, ask our team.",
   chargerWarranty: "The charger has a 24-month warranty.",
   heightChoice: "The 150 Ah tall and short give the same backup, about 3 hours at 300 W. Take the short one if height is limited. The tall is 470 mm high and has rope handles; the short has side clips.",
-  offTopic: "That one's outside my counter. I only know batteries, inverters and chargers. What do you need power for?",
+  offTopic: "That one's outside my counter. I only know batteries, inverters and chargers. Can I help with any of those?",
   price: "I can't give prices here because they change.",
 } as const;
 
@@ -83,14 +83,23 @@ const home = Object.fromEntries(homeFamilies.flatMap((family) => family.models.m
 /** Transparent cut-outs, so they sit cleanly on the tile. */
 const range = (name: string) => `/home/range/${name}.webp`;
 
+/** One line on who each one suits. */
+const bestFor: Record<string, string> = {
+  "150ah": "Shorter power cuts",
+  "150ah-short": "Places with less height",
+  "225ah": "Longer power cuts",
+  "880va": "Lights, fans and small appliances",
+  "950q": "Homes that also want solar",
+};
+
 /** The rows worth showing in a chat; the product page has the rest. */
-const cardRows = ["Backup at 300 W", "Inverter size", "Size (L x W x H)", "Weight, filled", "Power", "Charges from", "Battery", "Switches to battery in", "Size"];
+const cardRows = ["Backup at 300 W", "Inverter size", "Size (L x W x H)", "Power", "Charges from", "Battery", "Switches to battery in", "Size"];
 
 function homeCard(id: string, photo: string): ChatProduct {
   const { family, model } = home[id];
   const column = family.models.indexOf(model) + 1;
   const specs = family.specs.filter((row) => cardRows.includes(row[0]) && row[column] !== "Ask us").map((row) => [row[0], row[column]]);
-  return { name: model.name, line: model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true, specs };
+  return { name: model.name, line: model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true, specs: [["Best for", bestFor[id]], ...specs] };
 }
 
 /** The full SAN size chart: type, Ah, ... filled weight, ... length, width, height. */
@@ -115,7 +124,7 @@ export const products = {
   "950q": homeCard("950q", "inverter-950q"),
   san100: { name: "SAN 100", line: "2 V, 100 Ah, clear case", href: "/products/tbs-san-cell", photo: range("san-100"), cutout: true, specs: sanSpecs("100", "24 months") },
   san200: { name: "SAN 200", line: "2 V, 200 Ah, clear case", href: "/products/san-200", photo: range("san-200"), cutout: true, specs: sanSpecs("200") },
-  charger: { name: "Battery charger", line: "30 V, 10 A, manual", href: "/chargers", photo: range("charger-full"), cutout: true, specs: [["Output", "18 to 42 V DC, 10 A"], ["For", "15-cell lead acid banks, about 30 V"], ["Mains", "230 V AC, 50 Hz"], ["Switch-off", "By hand, it does not stop by itself"], ["Warranty", "24 months"]] },
+  charger: { name: "Battery charger", line: "30 V, 10 A, manual", href: "/chargers", photo: range("charger-full"), cutout: true, specs: [["Best for", "15-cell lead acid banks, about 30 V"], ["Output", "18 to 42 V DC, 10 A"], ["Switch-off", "By hand, it does not stop by itself"], ["Warranty", "24 months"]] },
 } satisfies Record<string, ChatProduct>;
 
 /** The other sizes in the chart. They share a page and have no photo of their own. */

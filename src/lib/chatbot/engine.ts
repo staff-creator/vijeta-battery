@@ -7,7 +7,7 @@
  * ./knowledge, so nothing here can make up a price, a dealer or a specification.
  */
 import { facts, products, sanSizes, type FactId, type ProductId } from "@/lib/chatbot/knowledge";
-import { uses, type ChatLink, type ChatResult } from "@/lib/chatbot/shared";
+import { starters, uses, type ChatLink, type ChatResult } from "@/lib/chatbot/shared";
 import { site } from "@/lib/site";
 
 type Subject = "car" | "tractor" | "rickshaw" | "erickshaw" | "truck" | "battery" | "inverter" | "industrial" | "charger" | "bike";
@@ -139,7 +139,7 @@ const vehicleNames = { car: "car", tractor: "tractor", rickshaw: "auto rickshaw"
 type Vehicle = keyof typeof vehicleNames;
 const isVehicle = (subject?: Subject): subject is Vehicle => !!subject && subject in vehicleNames;
 
-const useChips = uses.map((use) => use.label);
+const useChips = uses;
 const loadChips = ["200 W", "300 W", "500 W", "I don't know my load"];
 
 /** The product sheet confirms hours at 300 W only. For any other load, say longer or shorter and never a number. */
@@ -352,9 +352,9 @@ function respond(message: string, state: State): ChatResult {
   if (count <= 4) {
     if (has("thanks|thank you|thank u|badhiya|great|good|nice|perfect")) return reply("You're welcome. Anything else?");
     if (has("bye|goodbye|see you|alvida|thats all|nothing else|end chat")) return reply("Thanks for stopping by. This chat stays here while you're on the site.");
-    if (has("how are you|how r u|kaise ho|kaise hain|kya haal")) return reply("All good here, thanks. What do you need a battery for?", [], useChips);
-    if (has("hi|hii|hello|hey|namaste|namaskar|hlo|good morning|good evening|good afternoon|start") && !subjectOf(m) && !has("price|warranty|dealer|battery")) return reply("Hello. What do you need a battery for?", [], useChips);
-    if (has("sorry|maaf") && count <= 2) return reply("No problem. What do you need?", [], useChips);
+    if (has("how are you|how r u|kaise ho|kaise hain|kya haal")) return reply("All good here, thanks. How can I help you?", [], starters);
+    if (has("hi|hii|hello|hey|namaste|namaskar|hlo|good morning|good evening|good afternoon|start") && !subjectOf(m) && !has("price|warranty|dealer|battery")) return reply("Hello. How can I help you today?", [], starters);
+    if (has("sorry|maaf") && count <= 2) return reply("No problem. How can I help you?", [], starters);
   }
   if (count <= 2 && /^ (?:ok|okay|k|hmm|accha|acha|achha|thik|theek|fine|sure|yes|haan|han|ji|no|nahi|nope)(?: (?:ok|hai|ji|thanks|fine))? $/.test(text)) {
     if (/ (?:no|nahi|nope) /.test(text)) return reply("No problem. If something comes up, ask here or on WhatsApp.");
@@ -394,7 +394,7 @@ function respond(message: string, state: State): ChatResult {
   if (subject === "bike" || (has("bike") && !subject)) return say("bike", [], ["Car or SUV", "Auto rickshaw"]);
   if (has("lithium|lifepo|li ion|lithium ion")) return say("lithium", [], [], ["150ah", "225ah"]);
   if (has("joke|weather|mausam|cricket|movie|song|news|prime minister|president|modi|recipe|homework|poem|ipl|score|stock market|bitcoin|love you|girlfriend")) {
-    return say("offTopic", [], useChips);
+    return say("offTopic", [], starters);
   }
 
   // Trouble with a battery they have.

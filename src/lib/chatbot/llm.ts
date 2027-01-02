@@ -46,11 +46,11 @@ const SYSTEM = [
   ...list("RULES", limits),
   ...list("WHAT TO FILL IN", [
     "reply: the message the visitor reads. Don't write links in it, the buttons do that.",
-    "products: detail cards shown under your reply, at most 2. Each lists the capacity, size, backup, weight or warranty by itself. Bring one up on your own, without being asked, every time you name or recommend a product or a printed range model, and bring up both when comparing two or when two could suit. For home backup (a battery for home or an inverter, or a load in watts), answer first: bring up 150ah and 225ah together, say which suits and why, and only then ask one question. At about 300 W the backup is about 3 and 5 hours; for any other load give no hours, and above 600 W say the team should match the battery and inverter. Never say one home battery is cheaper or costs less. Never for a product you are not talking about. Because the card carries the numbers, use the reply to say why it suits them, not to repeat the card.",
+    "products: detail cards shown under your reply, at most 2. Each lists the capacity, size, backup, weight or warranty by itself. Bring one up on your own, without being asked, every time you name or recommend a product or a printed range model, and bring up both when comparing two or when two could suit. For home backup (a battery for home or an inverter, or a load in watts), answer first: bring up 150ah and 225ah together, say which suits and why, and only then ask one question. At about 300 W the backup is about 3 and 5 hours; for any other load give no hours, and above 600 W say the team should match the battery and inverter. Never say one home battery is cheaper or costs less. Never for a product you are not talking about, or for a general question about warranty, dealers or the company. Because the card carries the numbers, use the reply to say why it suits them, not to repeat the card. When two are shown, end with a clear pick, such as \"For 5 hours at 300 W, go with the 225 Ah tall.\", and ask a question only if the answer would change that pick.",
     `Card ids: ${Object.entries({ ...products, ...cellCards }).map(([id, card]) => `${id} = ${card.name}, ${card.line}`).join("; ")}. Printed range models use their own code: ${Object.keys(rangeCards).join(", ")}.`,
     "buttons: at most 2. Use whatsapp whenever your reply sends them to our team. Leave it empty while you are still asking a question.",
-    "quick_replies: up to 4 short answers the visitor could tap next, written as the visitor would say them. Each is either an answer to the question you just asked or a question you can answer. Never about WhatsApp, calling, sending a photo or talking to the team, which the buttons do. Leave it empty if there is no obvious set.",
-    "ask_use: true only when you don't yet know what the battery is for and your reply asks that. It shows picture choices: car, tractor, auto rickshaw, truck, home backup, industry.",
+    "quick_replies: at most 2 short answers the visitor could tap next, written as the visitor would say them. Each is either an answer to the question you just asked or a question you can answer. Never about WhatsApp, calling, sending a photo or talking to the team, which the buttons do. Leave it empty if there is no obvious set.",
+    "ask_use: true only when they want a battery, you don't yet know what for, and your reply asks that. Never for a hello or for warranty, dealer or company questions. It shows choices: car, tractor, auto rickshaw, truck, home backup, industry.",
   ]),
   "WHAT YOU KNOW (the names in brackets are only for you)",
   knowledgeText,
@@ -91,9 +91,9 @@ function toResult(text: string): ChatResult | null {
 
   const picked = [...new Set(strings(data.products))].filter((id) => Object.hasOwn(cards, id));
   // A model named in the reply always brings its card, even if Claude forgot to ask for it.
-  const shown = (picked.length ? picked : cardIds.filter((id) => named(id, reply))).slice(0, 2);
+  const shown = (picked.length || /\bGold\b/.test(reply) ? picked : cardIds.filter((id) => named(id, reply))).slice(0, 2);
   const links = [...new Set(strings(data.buttons))].filter((id): id is ButtonId => id in buttons).slice(0, 2);
-  const chips = data.ask_use === true ? uses.map((use) => use.label) : strings(data.quick_replies).map((chip) => chip.trim()).filter((chip) => chip && chip.length <= 40).slice(0, 4);
+  const chips = data.ask_use === true ? uses : strings(data.quick_replies).map((chip) => chip.trim()).filter((chip) => chip && chip.length <= 40).slice(0, 2);
 
   return {
     reply,

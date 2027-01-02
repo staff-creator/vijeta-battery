@@ -2,19 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { askChat, closeChat, isPhone, restartChat, useChat, whatsappHref, type ChatMessage } from "@/components/site/chatStore";
 import { ChatMark } from "@/components/site/ChatMark";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { otherQuestions, starters, uses, welcome, type ChatLink, type ChatProduct } from "@/lib/chatbot/shared";
+import { starters, welcome, type ChatLink, type ChatProduct } from "@/lib/chatbot/shared";
 import { site } from "@/lib/site";
 import styles from "./chat.module.css";
 
 const bubble = "w-fit max-w-[88%] whitespace-pre-wrap break-words px-4 py-3 text-[1.0625rem] leading-[1.45]";
-/** The assistant writes straight on the page; only the visitor has bubbles. */
-const answer = "whitespace-pre-wrap break-words text-[1.0625rem] leading-[1.5]";
+const answer = `${bubble} rounded-[16px] rounded-bl-[4px] bg-mist`;
 const headerButton = "grid h-11 w-11 shrink-0 place-items-center rounded-[8px]";
-const quick = "min-h-11 rounded-[8px] border-2 border-royal bg-paper px-3.5 py-2 text-left text-[1rem] font-semibold leading-tight text-royal hover:bg-fill hover:text-white active:bg-fill active:text-white";
+const quick = "min-h-11 rounded-full border border-royal bg-paper px-4 py-2 text-left text-[1rem] font-semibold leading-tight text-royal hover:bg-fill hover:text-white active:bg-fill active:text-white";
 
 /** On phones the page is behind the panel, so step out of the way when a link opens it. */
 const leaveOnPhone = () => {
@@ -120,6 +119,24 @@ function Compare({ pair }: { pair: ChatProduct[] }) {
   );
 }
 
+/** The small mark beside everything the assistant says. */
+function Face() {
+  return (
+    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-fill text-white">
+      <ChatMark className="h-[1.125rem] w-[1.125rem]" />
+    </span>
+  );
+}
+
+function Says({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-end gap-2">
+      <Face />
+      <p className={answer}>{children}</p>
+    </div>
+  );
+}
+
 const DELAY = 0.028;
 const words = (text: string) => text.split(/(?<=\s)/);
 
@@ -151,23 +168,6 @@ function Action({ link, messages }: { link: ChatLink; messages: ChatMessage[] })
     <a href={link.href} className={plain}>
       {link.label}
     </a>
-  );
-}
-
-function Uses({ onPick }: { onPick: (text: string) => void }) {
-  return (
-    <ul className="grid grid-cols-3 gap-2">
-      {uses.map((use) => (
-        <li key={use.label}>
-          <button type="button" onClick={() => onPick(use.label)} className="flex h-full w-full flex-col overflow-hidden rounded-[12px] bg-tile text-center hover:bg-fill hover:text-white active:bg-fill active:text-white">
-            <span className="relative m-2 mb-0 block h-16 sm:h-[4.5rem]">
-              <Image src={use.photo} alt="" fill sizes="130px" className="object-contain" />
-            </span>
-            <span className="flex min-h-12 flex-1 items-center justify-center px-1.5 pb-1.5 text-[1rem] font-semibold leading-tight">{use.label}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -266,7 +266,7 @@ export function ChatPanel() {
         <ChatMark className="mr-1 h-9 w-9 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.5rem] leading-none text-white">Vijeta AI</h2>
-          <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">Ask about any battery</p>
+          <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">AI assistant</p>
         </div>
         <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" aria-label="Carry on with our team on WhatsApp" className={`${headerButton} ${styles.wa}`}>
           <WhatsAppIcon className="h-7 w-7" />
@@ -283,17 +283,17 @@ export function ChatPanel() {
 
       <div ref={thread} data-lenis-prevent className={`${styles.thread} relative min-h-0 flex-1 overflow-y-auto px-4 py-4`}>
         <div role="log" aria-live="polite" className="flex flex-col gap-2">
-          <p className={messages.length ? answer : "text-[1.25rem] leading-[1.4]"}>{welcome}</p>
+          <Says>{welcome}</Says>
           {messages.map((message) =>
             message.role === "user" ? (
-              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-3 self-end rounded-[12px] rounded-br-[3px] bg-fill text-white`}>
+              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-3 self-end rounded-[16px] rounded-br-[4px] bg-fill text-white`}>
                 {message.content}
               </p>
             ) : (
               <div key={message.id} className="mt-2 flex flex-col gap-3">
-                <p className={answer}>
+                <Says>
                   <Words text={message.content} fresh={message.id > seen} />
-                </p>
+                </Says>
                 {message.products?.length ? (
                   <div className={message.id > seen ? styles.card : undefined} style={{ animationDelay: `${words(message.content).length * DELAY}s` }}>
                     {message.products.length === 2 ? <Compare pair={message.products} /> : message.products.map((product) => <Product key={product.name} product={product} />)}
@@ -311,44 +311,30 @@ export function ChatPanel() {
             ),
           )}
           {waiting && (
-            <div className="mt-1 flex w-fit items-center rounded-[12px] rounded-bl-[3px] bg-mist py-3.5 pl-4 pr-6">
-              <span className={styles.battery} aria-hidden="true">
-                <span />
+            <div className="mt-1 flex items-end gap-2">
+              <Face />
+              <div className="flex w-fit items-center rounded-[16px] rounded-bl-[4px] bg-mist px-4 py-4">
+              <span className={styles.dots} aria-hidden="true">
                 <span />
                 <span />
                 <span />
               </span>
               <span className="sr-only">Looking that up</span>
+              </div>
             </div>
           )}
         </div>
 
         {!messages.length ? (
-          <div className="mt-4">
-            <div className="mb-5 flex flex-wrap gap-2">
-              {starters.map((question) => (
-                <button key={question} type="button" onClick={() => ask(question)} className={quick}>
-                  {question}
-                </button>
-              ))}
-            </div>
-            <p className="mb-2 text-[1.0625rem]">Or pick what it&rsquo;s for</p>
-            <Uses onPick={ask} />
-            <p className="mb-2 mt-5 text-[1.0625rem]">Something else?</p>
-            <div className="flex flex-wrap gap-2">
-              {otherQuestions.map((question) => (
-                <button key={question} type="button" onClick={() => ask(question)} className={quick}>
-                  {question}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : choices?.[0] === uses[0].label ? (
-          <div className="mt-3">
-            <Uses onPick={ask} />
+          <div className="mt-3 flex flex-wrap gap-2 pl-10">
+            {starters.map((question) => (
+              <button key={question} type="button" onClick={() => ask(question)} className={quick}>
+                {question}
+              </button>
+            ))}
           </div>
         ) : choices?.length ? (
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 pl-10">
             {choices.map((choice) => (
               <button key={choice} type="button" onClick={() => ask(choice)} className={quick}>
                 {choice}

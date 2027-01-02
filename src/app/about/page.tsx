@@ -39,7 +39,7 @@ const chapters: Chapter[] = [
       <>
         <h2 className={h2}>Into batteries</h2>
         <p className={copy}>
-          After twelve years, the workshop took on something much harder: lead-acid batteries, and the chargers to go with them. Both are still made here.
+          After thirteen years, the workshop took on something much harder: lead-acid batteries, and the chargers to go with them. Both are still made here.
         </p>
         <div className={frame}>
           <Image src="/our-work/charger-bench.jpg" alt="A Vijeta worker preparing charger wiring by hand" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[40%_30%]" />
