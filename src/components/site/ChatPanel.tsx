@@ -39,7 +39,7 @@ function FullDetails({ product, label = "Photos and full details" }: { product: 
 /** One product: everything you'd ask about it, there in the chat. */
 function Product({ product }: { product: ChatProduct }) {
   return (
-    <div className="overflow-hidden rounded-[12px] border border-line bg-paper">
+    <div className="overflow-hidden rounded-[12px] border-2 border-line bg-paper">
       <div className="flex items-stretch">
         <Photo product={product} className="min-h-28 w-28" />
         <div className="flex flex-col justify-center px-4 py-3">
@@ -67,54 +67,39 @@ function Product({ product }: { product: ChatProduct }) {
   );
 }
 
-/** Two products: side by side, so the difference is easy to see. */
+/** Two products: a card each, with a gap between. Their rows line up, so the difference is easy to see. */
 function Compare({ pair }: { pair: ChatProduct[] }) {
   const labels = [...new Set(pair.flatMap((product) => product.specs?.map(([label]) => label) ?? []))];
   const value = (product: ChatProduct, label: string) => product.specs?.find((row) => row[0] === label)?.[1] ?? "Ask us";
   const note = pair.find((product) => product.note)?.note;
+  const photos = pair.some((product) => product.photo);
+  const pages = pair.some((product) => product.href);
+  const rows = 1 + Number(photos) + labels.length + Number(pages);
   return (
-    <div className="overflow-hidden rounded-[12px] border border-line bg-paper">
-      <table className="w-full table-fixed border-collapse text-left text-[1rem] leading-snug">
-        <thead>
-          <tr>
-            {pair.map((product) => (
-              <th key={product.name} scope="col" className="border-l border-line p-0 align-top font-normal first:border-l-0">
-                <Photo product={product} className="h-24 w-full" />
-                <span className="block px-3 pt-2.5 font-display text-[1.25rem] font-bold leading-tight">{product.name}</span>
-                <span className="block px-3 pb-2.5 text-[0.9375rem] text-ink/75">{product.line}</span>
-              </th>
+    <div>
+      <div className="grid grid-cols-2 gap-x-3">
+        {pair.map((product) => (
+          <div key={product.name} style={{ gridRow: `span ${rows}` }} className="grid min-w-0 grid-rows-subgrid overflow-hidden rounded-[12px] border-2 border-line bg-paper text-[1rem] leading-snug">
+            {photos && <div className="bg-tile">{product.photo && <Photo product={product} className="h-24 w-full" />}</div>}
+            <div className="px-3 py-2.5">
+              <p className="font-display text-[1.25rem] font-bold leading-tight">{product.name}</p>
+              <p className="text-[0.9375rem] text-ink/75">{product.line}</p>
+            </div>
+            {labels.map((label) => (
+              <div key={label} className="border-t border-line px-3 py-2">
+                <p className="text-[0.9375rem] text-ink/75">{label}</p>
+                <p className="font-semibold">{value(product, label)}</p>
+              </div>
             ))}
-          </tr>
-        </thead>
-        {labels.map((label) => (
-          <tbody key={label} className="border-t border-line">
-            <tr>
-              <th scope="colgroup" colSpan={2} className="px-3 pt-2 text-[0.9375rem] font-normal text-ink/75">
-                {label}
-              </th>
-            </tr>
-            <tr>
-              {pair.map((product) => (
-                <td key={product.name} className="px-3 pb-2 align-top font-semibold">
-                  {value(product, label)}
-                </td>
-              ))}
-            </tr>
-          </tbody>
+            {pages && (
+              <div className="border-t border-line bg-mist px-3">
+                <FullDetails product={product} label="Full details" />
+              </div>
+            )}
+          </div>
         ))}
-        {pair.some((product) => product.href) && (
-          <tfoot className="border-t border-line bg-mist">
-            <tr>
-              {pair.map((product) => (
-                <td key={product.name} className="px-3">
-                  <FullDetails product={product} label="Full details" />
-                </td>
-              ))}
-            </tr>
-          </tfoot>
-        )}
-      </table>
-      {note && <p className="border-t border-line bg-mist px-3 py-2.5 text-[0.9375rem] leading-snug text-ink/80">{note}</p>}
+      </div>
+      {note && <p className="mt-2 text-[0.9375rem] leading-snug text-ink/80">{note}</p>}
     </div>
   );
 }
