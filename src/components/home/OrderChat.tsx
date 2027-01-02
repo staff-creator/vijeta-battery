@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/track";
 import { SectionHead } from "./SectionHead";
 import { Icon, WhatsAppLaptop, type Message } from "./WhatsAppLaptop";
 import styles from "./WhatsAppLaptop.module.css";
@@ -81,6 +82,7 @@ export function OrderChat() {
 
   const send = (event: FormEvent) => {
     event.preventDefault();
+    track("whatsapp_click");
     window.open(whatsappLink(text.trim() || "Hi Vijeta Batteries, I need a battery for: "), "_blank", "noopener");
   };
 

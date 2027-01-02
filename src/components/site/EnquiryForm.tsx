@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { button, textLink } from "@/components/page/kit";
@@ -109,6 +110,7 @@ export function EnquiryForm({ defaultType }: { defaultType?: string }) {
 
       setReference(data.reference ?? "");
       setStatus("success");
+      track("generate_lead");
     } catch {
       setServerError("That didn’t go through. Try again, or message us on WhatsApp.");
       setStatus("error");

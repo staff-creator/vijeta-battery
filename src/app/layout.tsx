@@ -2,6 +2,7 @@ import { PhoneBar } from "@/components/home/PhoneBar";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/site/Analytics";
 import { SiteMotion } from "@/components/site/SiteMotion";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { FloatingActions } from "@/components/site/FloatingActions";
@@ -209,6 +210,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <Analytics />
         <SmoothScroll />
         <SiteMotion />
         <Nav />
