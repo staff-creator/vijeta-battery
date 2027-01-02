@@ -78,7 +78,7 @@ export const rangeCards: Record<string, ChatProduct> = Object.fromEntries([
 export const brochureFacts = [
   `12 V vehicle batteries from our printed range list. Model, size and what it is listed for: ${vehicles.map(([model, size, fits]) => `${model} (${size} mm): ${fits}`).join("; ")}.`,
   "Most vehicle sizes up to 88 Ah come with the terminals on either side, and in a maintenance-free (MF) version. The terminal side has to match the old battery.",
-  `Other 12 V tubular batteries from our printed range list, for small solar, UPS and standby use: ${tubular.map(([model, c20, c10, size]) => `${model}: ${c20} Ah at C20, ${c10} Ah at C10, ${size} mm`).join("; ")}. For a home inverter, suggest the current 150 Ah and 225 Ah models first.`,
+  `We make these 12 V tubular batteries for solar lights, small solar, UPS and standby use. When someone asks for one of these Ah sizes, we have it: give the model and size, and say our team will confirm stock. ${tubular.map(([model, c20, c10, size]) => `${model} is the ${c20} Ah one: 12 V tubular, ${c20} Ah at C20, ${c10} Ah at C10, ${size} mm`).join("; ")}. For a home inverter, suggest the current 150 Ah and 225 Ah models first.`,
   "We also make Plante, sealed VRLA and gel, deep cycle, traction and forklift, and generator batteries, and 4, 6, 8 and 10 V blocks to order. Our team confirms sizes for these.",
   "After a power cut or heavy use, recharge the battery straight away and for about 10 hours. Leaving it discharged damages it, and so does draining it fully.",
   "Keep the top of the battery and the terminals clean and dry, and put petroleum jelly on the terminals. Keep flames, sparks and cigarettes away and the room ventilated, because charging gives off gas that can explode.",

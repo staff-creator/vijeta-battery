@@ -112,7 +112,7 @@ export async function askClaude(message: string, history: ChatTurn[]): Promise<C
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 2000,
-      output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }, ...(language ? [{ type: "text" as const, text: language }] : [])],
       messages: conversation(message, history),
     });

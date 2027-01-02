@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { answer, type ChatTurn } from "@/lib/chatbot/engine";
 import { safetyIn } from "@/lib/chatbot/knowledge";
 import { askClaude } from "@/lib/chatbot/llm";
+import { starters } from "@/lib/chatbot/shared";
 
 type Payload = {
   message?: unknown;
@@ -90,7 +91,9 @@ export async function POST(request: Request) {
   const builtIn = answer(message, history);
   // Acid and leaks always get the fixed safety answer, straight away, in Hindi or Hinglish if that's how they wrote.
   const safety = safetyIn(message, builtIn.reply);
-  const result = safety ? { ...builtIn, reply: safety } : ((await askClaude(message, history)) ?? builtIn);
+  // The four buttons shown at the start have ready answers, so they come back at once.
+  const ready = !history.length && starters.includes(message);
+  const result = safety ? { ...builtIn, reply: safety } : ready ? builtIn : ((await askClaude(message, history)) ?? builtIn);
 
   return NextResponse.json(
     { ok: true, ...result },
