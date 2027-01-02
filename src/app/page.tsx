@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BatteryFinder } from "@/components/home/BatteryFinder";
 import { DealerStrip } from "@/components/home/DealerStrip";
+import { HandMade } from "@/components/home/HandMade";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { OrderChat } from "@/components/home/OrderChat";
 import { Papers } from "@/components/home/Papers";
@@ -90,6 +91,8 @@ export default function Home() {
           </p>
         </section>
 
+        <HandMade />
+
         <section className="section-y bg-mist">
           <OrderChat />
         </section>
@@ -98,9 +101,7 @@ export default function Home() {
           <Papers />
         </section>
 
-        <section className="section-y bg-tile">
-          <PowerBuyers />
-        </section>
+        <PowerBuyers />
 
         <section className="section-y bg-paper">
           <SectionHead title="State boards in five states">Made in Indore, running in substations from Gujarat to Bihar.</SectionHead>

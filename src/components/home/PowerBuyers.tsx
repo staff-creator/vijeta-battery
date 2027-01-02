@@ -33,12 +33,19 @@ function LogoStrip({ row, reverse = false }: { row: typeof buyers; reverse?: boo
 
 export function PowerBuyers() {
   return (
-    <>
-      <SectionHead title="Power companies buy from us too">Our cells back up substations, plants and phone towers for names you know.</SectionHead>
-      <div className="mt-8 grid gap-3 overflow-hidden lg:mt-12 lg:gap-5">
+    <section className="overflow-hidden bg-tile pb-[var(--pad)] [--pad:3.5rem] lg:[--pad:6rem]">
+      <div className="lg:grid lg:grid-cols-2 lg:items-center">
+        <div data-band className="relative aspect-[4/3] overflow-hidden bg-ink/10 sm:aspect-[16/9] lg:aspect-[4/3] lg:max-h-[38rem] lg:w-full">
+          <Image src="/home/cells-wide.jpg" alt="Rows of clear 2 V Vijeta cells standing in the factory" fill sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover object-top" />
+        </div>
+        <div className="pt-10 lg:pt-0">
+          <SectionHead title="Power companies buy from us too">Our cells back up substations, plants and phone towers for names you know.</SectionHead>
+        </div>
+      </div>
+      <div className="mt-8 grid gap-3 lg:mt-12 lg:gap-5">
         <LogoStrip row={rows[0]} />
         <LogoStrip row={rows[1]} reverse />
       </div>
-    </>
+    </section>
   );
 }
