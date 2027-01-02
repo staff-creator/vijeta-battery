@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { whatsappLink } from "@/components/home/whatsapp";
-import { Band, Cutout, PageHero, SpecTable, Steps, body, gold, h2, h3, heroShot } from "@/components/page/kit";
+import { Band, Cutout, PageHero, SpecTable, Steps, body, gold, h2, h3, heroShot, textLink } from "@/components/page/kit";
 import { chargerProducts } from "@/lib/our-work-media";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,6 +25,11 @@ const specs = [
   ["Warranty", "24 months"],
 ];
 
+const phases = [
+  { title: "Single phase", copy: "Made in two types. The 30 V, 10 A one is shown below.", label: "Ask about single phase", ask: "Hi Vijeta Batteries, I need a single phase battery charger for " },
+  { title: "3 phase", copy: "For sites with a 3 phase supply.", label: "Ask about 3 phase", ask: "Hi Vijeta Batteries, I need a 3 phase battery charger for " },
+];
+
 const howTo = [
   { title: "Connect the battery", copy: "Red to plus, black to minus." },
   { title: "Set the voltage", copy: "Use the coarse knob first, then the fine one." },
@@ -45,7 +50,7 @@ export default function ChargersPage() {
         path="/chargers"
         parent={{ label: "All products", href: "/products" }}
         title="Chargers, wired by hand"
-        intro="A 30 V, 10 A manual charger for 15-cell lead acid banks, built in the same factory as our batteries."
+        intro="Single phase and 3 phase chargers, built in the same factory as our batteries."
         aside={
           <Cutout
             src="/home/range/charger-full.webp"
@@ -60,6 +65,23 @@ export default function ChargersPage() {
           Ask for a charger
         </a>
       </PageHero>
+
+      <section className="section-y bg-mist">
+        <div className="container-x">
+          <h2 className={h2}>Single phase and 3 phase</h2>
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-12">
+            {phases.map((item) => (
+              <li key={item.title} className="flex flex-col items-start rounded-[16px] bg-paper p-6 sm:p-8">
+                <h3 className={h3}>{item.title}</h3>
+                <p className={`mb-5 mt-2 ${body}`}>{item.copy}</p>
+                <a href={whatsappLink(item.ask)} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-auto`}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section-y bg-paper">
         <div className="container-x grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
