@@ -177,7 +177,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <Band image="/quality-checking-wide.jpg" title="Can't decide?" copy="Tell us your vehicle, or what you need to run at home or on site. We'll tell you which battery fits." label="Ask on WhatsApp" href={site.whatsapp} />
+      <Band image="/factory-wide.jpg" title="Can't decide?" copy="Tell us your vehicle, or what you need to run at home or on site. We'll tell you which battery fits." label="Ask on WhatsApp" href={site.whatsapp} />
     </main>
   );
 }

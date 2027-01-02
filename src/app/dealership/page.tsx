@@ -43,7 +43,7 @@ export default function DealershipPage() {
         path="/dealership"
         title="Sell products by Vijeta at your counter"
         intro="We're adding dealers across central India. If you run a workshop, garage or parts shop, we'd like to hear from you."
-        image="/dispatch-packaging.jpg"
+        image="/boxes-wide.jpg"
         alt="Stacked cartons ready to leave the Vijeta factory"
       >
         <a href="#enquiry" className={gold}>

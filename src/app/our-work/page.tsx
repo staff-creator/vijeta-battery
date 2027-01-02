@@ -31,8 +31,8 @@ export default function OurWorkPage() {
         path="/our-work"
         title="We back up the power companies"
         intro="When the grid trips, substations and phone towers run on batteries. We build those batteries in our own factory in Indore."
-        clip="/our-work/process-v2.mp4"
-        image="/our-work/process-poster-v2.jpg"
+        clip="/our-work/process-v3.mp4"
+        image="/our-work/process-v3.jpg"
         alt="Finished Vijeta cells stacked in the factory"
       >
         <Link href="#tenders" className={gold}>
@@ -88,7 +88,7 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <Band image="/dispatch-packaging.jpg" title="Have a tender or bulk order?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
+      <Band image="/boxes-wide.jpg" title="Have a tender or bulk order?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }

@@ -6,6 +6,8 @@ export type IndustrialProduct = {
   image?: string;
   /** Cut-outs on white: the first sits beside the title, the rest get their own section. */
   cutouts?: { src: string; alt: string; caption: string }[];
+  /** Real photos for "Up close", shown edge to edge. */
+  photos?: { src: string; alt: string; caption: string }[];
   hoverImage?: string;
   detailImage?: string;
   intro: string;
@@ -129,6 +131,10 @@ export const industrialProducts: IndustrialProduct[] = [
     image: "/products/san-200-detail.jpg",
     hoverImage: "/products/san-200-hover.jpg",
     cutouts: [{ src: "/home/range/san-200.webp", alt: "Vijeta SAN 200 cell from the front, its plates visible through the clear case", caption: "Front" }],
+    photos: [
+      { src: "/products/san-200-top-v3.jpg", alt: "Top of the SAN 200 with its red positive and blue negative terminals", caption: "Threaded brass terminals, red for positive and blue for negative" },
+      { src: "/our-work/finished-v3.jpg", alt: "Finished 2 V cells stacked in the Vijeta factory", caption: "Finished cells stacked in our factory" },
+    ],
     detailImage: "/products/san-200-hover.jpg",
     intro:
       "A 200 Ah, 2 V tubular cell in a clear case, for sites where the backup has to last longer.",

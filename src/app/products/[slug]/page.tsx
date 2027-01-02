@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { whatsappLink } from "@/components/home/whatsapp";
 import { Band, Cutout, Facts, PageHero, Points, body, gold, h2, h3, heroShot } from "@/components/page/kit";
@@ -27,6 +28,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const ask = whatsappLink(`Hi Vijeta Batteries, please send me a price for ${product.name}. We need `);
   const [front, ...closeUps] = product.cutouts ?? [];
+  const shown = closeUps.length > 0 || Boolean(product.photos);
 
   return (
     <main id="main">
@@ -80,8 +82,26 @@ export default async function ProductDetailPage({ params }: Props) {
         </section>
       )}
 
+      {product.photos && (
+        <section className="section-y bg-mist">
+          <div className="container-x">
+            <h2 className={h2}>Up close</h2>
+            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6">
+              {product.photos.map((photo) => (
+                <figure key={photo.src}>
+                  <span className="relative block aspect-square overflow-hidden rounded-[12px] bg-ink/10 lg:aspect-[4/3]">
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1023px) 90vw, 60vw" className="object-cover" />
+                  </span>
+                  <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {product.table && (
-        <section className={`section-y ${closeUps.length > 0 ? "bg-paper" : "bg-mist"}`}>
+        <section className={`section-y ${shown ? "bg-paper" : "bg-mist"}`}>
           <div className="container-x">
             <h2 className={h2}>{product.table.rows.length > 1 ? "Sizes" : "Specifications"}</h2>
             <SizeTable rows={product.table.rows} name={product.name} />
@@ -90,7 +110,7 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {(product.materials || product.userBenefits) && (
-        <section className={`section-y ${closeUps.length > 0 || !product.table ? "bg-mist" : "bg-paper"}`}>
+        <section className={`section-y ${shown || !product.table ? "bg-mist" : "bg-paper"}`}>
           <div className="container-x">
             <h2 className={h2}>What it&rsquo;s made of</h2>
             {product.materials ? (
@@ -109,7 +129,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </section>
       )}
 
-      <section className={`section-y ${closeUps.length > 0 || product.userBenefits ? "bg-paper" : "bg-mist"}`}>
+      <section className={`section-y ${shown || product.userBenefits ? "bg-paper" : "bg-mist"}`}>
         <div className="container-x">
           <h2 className={h2}>Where it&rsquo;s used</h2>
           <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 font-display text-[1.625rem] font-bold leading-tight text-royal sm:text-[2.25rem]">

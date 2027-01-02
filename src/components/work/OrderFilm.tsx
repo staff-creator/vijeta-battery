@@ -6,7 +6,7 @@ import { tenderSteps } from "@/lib/heritage";
 import styles from "./OrderSteps.module.css";
 
 /** One of our own factory clips per step, in the order of tenderSteps. Posters are their first frames. */
-const clips = ["/home/plates.mp4", "/our-work/process-v2.mp4", "/our-work/production-v2.mp4", "/our-work/hero-v2.mp4", "/our-work/assembly-v2.mp4"];
+const clips = ["/home/plates-v3", "/our-work/process-v3", "/our-work/production-v3", "/our-work/finished-v3", "/our-work/assembly-v3"];
 
 /** Phones: each clip plays whole and uncropped, then the next step starts. Tap the film to pause it. */
 export function OrderFilm() {
@@ -43,8 +43,8 @@ export function OrderFilm() {
   return (
     <div ref={box} className={styles.film}>
       <button type="button" aria-label={paused ? "Play the video" : "Pause the video"} onClick={() => setPaused(!paused)} className={styles.screen}>
-        <Image src={`/our-work/step-${active + 1}.jpg`} alt="" fill sizes="100vw" />
-        {near && <video key={active} ref={film} src={clips[active]} muted playsInline autoPlay onEnded={() => go((active + 1) % clips.length)} />}
+        <Image src={`${clips[active]}.jpg`} alt="" fill sizes="100vw" />
+        {near && <video key={active} ref={film} src={`${clips[active]}.mp4`} muted playsInline autoPlay onEnded={() => go((active + 1) % clips.length)} />}
       </button>
       <ol className={styles.picks}>
         {tenderSteps.map((item, at) => (

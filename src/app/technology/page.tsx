@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Clip } from "@/components/page/Clip";
 import { Band, Cutout, PageHero, body, gold, h2, h3 } from "@/components/page/kit";
 import { BankBuilder } from "@/components/technology/BankBuilder";
@@ -15,9 +16,10 @@ export const metadata = pageMetadata({
 });
 
 const factory = [
-  { src: "/our-work/assembly-v2.mp4", poster: "/our-work/assembly-poster-v2.jpg", title: "Cells put together by hand" },
-  { src: "/our-work/machinery-v2.mp4", poster: "/our-work/machinery-video-poster-v2.jpg", title: "One of our production machines" },
-  { src: "/our-work/production-v2.mp4", poster: "/our-work/production-poster-v2.jpg", title: "Plates going into their cases" },
+  { src: "/our-work/assembly-v3.mp4", poster: "/our-work/assembly-v3.jpg", title: "Cells put together by hand" },
+  { src: "/our-work/machinery-v3.mp4", poster: "/our-work/machinery-v3.jpg", title: "One of our production machines" },
+  { src: "/our-work/production-v3.mp4", poster: "/our-work/production-v3.jpg", title: "Plates going into their cases" },
+  { src: "/our-work/finished-v3.mp4", poster: "/our-work/finished-v3.jpg", title: "Finished cells, stacked" },
 ];
 
 const vehicle = [
@@ -45,8 +47,8 @@ export default function TechnologyPage() {
         path="/technology"
         title="How we make a battery"
         intro="Eight steps in our own factory in Indore, and what we check before a battery leaves."
-        clip="/home/plates.mp4"
-        image="/home/plates.jpg"
+        clip="/home/plates-v3.mp4"
+        image="/home/plates-v3.jpg"
         alt="A worker joining battery plates by hand beside finished stacks"
         focus="60% 40%"
       >
@@ -60,11 +62,14 @@ export default function TechnologyPage() {
       <section className="section-y bg-paper">
         <div className="container-x">
           <h2 className={h2}>Inside our factory</h2>
-          <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-6 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+          <div className="relative mt-7 aspect-[4/3] overflow-hidden rounded-[16px] bg-ink/10 sm:aspect-[16/9] lg:mt-12">
+            <Image src="/factory-wide.jpg" alt="Three people putting 2 V cells together by hand, with stacks of plates and finished cells around them" fill sizes="(max-width: 1023px) 130vw, 1360px" className="object-cover" />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 lg:mt-5 lg:grid-cols-4 lg:gap-5">
             {factory.map((item) => (
-              <figure key={item.src} className="max-lg:first:col-span-2">
+              <figure key={item.src}>
                 <div className="relative overflow-hidden rounded-[16px]">
-                  <Clip src={item.src} poster={item.poster} label={item.title} sizes="(max-width: 1023px) 100vw, 34vw" className="relative aspect-[4/3] lg:aspect-[4/5]" />
+                  <Clip src={item.src} poster={item.poster} label={item.title} sizes="(max-width: 1023px) 90vw, 45vw" className="relative aspect-[4/5]" />
                 </div>
                 <figcaption className={`mt-3 ${h3}`}>{item.title}</figcaption>
               </figure>
@@ -76,7 +81,7 @@ export default function TechnologyPage() {
       <BankBuilder sizes={sizes} />
 
       <section className="bg-paper lg:grid lg:grid-cols-2">
-        <Clip src="/home/checking.mp4" poster="/home/checking.jpg" label="Plates being fitted into cells" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
+        <Clip src="/home/checking-v3.mp4" poster="/home/checking-v3.jpg" label="Plates being fitted into cells" focus="50% 40%" sizes="(max-width: 1023px) 130vw, 60vw" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
         <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:px-16">
           <h2 className={h2}>Checked four times</h2>
           <ol className="mt-6 lg:mt-8">
