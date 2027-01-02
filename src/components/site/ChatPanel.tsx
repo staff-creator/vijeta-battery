@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { askChat, closeChat, isPhone, restartChat, useChat, whatsappHref, type ChatMessage } from "@/components/site/chatStore";
 import { ChatMark } from "@/components/site/ChatMark";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -10,10 +10,30 @@ import { starters, welcome, type ChatLink, type ChatProduct } from "@/lib/chatbo
 import { site } from "@/lib/site";
 import styles from "./chat.module.css";
 
-const bubble = "w-fit max-w-[88%] whitespace-pre-wrap break-words px-4 py-3 text-[1.0625rem] leading-[1.45]";
-const answer = `${bubble} rounded-[16px] rounded-bl-[4px] bg-mist`;
-const headerButton = "grid h-11 w-11 shrink-0 place-items-center rounded-[8px]";
-const quick = "min-h-11 rounded-full border border-royal bg-paper px-4 py-2 text-left text-[1rem] font-semibold leading-tight text-royal hover:bg-fill hover:text-white active:bg-fill active:text-white";
+/*
+ * One left edge and one right edge for everything in the chat: answers, cards
+ * and buttons. Only the visitor's own messages sit to the right.
+ */
+const bubble = "w-fit whitespace-pre-wrap break-words px-4 py-3 text-[1.0625rem] leading-[1.45]";
+const answer = `${bubble} max-w-full rounded-[12px] bg-mist`;
+const box = "flex min-h-12 items-center justify-center rounded-[10px] px-3 py-2 text-center text-[1rem] font-semibold leading-tight";
+const outlined = `${box} border-2 border-line bg-paper text-royal hover:border-royal active:bg-mist`;
+const headerButton = "grid h-11 w-11 shrink-0 place-items-center rounded-[10px] hover:bg-fill-deep";
+
+/** Equal boxes, two to a row. Long ones get a row each, and a lone one fills the row. */
+const rowOf = (labels: string[]) => `grid gap-x-3 gap-y-2 ${labels.length > 1 && labels.every((label) => label.length <= 24) ? "grid-cols-2" : "grid-cols-1"}`;
+
+function Choices({ options, onPick }: { options: string[]; onPick: (text: string) => void }) {
+  return (
+    <div className={`mt-3 ${rowOf(options)}`}>
+      {options.map((option) => (
+        <button key={option} type="button" onClick={() => onPick(option)} className={outlined}>
+          {option}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** On phones the page is behind the panel, so step out of the way when a link opens it. */
 const leaveOnPhone = () => {
@@ -39,7 +59,7 @@ function FullDetails({ product, label = "Photos and full details" }: { product: 
 /** One product: everything you'd ask about it, there in the chat. */
 function Product({ product }: { product: ChatProduct }) {
   return (
-    <div className="overflow-hidden rounded-[12px] border-2 border-line bg-paper">
+    <div className="overflow-hidden rounded-[10px] border-2 border-line bg-paper">
       <div className="flex items-stretch">
         <Photo product={product} className="min-h-28 w-28" />
         <div className="flex flex-col justify-center px-4 py-3">
@@ -79,7 +99,7 @@ function Compare({ pair }: { pair: ChatProduct[] }) {
     <div>
       <div className="grid grid-cols-2 gap-x-3">
         {pair.map((product) => (
-          <div key={product.name} style={{ gridRow: `span ${rows}` }} className="grid min-w-0 grid-rows-subgrid overflow-hidden rounded-[12px] border-2 border-line bg-paper text-[1rem] leading-snug">
+          <div key={product.name} style={{ gridRow: `span ${rows}` }} className="grid min-w-0 grid-rows-subgrid overflow-hidden rounded-[10px] border-2 border-line bg-paper text-[1rem] leading-snug">
             {photos && <div className="bg-tile">{product.photo && <Photo product={product} className="h-24 w-full" />}</div>}
             <div className="px-3 py-2.5">
               <p className="font-display text-[1.25rem] font-bold leading-tight">{product.name}</p>
@@ -104,24 +124,6 @@ function Compare({ pair }: { pair: ChatProduct[] }) {
   );
 }
 
-/** The small mark beside everything the assistant says. */
-function Face() {
-  return (
-    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-fill text-white">
-      <ChatMark className="h-[1.125rem] w-[1.125rem]" />
-    </span>
-  );
-}
-
-function Says({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex items-end gap-2">
-      <Face />
-      <p className={answer}>{children}</p>
-    </div>
-  );
-}
-
 const DELAY = 0.028;
 const words = (text: string) => text.split(/(?<=\s)/);
 
@@ -135,24 +137,37 @@ function Words({ text, fresh }: { text: string; fresh: boolean }) {
   ));
 }
 
-function Action({ link, messages }: { link: ChatLink; messages: ChatMessage[] }) {
+function Action({ link, messages, label = link.label }: { link: ChatLink; messages: ChatMessage[]; label?: string }) {
   if (link.href === site.whatsapp) {
     return (
-      <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" className={`${styles.wa} flex min-h-12 w-full items-center justify-center gap-2 rounded-[8px] px-4 text-[1.0625rem] font-semibold`}>
-        <WhatsAppIcon className="h-7 w-7" />
-        {link.label}
+      <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" className={`${styles.wa} ${box} gap-2`}>
+        <WhatsAppIcon className="h-6 w-6 shrink-0" />
+        {label}
       </a>
     );
   }
-  const plain = "inline-flex min-h-11 items-center text-[1.0625rem] font-semibold text-royal underline underline-offset-4";
   return link.href.startsWith("/") ? (
-    <Link href={link.href} onClick={leaveOnPhone} className={plain}>
-      {link.label}
+    <Link href={link.href} onClick={leaveOnPhone} className={outlined}>
+      {label}
     </Link>
   ) : (
-    <a href={link.href} className={plain}>
-      {link.label}
+    <a href={link.href} className={`${outlined} gap-2`}>
+      {link.href.startsWith("tel:") && <PhoneIcon className="h-5 w-5 shrink-0" />}
+      {label}
     </a>
+  );
+}
+
+/** What to do next. Side by side, the WhatsApp one gets a short name so both fit on one line. */
+function Actions({ links, messages }: { links: ChatLink[]; messages: ChatMessage[] }) {
+  if (!links.length) return null;
+  const names = links.map((link) => (links.length > 1 && link.href === site.whatsapp ? "WhatsApp us" : link.label));
+  return (
+    <div className={rowOf(names)}>
+      {links.map((link, index) => (
+        <Action key={link.label} link={link} messages={messages} label={names[index]} />
+      ))}
+    </div>
   );
 }
 
@@ -247,19 +262,19 @@ export function ChatPanel() {
 
   return (
     <div ref={panel} role="dialog" aria-label="Vijeta AI chat" tabIndex={-1} className={styles.panel}>
-      <header className="flex shrink-0 items-center gap-2 bg-fill py-3 pl-4 pr-3 text-white">
-        <ChatMark className="mr-1 h-9 w-9 shrink-0" />
+      <header className="flex shrink-0 items-center gap-1 bg-fill py-3 pl-4 pr-2 text-white">
+        <ChatMark className="mr-2 h-9 w-9 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.5rem] leading-none text-white">Vijeta AI</h2>
           <p className="mt-1 text-[0.9375rem] leading-tight text-white/90">AI assistant</p>
         </div>
-        <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" aria-label="Carry on with our team on WhatsApp" className={`${headerButton} ${styles.wa}`}>
+        <a href={whatsappHref(messages)} target="_blank" rel="noopener noreferrer" aria-label="Carry on with our team on WhatsApp" className={headerButton}>
           <WhatsAppIcon className="h-7 w-7" />
         </a>
-        <a href={`tel:${site.phonePrimary}`} aria-label={`Call ${site.phonePrimaryLabel}`} className={`${headerButton} bg-paper text-royal`}>
+        <a href={`tel:${site.phonePrimary}`} aria-label={`Call ${site.phonePrimaryLabel}`} className={headerButton}>
           <PhoneIcon className="h-6 w-6" />
         </a>
-        <button type="button" onClick={() => closeChat()} aria-label="Close chat" className={`${headerButton} hover:bg-fill-deep`}>
+        <button type="button" onClick={() => closeChat()} aria-label="Close chat" className={headerButton}>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-6 w-6">
             <path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
@@ -268,67 +283,42 @@ export function ChatPanel() {
 
       <div ref={thread} data-lenis-prevent className={`${styles.thread} relative min-h-0 flex-1 overflow-y-auto px-4 py-4`}>
         <div role="log" aria-live="polite" className="flex flex-col gap-2">
-          <Says>{welcome}</Says>
+          <p className={answer}>{welcome}</p>
           {messages.map((message) =>
             message.role === "user" ? (
-              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-3 self-end rounded-[16px] rounded-br-[4px] bg-fill text-white`}>
+              <p key={message.id} data-mine className={`${bubble} ${styles.mine} mt-4 mb-1 max-w-[85%] self-end rounded-[12px] bg-fill text-white`}>
                 {message.content}
               </p>
             ) : (
-              <div key={message.id} className="mt-2 flex flex-col gap-3">
-                <Says>
+              <div key={message.id} className="mt-1 flex flex-col gap-3">
+                <p className={answer}>
                   <Words text={message.content} fresh={message.id > seen} />
-                </Says>
+                </p>
                 {message.products?.length ? (
                   <div className={message.id > seen ? styles.card : undefined} style={{ animationDelay: `${words(message.content).length * DELAY}s` }}>
                     {message.products.length === 2 ? <Compare pair={message.products} /> : message.products.map((product) => <Product key={product.name} product={product} />)}
                   </div>
                 ) : null}
                 {/* Only the newest answer keeps its big WhatsApp button; older ones would just repeat it. */}
-                {message.links && (
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                    {message.links.filter((link) => message === last || link.href !== site.whatsapp).map((link) => (
-                      <Action key={link.label} link={link} messages={messages} />
-                    ))}
-                  </div>
-                )}
+                {message.links && <Actions links={message.links.filter((link) => message === last || link.href !== site.whatsapp)} messages={messages} />}
               </div>
             ),
           )}
           {waiting && (
-            <div className="mt-1 flex items-end gap-2">
-              <Face />
-              <div className="flex w-fit items-center rounded-[16px] rounded-bl-[4px] bg-mist px-4 py-4">
+            <div className="mt-1 flex h-12 w-fit items-center rounded-[12px] bg-mist px-4">
               <span className={styles.dots} aria-hidden="true">
                 <span />
                 <span />
                 <span />
               </span>
               <span className="sr-only">Looking that up</span>
-              </div>
             </div>
           )}
         </div>
 
-        {!messages.length ? (
-          <div className="mt-3 flex flex-wrap gap-2 pl-10">
-            {starters.map((question) => (
-              <button key={question} type="button" onClick={() => ask(question)} className={quick}>
-                {question}
-              </button>
-            ))}
-          </div>
-        ) : choices?.length ? (
-          <div className="mt-3 flex flex-wrap gap-2 pl-10">
-            {choices.map((choice) => (
-              <button key={choice} type="button" onClick={() => ask(choice)} className={quick}>
-                {choice}
-              </button>
-            ))}
-          </div>
-        ) : null}
+        {!messages.length ? <Choices options={starters} onPick={ask} /> : choices?.length ? <Choices options={choices} onPick={ask} /> : null}
         {messages.length > 1 && !waiting && (
-          <button type="button" onClick={restartChat} className="mt-3 min-h-11 text-[1rem] text-ink/75 underline underline-offset-4 hover:text-royal">
+          <button type="button" onClick={restartChat} className="mx-auto mt-3 flex min-h-11 items-center px-3 text-[1rem] text-ink/75 underline underline-offset-4 hover:text-royal">
             Start again
           </button>
         )}
@@ -339,7 +329,7 @@ export function ChatPanel() {
           event.preventDefault();
           ask(draft);
         }}
-        className="flex shrink-0 items-end gap-2 border-t border-line bg-paper px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="flex shrink-0 items-end gap-2 border-t border-line bg-paper px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <textarea
           ref={input}
@@ -360,9 +350,9 @@ export function ChatPanel() {
               ask(draft);
             }
           }}
-          className="min-h-12 flex-1 resize-none rounded-[8px] border-2 border-ink/25 bg-paper px-3.5 py-2.5 text-[1.0625rem] leading-snug outline-none placeholder:text-ink/65 focus:border-royal"
+          className="h-[3.25rem] min-w-0 flex-1 resize-none rounded-[10px] border-2 border-ink/25 bg-paper px-3.5 py-[0.6875rem] text-[1.0625rem] leading-snug outline-none placeholder:text-ink/65 focus:border-royal"
         />
-        <button type="submit" disabled={!draft.trim() || waiting} className="min-h-12 shrink-0 rounded-[8px] bg-fill px-5 text-[1.0625rem] font-semibold text-white hover:bg-fill-deep disabled:bg-mist disabled:text-ink/60">
+        <button type="submit" disabled={!draft.trim() || waiting} className="h-[3.25rem] shrink-0 rounded-[10px] bg-fill px-5 text-[1.0625rem] font-semibold text-white hover:bg-fill-deep disabled:bg-mist disabled:text-ink/60">
           Send
         </button>
       </form>

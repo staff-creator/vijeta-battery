@@ -24,7 +24,7 @@ export type ChatResult = {
 
 /** The opening screen: a plain hello and a few things people come for. */
 export const welcome = "Hi, welcome to Vijeta Batteries. How can I help you today?";
-export const starters = ["Help me choose a battery", "Warranty", "Find a dealer", "Talk to your team"];
+export const starters = ["Choose a battery", "Warranty", "Find a dealer", "Talk to your team"];
 
 /** Choices offered once someone says they want a battery. */
 export const uses: string[] = [

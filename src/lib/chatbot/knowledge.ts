@@ -99,7 +99,7 @@ function homeCard(id: string, photo: string): ChatProduct {
   const { family, model } = home[id];
   const column = family.models.indexOf(model) + 1;
   const specs = family.specs.filter((row) => cardRows.includes(row[0]) && row[column] !== "Ask us").map((row) => [row[0], row[column]]);
-  return { name: model.name, line: model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true, specs: [["Best for", bestFor[id]], ...specs] };
+  return { name: model.name, line: family.slug === "inverter-batteries" ? "12 V tubular" : model.summary, href: `/products/${family.slug}#${id}`, photo: range(photo), cutout: true, specs: [["Best for", bestFor[id]], ...specs] };
 }
 
 /** The full SAN size chart: type, Ah, ... filled weight, ... length, width, height. */
