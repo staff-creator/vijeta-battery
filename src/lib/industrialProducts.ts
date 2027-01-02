@@ -7,7 +7,7 @@ export type IndustrialProduct = {
   /** Cut-outs on white: the first sits beside the title, the rest get their own section. */
   cutouts?: { src: string; alt: string; caption: string }[];
   /** Real photos for "Up close", shown edge to edge. */
-  photos?: { src: string; alt: string; caption: string }[];
+  photos?: { src: string; alt: string; caption: string; focus?: string }[];
   hoverImage?: string;
   detailImage?: string;
   intro: string;
@@ -32,6 +32,10 @@ export type IndustrialProduct = {
 export const industrialProducts: IndustrialProduct[] = [
   {
     slug: "tbs-san-cell",
+    photos: [
+      { src: "/products/san-lid.jpg", alt: "Lid of a Vijeta cell with the Vijeta name moulded in, a brass terminal and the vent plug", caption: "Our name is moulded into the lid", focus: "100% 50%" },
+      { src: "/products/san-pair.jpg", alt: "Rows of clear 2 V Vijeta cells on the factory floor", caption: "2 V cells in our factory" },
+    ],
     name: "SAN 100",
     category: "TBS / OPzS, transparent SAN",
     image: "/products/tbs-san-cell-real.jpg",

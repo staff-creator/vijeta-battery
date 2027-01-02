@@ -107,6 +107,21 @@ export default function ChargersPage() {
                 </figcaption>
               </figure>
             ))}
+            <figure className="col-span-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-ink/10 sm:aspect-[2/1]">
+                <Image
+                  src="/our-work/charger-finished.jpg"
+                  alt="A finished Vijeta charger with its three meters, two voltage knobs, breakers and alarm lights, and more cabinets behind it"
+                  fill
+                  sizes="(max-width: 640px) 170vw, 1360px"
+                  className="object-cover object-[46%_50%]"
+                />
+              </div>
+              <figcaption className="mt-3 sm:mt-4">
+                <span className={`block ${h3}`}>Finished</span>
+                <span className={`mt-1.5 block max-w-[34rem] ${body}`}>Meters, knobs, breakers and alarm lights, all on the front.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -74,8 +74,8 @@ export const ourWorkMedia = {
       alt: "A completed Vijeta battery charger with its transformer and wiring in place",
     } satisfies FactoryImage,
     controls: {
-      src: "/our-work/charger-controls.jpg",
-      alt: "The control board and wiring loom inside a Vijeta charger enclosure",
+      src: "/our-work/charger-open.jpg",
+      alt: "Inside a Vijeta charger, with its transformer, control board and the backs of three meters",
     } satisfies FactoryImage,
     power: {
       src: "/our-work/charger-power.jpg",

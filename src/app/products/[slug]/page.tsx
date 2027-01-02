@@ -64,33 +64,23 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {closeUps.length > 0 && (
+      {shown && (
         <section className="section-y bg-mist">
           <div className="container-x">
             <h2 className={h2}>Up close</h2>
             <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6">
               {closeUps.map((view) => (
-                <figure key={view.src} className={closeUps.length % 2 ? "max-sm:first:col-span-2" : ""}>
+                <figure key={view.src} className={closeUps.length % 2 && !product.photos ? "max-sm:first:col-span-2" : ""}>
                   <span className="block rounded-[12px] bg-paper p-3 sm:p-6">
                     <Cutout src={view.src} alt={view.alt} sizes="(max-width: 640px) 90vw, 45vw" className="h-56 sm:h-80 lg:h-[30rem]" />
                   </span>
                   <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{view.caption}</figcaption>
                 </figure>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {product.photos && (
-        <section className="section-y bg-mist">
-          <div className="container-x">
-            <h2 className={h2}>Up close</h2>
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6">
-              {product.photos.map((photo) => (
+              {product.photos?.map((photo) => (
                 <figure key={photo.src}>
-                  <span className="relative block aspect-square overflow-hidden rounded-[12px] bg-ink/10 lg:aspect-[4/3]">
-                    <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1023px) 90vw, 60vw" className="object-cover" />
+                  <span className="relative block h-[15.5rem] overflow-hidden rounded-[12px] bg-ink/10 sm:h-[23rem] lg:h-[33rem]">
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1023px) 90vw, 60vw" className="object-cover" style={{ objectPosition: photo.focus }} />
                   </span>
                   <figcaption className="mt-3 max-w-[34rem] text-[1.0625rem]">{photo.caption}</figcaption>
                 </figure>
@@ -140,7 +130,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <Band image="/dispatch-packaging.jpg" title="Need these for a tender?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
+      <Band image="/our-work/cells-row.jpg" title="Need these for a tender?" copy="Send us the tender or a list of what you need, and where it should go." label="Send a tender" href="/contact" />
     </main>
   );
 }
