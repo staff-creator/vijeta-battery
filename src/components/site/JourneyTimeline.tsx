@@ -134,7 +134,7 @@ export function JourneyTimeline() {
         </div>
 
         <p className="mt-4 text-center eyebrow text-ink/35">
-          Auto-playing · select an era or use the arrows · 1988 — 2026
+          Auto-playing · select an era or use the arrows · 1987 — 2026
         </p>
       </div>
     </section>

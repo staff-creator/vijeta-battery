@@ -50,7 +50,7 @@ export function Hero() {
               <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-royal" />
             </span>
             <span className="font-sans text-[0.9rem] font-medium tracking-normal text-ink/55">
-              Vijeta Batteries | Powering India Since 1988
+              Vijeta Batteries | Powering India Since 1987
             </span>
           </motion.div>
 
@@ -92,7 +92,7 @@ export function Hero() {
             {[
               { value: "36 mo", label: "Longest warranty" },
               { value: "In-house", label: "Made & tested" },
-              { value: "1988", label: "Same plant since" },
+              { value: "1987", label: "Same plant since" },
             ].map((item) => (
               <div key={item.label} className="pr-3">
                 <p className="font-grotesk text-[1.05rem] font-semibold tracking-tight text-ink">

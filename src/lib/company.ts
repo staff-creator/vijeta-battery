@@ -3,10 +3,10 @@
 
 export const whoWeAre = {
   eyebrow: "Who we are",
-  title: "Reliable energy storage. Trusted since 1988.",
+  title: "Reliable energy storage. Trusted since 1987.",
   paragraphs: [
     "India's energy requirement is increasing rapidly day by day, and VIJETA Batteries was established with a vision to deliver reliable, long-lasting and high-performance power solutions for the growing automotive and industrial sectors.",
-    "Since 1988, VIJETA has been manufacturing premium quality lead-acid batteries using advanced technology, in-house production systems and strict quality standards to ensure superior performance and customer satisfaction.",
+    "Since 1987, VIJETA has been manufacturing premium quality lead-acid batteries using advanced technology, in-house production systems and strict quality standards to ensure superior performance and customer satisfaction.",
     "Our batteries are designed for durability, low maintenance and dependable backup power for cars, commercial vehicles, tractors and industrial applications, while supporting eco-friendly and energy-efficient manufacturing practices.",
   ],
 };
@@ -46,7 +46,7 @@ export const values = [
 
 export const journey = [
   {
-    year: "1988 — 1999",
+    year: "1987 — 1999",
     title: "The early engineering years",
     copy: "Before batteries, VIJETA designed accumulators and torches — building the electrical engineering foundation that still shapes every product today.",
   },
@@ -165,7 +165,7 @@ export const storyPanels = [
     label: "Founded on quality",
     title: "One plant. One standard.",
     lines: [
-      "Manufactured at Vijeta Accumulators and New Technologies since 1988.",
+      "Manufactured at Vijeta Accumulators and New Technologies since 1987.",
       "Grids cast, paste mixed and cells assembled in-house.",
       "Every unit load-tested before it leaves the floor.",
     ],

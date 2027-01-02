@@ -4,7 +4,7 @@ export const site = {
   legalName: "Vijeta Accumulators and New Technologies",
   domain: "vijetabatteries.com",
   url: "https://vijetabatteries.com",
-  since: 1988,
+  since: 1987,
   description:
     "Lead-acid batteries for cars, tractors, trucks, auto rickshaws, home inverters and industry, made in Indore, Madhya Pradesh. Gold series with 36 months of warranty, Silver with 24.",
   phonePrimary: "+919425074551",
@@ -156,7 +156,7 @@ export const technology = [
 ] as const;
 
 export const stats = [
-  { value: 1988, suffix: "", label: "Established", note: "Same plant, same standard." },
+  { value: 1987, suffix: "", label: "Established", note: "Same plant, same standard." },
   { value: 36, suffix: "", label: "Months of cover", note: "Our longest warranty — Gold series." },
   { value: 6, suffix: "", label: "Vehicle categories", note: "Cars to commercial fleets." },
   { value: 100, suffix: "%", label: "Units load-tested", note: "Before they leave the floor." },

@@ -4,7 +4,7 @@
  *
  * It is an older document, so the chat offers these as a guide and lets the team
  * confirm. Left out on purpose: its phone numbers, email and office address (all
- * replaced), the 1987 founding year (the site says 1988), ISO 9001:2008 and NSIC
+ * replaced), ISO 9001:2008 and NSIC
  * papers that have since expired, and its client list.
  */
 

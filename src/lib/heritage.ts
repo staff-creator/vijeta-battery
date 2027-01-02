@@ -9,18 +9,18 @@
  */
 
 export const narrative =
-  "In 1988 a family workshop in Madhya Pradesh began making accumulators and torches. In 2000 it moved into lead-acid batteries and chargers, and brought casting, pasting, assembly and testing under one roof at Vijeta Accumulators and New Technologies. Nearly four decades later the same family runs the plant, the same rule still applies, and the floor supplies power utilities, PSUs and departments across five states through open tenders.";
+  "In 1987 a family workshop in Madhya Pradesh began making accumulators and torches. In 2000 it moved into lead-acid batteries and chargers, and brought casting, pasting, assembly and testing under one roof at Vijeta Accumulators and New Technologies. Nearly four decades later the same family runs the plant, the same rule still applies, and the floor supplies power utilities, PSUs and departments across five states through open tenders.";
 
 export const homeHero = {
-  eyebrow: "Lead-acid battery manufacturers · Since 1988",
-  headline: ["Powering India's", "essential services", "since 1988."],
+  eyebrow: "Lead-acid battery manufacturers · Since 1987",
+  headline: ["Powering India's", "essential services", "since 1987."],
   intro:
     "A family-run maker of inverter, automotive and industrial lead-acid batteries. For nearly four decades, departments and fleets across India have trusted the plant at Vijeta Accumulators and New Technologies to keep their power on.",
   primary: { label: "Send a tender enquiry", href: "/government-supply#tender-desk" },
   secondary: { label: "Explore products", href: "/products" },
-  seal: "Est. 1988",
+  seal: "Est. 1987",
   trust: [
-    "Family-run since 1988",
+    "Family-run since 1987",
     "IS 1651 processes",
     "100% load-tested",
     "Gold 36 / Silver 24 months",
@@ -37,7 +37,7 @@ export type NumberStat = {
 
 export const numbers: NumberStat[] = [
   {
-    value: 1988,
+    value: 1987,
     suffix: "",
     label: "Year the workshop opened",
     note: "Accumulators and torches, before batteries.",
@@ -67,11 +67,11 @@ export const legacyTeaser = {
   eyebrow: "Our story in thirty seconds",
   title: "It started with one workshop and one promise.",
   body: [
-    "In 1988 the family opened a small unit in Madhya Pradesh with a simple rule: a battery must deliver exactly what its label promises, for as long as it promises.",
+    "In 1987 the family opened a small unit in Madhya Pradesh with a simple rule: a battery must deliver exactly what its label promises, for as long as it promises.",
     "Nearly four decades later the next generation runs the plant. The machines are newer, the lab is bigger and the tenders are online, but the rule is still checked on every battery that leaves the floor.",
   ],
   timeline: [
-    { year: "1988", label: "The workshop opens" },
+    { year: "1987", label: "The workshop opens" },
     { year: "2000", label: "Lead-acid and chargers" },
     { year: "2010s", label: "Testing becomes the standard" },
     { year: "Today", label: "Five states, one rule" },
@@ -147,7 +147,7 @@ export const governmentTeaser = {
 
 export const whyUs = [
   {
-    title: "Family-owned since 1988",
+    title: "Family-owned since 1987",
     copy: "The people who own the plant are the people you speak to. No call centre in between.",
   },
   {
@@ -204,7 +204,7 @@ export const closingCta = {
 };
 
 /* ------------------------------------------------------------------ */
-/* The 1988 story                                                      */
+/* The 1987 story                                                      */
 /* ------------------------------------------------------------------ */
 
 export type Chapter = {
@@ -219,7 +219,7 @@ export type Chapter = {
 
 export const chapters: Chapter[] = [
   {
-    year: "1988",
+    year: "1987",
     kicker: "Chapter one",
     title: "The first workshop",
     body: "The family opens a small manufacturing unit in Madhya Pradesh. The first products are accumulators and torches, assembled by hand and checked one by one before they leave.",
@@ -228,7 +228,7 @@ export const chapters: Chapter[] = [
     alt: "The VIJETA manufacturing unit at Vijeta Accumulators and New Technologies",
   },
   {
-    year: "1988–1999",
+    year: "1987–1999",
     kicker: "Chapter two",
     title: "A name by word of mouth",
     body: "Accumulators and torches move through dealers who come back for the same reason: the product does what the label says. The unit grows across the district without a single advertisement.",
@@ -302,14 +302,14 @@ export const unchanged = [
 /* ------------------------------------------------------------------ */
 
 export const aboutHero = {
-  eyebrow: "Since 1988 · Vijeta Accumulators and New Technologies",
-  line1: "Since 1988,",
+  eyebrow: "Since 1987 · Vijeta Accumulators and New Technologies",
+  line1: "Since 1987,",
   line2: "one standard.",
   body: "A family workshop in Madhya Pradesh became a lead-acid battery plant at Vijeta Accumulators and New Technologies. Nearly four decades later the same family runs it, and every unit still leaves the floor load-tested.",
   primary: { label: "Read the story", href: "#story" },
   secondary: { label: "Our manufacturing", href: "#plant" },
   facts: [
-    { label: "Established", value: "1988" },
+    { label: "Established", value: "1987" },
     { label: "Plant", value: "Vijeta Accumulators and New Technologies" },
     { label: "Testing", value: "100% load-tested" },
   ],
@@ -318,14 +318,14 @@ export const aboutHero = {
 export const aboutIntro = {
   eyebrow: "About VIJETA",
   titleLead: "We are not new to power.",
-  titleAccent: "We have been building it since 1988.",
+  titleAccent: "We have been building it since 1987.",
   paragraphs: [
     "VIJETA began in a small Madhya Pradesh workshop, making accumulators and torches for dealers who could return anything that failed. That return counter set the rule the company still runs on: a product must deliver exactly what its label says, for as long as it says.",
     "The range has since grown into lead-acid batteries for homes, cars, tractors, trucks, telecom sites and industry, with chargers alongside and government tenders served direct from the plant. Casting, pasting, assembly, formation and testing still happen under one roof at Vijeta Accumulators and New Technologies — and every unit is load-tested before dispatch.",
   ],
-  closing: "Different products. Same rule since 1988.",
+  closing: "Different products. Same rule since 1987.",
   facts: [
-    { value: "1988", label: "First workshop" },
+    { value: "1987", label: "First workshop" },
     { value: "8", label: "Stages under one roof" },
     { value: "100%", label: "Units load-tested" },
   ],
@@ -335,19 +335,19 @@ export const origin = {
   eyebrow: "The beginning",
   title: "It started with accumulators, torches, and a return counter.",
   paragraphs: [
-    "In 1988 the family opened a small workshop in Madhya Pradesh. It made accumulators and torches by hand and sold them through dealers, who could return anything that failed.",
+    "In 1987 the family opened a small workshop in Madhya Pradesh. It made accumulators and torches by hand and sold them through dealers, who could return anything that failed.",
     "That taught us the rule we still work to: a product should do what its label says, for as long as it says.",
     "In 2000 we moved into lead-acid batteries and chargers. Casting, pasting, assembly, formation and testing came under one roof at Vijeta Accumulators and New Technologies, so we could control every stage ourselves.",
   ],
   pullQuote: "A battery is judged on the morning it must start.",
-  pullNote: "The rule on our floor, since 1988.",
+  pullNote: "The rule on our floor, since 1987.",
   caption: "The VIJETA Accumulators unit at Indore, Madhya Pradesh.",
-  badge: "1988",
+  badge: "1987",
   badgeNote: "The year the workshop opened",
 };
 
 export const timelineIntro = {
-  eyebrow: "1988 → 2026",
+  eyebrow: "1987 → 2026",
   title: "The road from a workshop to a battery plant.",
   body: "Ten points on the line — the product, the material, the selling and the testing, in the order they happened.",
 };
@@ -362,7 +362,7 @@ export type Milestone = {
 
 export const milestones: Milestone[] = [
   {
-    year: "1988",
+    year: "1987",
     label: "The beginning",
     title: "Accumulators and torches",
     body: "A small workshop opens in Madhya Pradesh. Every piece is checked by hand.",
@@ -437,7 +437,7 @@ export const ownerNote = {
   eyebrow: "The family",
   title: "The name on the door is the name on the floor.",
   paragraphs: [
-    "VIJETA is made by the family company Vijeta Accumulators and New Technologies, which has run this plant since 1988. The people who own the plant are the people a buyer can call.",
+    "VIJETA is made by the family company Vijeta Accumulators and New Technologies, which has run this plant since 1987. The people who own the plant are the people a buyer can call.",
     "The second generation now works in the business the founder built. The machines are newer and the lab is bigger, but the same family signs off on every battery that carries its name.",
   ],
   quote: "We do not sell a battery we would not put on our own vehicle.",
@@ -502,7 +502,7 @@ export const openingStory = {
   eyebrow: "A family business",
   title: "A family business, built one battery at a time.",
   intro:
-    "Since 1988, VIJETA has made lead-acid batteries in Madhya Pradesh the way the founder taught: honest ratings, tested batches, and promises kept.",
+    "Since 1987, VIJETA has made lead-acid batteries in Madhya Pradesh the way the founder taught: honest ratings, tested batches, and promises kept.",
   paragraphs: [
     "The first products were accumulators and torches. Small, unglamorous electrical goods sold through dealers who could return anything that failed. That return counter taught the family the rule it still runs on: a product must do what its label says, for as long as it says.",
     "In 2000 the workshop moved into lead-acid batteries and chargers. The plant at Vijeta Accumulators and New Technologies grew around that decision, with casting, pasting, assembly, formation and testing brought under one roof. Dealers noticed. Then institutions noticed. Then the departments did.",
@@ -517,7 +517,7 @@ export const openingStory = {
 /* ------------------------------------------------------------------ */
 
 export const plantStats: NumberStat[] = [
-  { value: 1988, label: "Manufacturing since", note: "Same family, same plant town.", raw: true },
+  { value: 1987, label: "Manufacturing since", note: "Same family, same plant town.", raw: true },
   { value: 8, label: "Production stages under one roof", note: "Casting through dispatch." },
   { value: 100, suffix: "%", label: "Units load-tested", note: "Before they leave the floor." },
   { value: 5, label: "Product families built", note: "Home, auto, tractor, fleet, industry." },

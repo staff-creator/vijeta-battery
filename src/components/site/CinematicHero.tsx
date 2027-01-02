@@ -61,7 +61,7 @@ export function CinematicHero() {
         <div>
           <p className="hero-in eyebrow flex items-center gap-3 text-sun">
             <Bolt className="h-3.5 w-auto" />
-            VIJETA Batteries · Est. 1988
+            VIJETA Batteries · Est. 1987
           </p>
 
           <h1

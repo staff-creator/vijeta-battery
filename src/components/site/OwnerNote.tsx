@@ -30,7 +30,7 @@ export function OwnerNote() {
                 />
 
                 <span className="absolute right-4 top-4 rounded-sm border border-white/60 bg-white/85 px-3 py-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink/55 backdrop-blur">
-                  Est. 1988
+                  Est. 1987
                 </span>
 
                 <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/60 bg-white/90 px-4 py-3 backdrop-blur-md">
@@ -71,7 +71,7 @@ export function OwnerNote() {
             >
               <div>
                 <p className="eyebrow text-ink/40">On record</p>
-                <p className="display mt-2.5 text-[1.9rem] leading-none text-royal">Est. 1988</p>
+                <p className="display mt-2.5 text-[1.9rem] leading-none text-royal">Est. 1987</p>
               </div>
               <div>
                 <p className="eyebrow text-ink/40">Owner</p>

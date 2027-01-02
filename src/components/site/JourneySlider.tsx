@@ -141,7 +141,7 @@ export function JourneySlider() {
             ref={railRef}
             onScroll={update}
             tabIndex={0}
-            aria-label="VIJETA milestones, 1988 to 2026"
+            aria-label="VIJETA milestones, 1987 to 2026"
             className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto pt-6 pb-2 outline-none focus-visible:ring-2 focus-visible:ring-royal/40 md:pt-3"
           >
             {milestones.map((milestone, index) => {

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Our story",
   description:
-    "How a small workshop making torches in 1988 became Vijeta, a battery factory in Indore that supplies NTPC and state electricity boards.",
+    "How a small workshop making torches in 1987 became Vijeta, a battery factory in Indore that supplies NTPC and state electricity boards.",
   path: "/about",
 });
 
@@ -18,7 +18,7 @@ const caption = "mt-3 text-[1.0625rem] text-ink/75";
 
 const chapters: Chapter[] = [
   {
-    year: "1988",
+    year: "1987",
     content: (
       <>
         <h2 className={h2}>It began with torches</h2>

@@ -48,7 +48,7 @@ export function About() {
             <Reveal>
               <div className="space-y-5 text-[1.02rem] leading-relaxed text-ink/72">
                 <p>
-                  VIJETA began in 1988 with a straightforward brief: make a battery that
+                  VIJETA began in 1987 with a straightforward brief: make a battery that
                   survives India. Not a showroom battery — one that sits under a bonnet in
                   45°C heat, cranks a cold tractor at dawn, and still holds its charge two
                   summers later.
@@ -110,7 +110,7 @@ export function About() {
                 <div className="relative">
                   <p className="eyebrow text-white/45">On record</p>
                   <p className="mt-3 font-grotesk text-[1.05rem] leading-snug tracking-tight">
-                    Founded 1988.
+                    Founded 1987.
                     <br />
                     Still on the same floor.
                   </p>

@@ -31,7 +31,7 @@ const jsonLd = {
       logo: `${site.url}/icon.svg`,
       telephone: site.phonePrimary,
       email: site.email,
-      foundingDate: "1988",
+      foundingDate: "1987",
       priceRange: "₹₹",
       description: site.description,
       address: {

@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { site } from "@/lib/site";
 
 const facts = [
-  { value: "1988", label: "Established" },
+  { value: "1987", label: "Established" },
   { value: "One", label: "Plant at Vijeta Accumulators and New Technologies" },
   { value: "100%", label: "Units load-tested" },
 ];
@@ -40,7 +40,7 @@ export function AboutTeaser() {
           <div className="lg:col-span-6">
             <Reveal delay={0.06}>
               <p className="prose-lede max-w-[34rem]">
-                VIJETA began in 1988 with a straightforward brief: make a battery that
+                VIJETA began in 1987 with a straightforward brief: make a battery that
                 survives India. One that sits under a bonnet in 45°C heat, cranks a cold
                 tractor at dawn, and still holds its charge two summers later. We cast
                 grids, mix paste, assemble cells and load-test every unit ourselves —

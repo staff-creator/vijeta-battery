@@ -57,7 +57,7 @@ export const facts = {
   disposal: "Don't put it in household waste. Return it to your dealer, to us or to an authorised recycler.",
   standards: "Our processes follow IS 1651 and ISO 9001. The SAN 100 cell conforms to IS 1651:2019. If you need a certificate or test report, ask our team.",
   making: "Yes. We cast the grids, mix the paste, assemble, charge and test in our own factory in Indore. Every battery is load-tested before it leaves.",
-  history: "We started in 1988 with accumulators and torches, and moved into lead-acid batteries and chargers in 2000.",
+  history: "We started in 1987 with accumulators and torches, and moved into lead-acid batteries and chargers in 2000.",
   owner: "Ajay Kumar Jain. You can read more on our About page.",
   clients: "State electricity boards and power companies such as NTPC and Reliance Power, plus telecom names such as Airtel and BSNL.",
   versus: "You'd expect us to say Vijeta. Compare the warranty in months, and the Ah at the same rate, C10 or C20. Every battery we make is load-tested before it leaves, and Gold has 36 months of cover.",

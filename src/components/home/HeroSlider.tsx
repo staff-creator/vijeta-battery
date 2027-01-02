@@ -22,9 +22,9 @@ import styles from "./HeroSlider.module.css";
  */
 const banners: { src: string; phone?: string; alt: string; href: string }[] = [
   {
-    src: "/home/banners/range.webp",
-    phone: "/home/banners/range-phone.webp",
-    alt: "Powering India since 1988. 35+ years of excellence.",
+    src: "/home/banners/range-1987.webp",
+    phone: "/home/banners/range-1987-phone.webp",
+    alt: "Powering India since 1987. 35+ years of excellence.",
     href: "/products",
   },
   {

@@ -167,7 +167,7 @@ export function StatsBand({
         </div>
 
         <p className="mt-12 border-t border-white/15 pt-5 eyebrow text-white/40 lg:mt-14">
-          VIJETA · Vijeta Accumulators and New Technologies · M.P. · India — manufacturing since 1988
+          VIJETA · Vijeta Accumulators and New Technologies · M.P. · India — manufacturing since 1987
         </p>
       </div>
     </section>
